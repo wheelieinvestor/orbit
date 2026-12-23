@@ -1,5 +1,5 @@
 import { get } from './workstationTransport.ts'
-export { get, offline, logo, providerLabel } from './workstationTransport.ts'
+export { get, logo } from './workstationTransport.ts'
 import { QueryClient, queryOptions, useQuery } from '@tanstack/react-query'
 import type {
   Bar,

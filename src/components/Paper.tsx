@@ -34,7 +34,7 @@ import {
 import type { Quote, Source } from '../../shared/model.ts'
 import { markBook, preview, type PaperControls, type PaperDraft } from '../broker/index.ts'
 import { compact, money, now, unitPrice, shareValue, timestamp, tone, valid } from '../lib/format.ts'
-import { offline, providerLabel } from '../lib/data.ts'
+import { marketName } from '../../shared/model.ts'
 import { Dialog, IconButton, ErrorPanel } from './Core.tsx'
 
 const OrderRulesEditor = lazy(async () => ({
@@ -842,8 +842,8 @@ function PaperTicket({
               <p role="alert">{error || 'The simulation is paused.'}</p>
             )}
             <p>
-              Uses the latest eligible {source !== 'demo' ? providerLabel : 'demo'} quote when confirmed.
-              No money moves.
+              Uses the latest eligible {source !== 'demo' ? marketName(source) : 'demo'} quote when
+              confirmed. No money moves.
             </p>
             <div className="actions">
               <button className="subtle" onClick={() => setReview(null)}>
@@ -883,9 +883,9 @@ function PaperTicket({
               this simulation.
             </p>
             <p>
-              {!offline &&
+              {source !== 'demo' &&
                 'Paper fills on ' +
-                  providerLabel +
+                  marketName(source) +
                   ' require fresh, two-sided quotes in regular hours. '}
               Demo uses a fixed, simulated session. A working order stays open until canceled or a
               matching quote arrives.
@@ -995,7 +995,7 @@ export function Monitor(
     <section className="monitor">
       <div className="monitor-title">
         <h2>Paper account</h2>
-        <span className="paper-badge">{source === 'demo' ? 'Demo' : providerLabel} prices</span>
+        <span className="paper-badge">{marketName(source)} prices</span>
         <div className="flex-space" />
         <button className="subtle" onClick={() => setReset(true)}>
           <RotateCcw size={13} /> Reset
@@ -1031,7 +1031,7 @@ export function Monitor(
             <p>
               This will erase the simulated stock positions and orders for this feed and restore $100,000
               in paper cash. Paper option lots stay separate.
-              {!offline && ' Your other feed and brokerage are unaffected.'}
+              {source !== 'demo' && ' Your other feed and brokerage are unaffected.'}
             </p>
             <div className="actions">
               <button className="subtle" onClick={() => setReset(false)}>

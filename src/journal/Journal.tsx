@@ -1,4 +1,4 @@
-import { providerLabel } from '../lib/workstationTransport.ts'
+import { marketName } from '../../shared/model.ts'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import {
   ArrowUpRight,
@@ -572,7 +572,7 @@ function JournalContent(props: JournalProps) {
           <NotebookPen size={14} /> Notes
         </button>
         <span>
-          {source === 'demo' ? 'Demo' : providerLabel} · {ephemeral ? 'This page' : 'Local'}
+          {marketName(source)} · {ephemeral ? 'This page' : 'Local'}
         </span>
       </div>
       {c.unsaved && <StorageWarning />}

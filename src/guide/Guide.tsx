@@ -1,3 +1,4 @@
+import { marketName, type Source } from '../../shared/model.ts'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronRight, Search, BookOpen, X } from 'lucide-react'
 import { Dialog, IconButton } from '../components/Core.tsx'
@@ -7,12 +8,14 @@ import { areas, matchesFor, section, destinationLabel, accessFor } from './guide
 import './guide.css'
 
 export default function Guide({
+  source,
   connected,
   portfolio,
   initial,
   close,
   jump,
 }: {
+  source: Source
   connected: boolean
   portfolio: boolean
   initial: string
@@ -194,7 +197,11 @@ export default function Guide({
             </article>
           </div>
         )}
-        <div className="og-footer">Demo · Simulated data and orders</div>
+        <div className="og-footer">
+          {source === 'demo'
+            ? 'Demo · Simulated data and orders'
+            : marketName(source) + ' data · Paper orders only'}
+        </div>
       </div>
     </Dialog>
   )

@@ -1,7 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
-test('the static server serves the UI but has no broker or credential routes', async ({ request }) => {
+test('the desktop rejects hosted account, order, callback and deployment routes', async ({
+  request,
+}) => {
   const home = await request.get('/demo')
   expect(home.ok()).toBe(true)
   expect(home.headers()['content-security-policy']).toContain("connect-src 'self'")
@@ -75,9 +77,10 @@ test('a stale provider setting and URL cannot connect an account or route a pape
   const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
   await click('Data source')
   await expect(page.getByText('Simulated market data', { exact: true })).toBeVisible()
-  await expect(
-    page.getByText(/Connect Aries|Connect Public|Live order ticket|Add read-only access/),
-  ).toHaveCount(0)
+  await expect(page.getByText(/Live order ticket|Add read-only access/)).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Public.*API key/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Aries.*ID \+ secret/ })).toBeVisible()
+  await expect(page.locator('input[type="password"]')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await click('Ticket')
   await click('Review paper buy · NVDA')

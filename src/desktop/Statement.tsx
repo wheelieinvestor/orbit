@@ -97,7 +97,7 @@ export function Statement({ book, quotes, clock, chart, chain }: Props) {
           </button>
           <span>
             {book.source !== 'demo'
-              ? marketName(book.source) + ' prices · This page only'
+              ? marketName(book.source) + ' prices · This browser'
               : 'Simulated prices · This browser'}
           </span>
         </div>

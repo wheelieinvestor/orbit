@@ -1,5 +1,6 @@
 import type { Source } from '../../shared/model.ts'
-import { deviceStorage, linked, publicDesk } from '../lib/deviceStorage.ts'
+import { deviceStorage } from '../lib/deviceStorage.ts'
+import { selected } from '../lib/localMarkets.ts'
 import {
   applyDisplay,
   exportDisplay,
@@ -20,7 +21,7 @@ export type PresetAction =
 
 const key = (source: Source) => 'current.v1.display-presets.' + source
 function storage(source: Source) {
-  if ((source === 'aries' && !linked) || (source === 'public' && !publicDesk))
+  if (source !== 'demo' && source !== selected())
     throw new Error('Open the connected desk to use these presets.')
   return deviceStorage()
 }

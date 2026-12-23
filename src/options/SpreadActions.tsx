@@ -208,9 +208,8 @@ export function SpreadActions({ symbol, source, dates, legs, ready, asOf, apply 
           {removing && <button onClick={() => remove(false)}>Keep spread</button>}
         </div>
         <p>
-          {source !== 'demo' ? 'Held in this connected page only.' : 'Saved in this tab.'} Up to{' '}
-          {spreadLimit} per ticker. Restoring keeps the saved premiums and per-leg IV. Use Reprice for a
-          new quote.
+          Saved in this tab. Up to {spreadLimit} per ticker. Restoring keeps the saved premiums and
+          per-leg IV. Use Reprice for a new quote.
         </p>
         {taken && <p role="alert">Choose an unused name.</p>}
         {failed && <p role="alert">Storage unavailable. Your saved spreads may be lost on close.</p>}

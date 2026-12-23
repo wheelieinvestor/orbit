@@ -16,6 +16,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
 } from 'react'
 import {
@@ -39,6 +40,7 @@ import {
   ChartNoAxesCombined,
   LayoutDashboard,
   Lock,
+  Plug,
   Activity,
   Check,
   AlertCircle,
@@ -47,7 +49,10 @@ import {
 import type { Capabilities, Source } from '../shared/model.ts'
 import { completedSession } from '../shared/sessions.ts'
 import { names, isSymbol } from '../shared/symbols.ts'
-import { useConfig, client, offline, logo, providerLabel } from './lib/data.ts'
+import { useConfig, client, logo } from './lib/data.ts'
+import { marketName } from '../shared/model.ts'
+import { disconnect, lastSource, localEnabled, selected, subscribe } from './lib/localMarkets.ts'
+import { MarketConnection } from './components/MarketConnection.tsx'
 import {
   change,
   now,
@@ -93,7 +98,7 @@ import { Monitor, Ticket, type StageQuote } from './components/Paper.tsx'
 import { loadPanel } from './components/loadPanel.tsx'
 import { GroupPicker } from './components/GroupPicker.tsx'
 import { Watchlist } from './components/Watchlist.tsx'
-import { linked, publicDesk, ephemeral } from './lib/deviceStorage.ts'
+import { linked } from './lib/deviceStorage.ts'
 import type { DiscoveryProps } from './discovery/market.ts'
 import {
   Sections,
@@ -204,11 +209,20 @@ type Popup =
   | 'chart'
   | 'arrange'
   | 'search'
+  | 'public'
+  | 'aries'
   | 'settings'
   | 'alerts'
   | 'notes'
   | null
+function onFeedChange(update: () => void) {
+  return subscribe(() => {
+    client.removeQueries({ predicate: (q) => q.queryKey[0] !== 'status' })
+    update()
+  })
+}
 export function App() {
+  const source = useSyncExternalStore(onFeedChange, selected)
   const status = useConfig()
   if (!status.data)
     return (
@@ -225,9 +239,11 @@ export function App() {
         )}
       </main>
     )
+  if (source === 'ended')
+    return <MarketConnection provider={lastSource()!} reconnect close={disconnect} />
   return (
-    <FxScope demo>
-      <Workstation source="demo" caps={status.data} />
+    <FxScope key={source} demo={source === 'demo'}>
+      <Workstation source={source} caps={status.data} />
     </FxScope>
   )
 }
@@ -357,7 +373,7 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
   const { tab, symbol } = w
   const showDigest = tab === 'Monitor' && monitor === 'Portfolio Digest'
   const missingFeed =
-    publicDesk &&
+    source !== 'demo' &&
     (showDigest ||
       (tab === 'Trade' && trade === 'Depth Map') ||
       (tab === 'Analyze' &&
@@ -371,13 +387,8 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
       delete document.documentElement.dataset.skin
     }
   }, [w.classic])
-  const state =
-    source === 'demo'
-      ? offline
-        ? 'Offline · Simulated session'
-        : 'Simulated session'
-      : sessionLabel(clock)
-  const [preferLast, selectLast] = useState(ephemeral)
+  const state = source === 'demo' ? 'Offline · Simulated session' : sessionLabel(clock)
+  const [preferLast, selectLast] = useState(true)
   const closed = state === 'Market closed' && !preferLast
   const windows = useChartWindows(w, source, notify)
   const { list, main, other, quotes, universe, active, loading } = useUniverse(
@@ -454,7 +465,7 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
     symbol +
     ' · ' +
     tab +
-    (source !== 'demo' ? ' · ' + providerLabel : ' · Simulation')
+    (source !== 'demo' ? ' · ' + marketName(source) + ' · Paper only' : ' · Simulation')
   useEffect(() => {
     document.title = instructions
   }, [instructions])
@@ -909,6 +920,12 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
                   patch(v)
                 }}
               />
+              {localEnabled && source === 'demo' && width >= 1360 && (
+                <button className="tool-chip local-connect" {...dialogButton(() => open('public'))}>
+                  <Plug size={14} />
+                  Connect data
+                </button>
+              )}
               <Menu
                 className={'feed ' + source}
                 label="Data source"
@@ -916,17 +933,48 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
                 button={
                   <>
                     <span className={'status-dot ' + (main.error ? 'broken' : '')} />
-                    {source !== 'demo' ? providerLabel : 'Demo'}
+                    {marketName(source)}
                     <ChevronDown size={13} />
                   </>
                 }
               >
                 {(close) => (
                   <>
-                    <span className="menu-label">Simulated market data</span>
+                    <span className="menu-label">
+                      {source === 'demo' ? 'Simulated market data' : 'Market data · Paper only'}
+                    </span>
                     <Item current onClick={close}>
-                      <Activity size={14} /> Demo session
+                      <Activity size={14} />{' '}
+                      {source === 'demo' ? 'Demo session' : marketName(source) + ' connected'}
                     </Item>
+                    {localEnabled &&
+                      (source === 'demo' ? (
+                        <>
+                          <hr />
+                          <span className="menu-label">Connect market data</span>
+                          {(['public', 'aries'] as const).map((feed) => (
+                            <Item
+                              key={feed}
+                              onClick={() => {
+                                close()
+                                open(feed)
+                              }}
+                            >
+                              {marketName(feed)}{' '}
+                              <small>{feed === 'public' ? 'API key' : 'ID + secret'}</small>
+                            </Item>
+                          ))}
+                        </>
+                      ) : (
+                        <Item
+                          onClick={() => {
+                            close()
+                            disconnect()
+                          }}
+                        >
+                          Disconnect {marketName(source)}
+                        </Item>
+                      ))}
                     {state === 'Market closed' && (
                       <>
                         <hr />
@@ -1254,8 +1302,8 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
                     <section className="public-missing">
                       <strong>This view needs a separate data feed.</strong>
                       <p>
-                        Public supplies quotes, price history and options chains here. You can open this
-                        view with simulated data.
+                        {marketName(source)} supplies quotes, price history and option chains here. You
+                        can open this view with simulated data.
                       </p>
                       <div>
                         <button className="action" onClick={() => go('Charts')}>
@@ -1556,15 +1604,7 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
               {state}
             </span>
             <span className="clock">
-              {source === 'demo' ? (
-                offline && width < 366 ? (
-                  time(asOf) + ' ET'
-                ) : (
-                  timestamp(asOf)
-                )
-              ) : (
-                <Clock />
-              )}
+              {source === 'demo' ? width < 366 ? time(asOf) + ' ET' : timestamp(asOf) : <Clock />}
             </span>
             <span className="last-print">
               {closed
@@ -1665,6 +1705,7 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
           {popup === 'guide' && (
             <Panel name="Workstation guide" close={() => open(null)}>
               <Guide
+                source={source}
                 initial={guideSearch}
                 jump={(destination) =>
                   destination.group === 'Go to' && destination.label === 'Positions'
@@ -1734,9 +1775,13 @@ function Workstation({ caps, source }: { caps: Capabilities; source: Source }) {
               />
             </Suspense>
           )}
+          {localEnabled && source === 'demo' && (popup === 'public' || popup === 'aries') && (
+            <MarketConnection key={popup} provider={popup} choose={open} close={() => open(null)} />
+          )}
           {popup === 'settings' && (
             <Panel name="Workspace settings" close={() => open(null)}>
               <Settings
+                onConnect={open}
                 customize={() => open('navigation')}
                 quoteText={quoteText}
                 onQuoteText={setQuoteText}

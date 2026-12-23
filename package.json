@@ -14,7 +14,8 @@
   },
   "scripts": {
     "build": "tsc --noEmit && vite build",
-    "start": "node scripts/serve.mjs",
+    "start": "node --experimental-strip-types scripts/serve.mjs",
+    "start:demo": "npm start -- --demo",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "format": "prettier --write .",

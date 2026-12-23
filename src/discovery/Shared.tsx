@@ -1,4 +1,4 @@
-import { providerLabel } from '../lib/workstationTransport.ts'
+import { marketName } from '../../shared/model.ts'
 import { ChartCandlestick, Layers2 } from 'lucide-react'
 import { time, timestamp } from '../lib/format.ts'
 import type { DiscoveryProps } from './market.ts'
@@ -56,7 +56,7 @@ export function Snapshot({
       </span>
       <span className="dc-dot" />
       <span title={asOf > 0 ? 'Quote snapshot ' + timestamp(asOf) : 'No quote snapshot yet'}>
-        {source !== 'demo' ? providerLabel : 'Demo'}{' '}
+        {marketName(source)}{' '}
         {closeDate
           ? '· ' + closeDate
           : asOf > 0

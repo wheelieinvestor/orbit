@@ -1,6 +1,8 @@
 import { siteName } from '../lib/edition.ts'
 import { lazy, Suspense } from 'react'
-import { Check } from 'lucide-react'
+import { Check, ChevronRight } from 'lucide-react'
+import { marketName } from '../../shared/model.ts'
+import { disconnect, localEnabled, type LocalSource } from '../lib/localMarkets.ts'
 import type { Capabilities, Source } from '../../shared/model.ts'
 import { type Link, type Workspace, groupSymbol, groups } from '../lib/store.ts'
 import { Dialog } from './Core.tsx'
@@ -9,6 +11,7 @@ import { timestamp } from '../lib/format.ts'
 const FileSettings = lazy(() => import('./FileSettings.tsx'))
 
 export function Settings({
+  onConnect,
   customize,
   quoteText,
   onQuoteText,
@@ -25,6 +28,7 @@ export function Settings({
   onDisplay,
 }: {
   close: () => void
+  onConnect: (source: LocalSource) => void
   customize: () => void
   quoteText: string
   onQuoteText: (size: 'small' | 'standard' | 'large') => void
@@ -45,24 +49,42 @@ export function Settings({
         <h3>Market data</h3>
         <button
           className="source-row"
-          aria-pressed={source === 'demo'}
+          aria-pressed={true}
           onClick={() => {
             close()
           }}
         >
           <span>
-            <b>Demo session</b>
+            <b>{source === 'demo' ? 'Demo session' : marketName(source) + ' connected'}</b>
             <small>
-              Simulated prices
-              {caps.demoTime ? ' · ' + timestamp(caps.demoTime) : ''}
+              {source === 'demo'
+                ? 'Simulated prices · ' + timestamp(caps.demoTime)
+                : 'Market data · Paper orders only'}
             </small>
           </span>
-          {source === 'demo' && <Check size={17} />}
+          <Check size={17} />
         </button>
+        {localEnabled &&
+          (source === 'demo' ? (
+            (['public', 'aries'] as const).map((feed) => (
+              <button key={feed} className="source-row" onClick={() => onConnect(feed)}>
+                <span>
+                  <b>Connect {marketName(feed)}</b>
+                  <small>
+                    {feed === 'public' ? 'Personal API key' : 'Personal client ID and secret'}
+                  </small>
+                </span>
+                <ChevronRight size={16} />
+              </button>
+            ))
+          ) : (
+            <button className="source-row" onClick={disconnect}>
+              Disconnect {marketName(source)} and return to demo
+            </button>
+          ))}
         <p>
-          This edition generates sample data in your browser. Orders are simulated. Your layouts, notes
-          and paper trading history can stay in this browser. Use a separate browser profile on a shared
-          computer.
+          All orders are simulated. Your layouts, notes and paper trading history can stay in this
+          browser. Use a separate browser profile on a shared computer.
         </p>
         <h3>Appearance</h3>
         <label className="check-line">

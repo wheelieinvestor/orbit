@@ -7,7 +7,7 @@ import { exposure, paperHoldings, sandbox, groupRisk, type RiskRow, type RiskGro
 import { useBeta, BetaControls } from './useBeta.tsx'
 import { completedSession } from '../../shared/sessions.ts'
 import { now } from '../lib/format.ts'
-import type { Source } from '../../shared/model.ts'
+import { marketName, type Source } from '../../shared/model.ts'
 import '../components/paperRisk.css'
 
 type Props = DiscoveryProps & { book: PaperBook; portfolio: boolean }
@@ -90,7 +90,7 @@ function RiskView({ book, lists, source, quotes, error, asOf, closeDate }: Props
           </button>
         ))}
         <span className="tw-badge">
-          Demo · Simulated · {closeDate ? 'Close ' + closeDate : timestamp(asOf || null)}
+          {marketName(source)} · Simulated · {closeDate ? 'Close ' + closeDate : timestamp(asOf || null)}
         </span>
       </div>
       {hypothetical && (

@@ -216,7 +216,11 @@ export default function TapeGadget(props: Props) {
     )
   if (props.source === 'demo') return <Simulation {...props} />
   if (location.protocol !== 'https:')
-    return <div className="sg-meta">Use the HTTPS workstation for Aries market data.</div>
+    return (
+      <div className="sg-meta">
+        The local feed provides quotes and charts. Streaming prints require a separate feed.
+      </div>
+    )
   return (
     <Connected
       view={props.view}

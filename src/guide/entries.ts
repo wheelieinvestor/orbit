@@ -11,8 +11,9 @@ export const guideEntries: readonly GuideEntry[] = [
       label: 'Workspace settings',
     },
     how: 'Choose Classic desktop and adjust density or layout. Drag the watchlist or order panel edge to resize it.',
-    limit: 'Install-free browser workspace. Layouts are stored in this browser and can be exported.',
-    terms: 'appearance setup design tos',
+    limit:
+      'In a local build, open Workspace settings to connect Public or Aries for market data. Layouts stay in this browser.',
+    terms: 'appearance setup design tos public aries api key connect data source',
   },
   {
     id: '1.2',
@@ -20,7 +21,7 @@ export const guideEntries: readonly GuideEntry[] = [
     url: 'https://toslc.thinkorswim.com/center/howToTos/thinkManual/Getting-Started/Account-Features',
     target: { group: 'Monitor', label: 'Activity and Positions' },
     how: 'Open Monitor to review the simulated portfolio and its pending paper orders.',
-    limit: 'This build has no brokerage connection.',
+    limit: 'Optional data connections supply prices. Monitor shows paper positions and orders only.',
     terms: 'read only balances',
   },
   {
@@ -473,7 +474,7 @@ export const guideEntries: readonly GuideEntry[] = [
       label: 'Paper orders',
     },
     how: 'Read the ticket warning or cancellation reason and check available funds, shares and quote age before revising.',
-    limit: 'Order validation and fills use simulated prices.',
+    limit: 'Orders and fills are simulated using the selected price source.',
     terms: 'reject',
   },
   {

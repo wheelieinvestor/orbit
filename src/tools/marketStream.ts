@@ -18,7 +18,7 @@ export const statusLabels = {
 type Status = keyof typeof statusLabels
 type Capture = Pick<PrintCapture, 'receive' | 'clear'>
 
-// Replay uses local samples. Network feeds are unavailable in this edition.
+// Replay uses local samples. Local market connections provide snapshots, without a tape stream.
 export function useStream(_symbol: string | null, _capture?: Capture, _manual = false) {
   const locations: QuoteMatches['locations'] = new WeakMap()
   const status = 'unavailable' as Status

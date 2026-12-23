@@ -4,7 +4,7 @@ Created by [Wheelie Investor](https://github.com/wheelieinvestor) · [Apache 2.0
 
 I built Orbit as an independent, open-source remake of the **thinkorswim desktop experience**. Pick a symbol in your watchlist, follow it across three linked charts and place a paper trade from the order ladder.
 
-**This version runs locally with simulated data.** You can try it without a brokerage account, API key or real money.
+**Start with simulated data or [connect Public or Aries locally](#connect-market-data).** Orbit runs on your computer. All orders are paper trades, even with a data connection.
 
 ## Support Orbit
 
@@ -13,7 +13,7 @@ If you’re opening an account with one of the platforms that supplies data to t
 - **[Public](https://public.com/atg)** — Market data through the Public API in the hosted version. Referral link.
 - **[Aries](https://try.aries.com/wheelie-investor)** — Market data and optional account and trading access in the hosted version. Paid partnership. For U.S. customers. Brokerage services provided by RAM Financial LLC (d/b/a Aries), member FINRA/SIPC.
 
-Both links are optional. Opening an account does not enable a live connection in this simulator.
+Both links are optional. Opening an account does not connect it to Orbit automatically.
 
 ![Orbit’s Classic desktop with three simulated charts, a watchlist and a paper trading ladder](docs/desktop.png)
 
@@ -42,11 +42,22 @@ Open [the Classic desktop](http://127.0.0.1:4966/demo) on the same computer. Use
 
 Use **Alt+K** or **Option+K** to find a command. **Workspace → Workstation guide** explains the tools and their limits.
 
+## Connect market data
+
+Start Orbit with `npm start`. In the local app, choose **Connect data** on a wide desktop or open **Demo** in the top bar. You can also use **Workspace settings → Market data**.
+
+- **Public** — Open Settings → API in Public and create a [secret key](https://public.com/api/docs/resources/authorization/create-personal-access-token). Choose **Public**, paste the key and select **Connect Public**. Orbit looks up the first eligible brokerage account locally to request market data.
+- **Aries** — In Client Center, choose **API → Generate Key**. Use a [personal client](https://www.aries.com/docs/api-reference/oauth2/client-credentials) with market data and options access. Copy both the personal client ID and the one-time secret. Choose **Aries**, paste each value into its own field and select **Connect Aries**. Partner and MCP keys use different sign-in flows.
+
+Orbit checks a SPY quote before switching the desk. Look for the provider name in the top bar. Choose it and select **Disconnect** to return to the demo or change providers. Reloading starts a fresh demo. To disable credential entry entirely, stop the server and run `npm run start:demo`.
+
+The local connections poll for quotes, chart history, option expirations and option chains. Coverage, delays and available fields depend on your provider and permissions. Some views require additional feeds, including streaming prints and company research. **Monitor** shows your paper account. This build has no live order route.
+
 ## Where the data lives
 
-The included session is fixed. Charts, prices and fills are illustrative. They do not predict actual execution prices or investment results. Imported files, notes and paper trades can contain sensitive information. Keep them private, especially on shared computers. Clearing browser data can erase saved work.
+Use a trusted build on your own computer. The browser sends credentials to the included server on `127.0.0.1`. It keeps them in memory for this session, renews short-lived tokens and contacts the selected provider over HTTPS. There is no Orbit cloud relay. See [security and privacy](SECURITY.md) for limits, timeouts and key safety.
 
-This edition has no brokerage login, order gateway or production deployment. Do not put credentials in a settings file, issue or pull request. The hosted service is maintained separately. See [security and privacy](SECURITY.md).
+Paper trades, layouts, notes and imported files may contain sensitive information. Keep them private, especially on shared computers. Clearing browser data can erase saved work. Paper fills are illustrative and cannot predict actual execution prices.
 
 ## For contributors
 
