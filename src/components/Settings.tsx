@@ -126,6 +126,10 @@ export function Settings({
           ·{' '}
           <a href="/licenses/orbit-notice.txt" target="_blank" rel="noopener noreferrer">
             Project credits
+          </a>{' '}
+          ·{' '}
+          <a href="/licenses/orbit-license.txt" target="_blank" rel="noopener noreferrer">
+            Apache 2.0 license
           </a>
         </p>
         <p>

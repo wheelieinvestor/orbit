@@ -9,11 +9,13 @@ export default defineConfig({
       name: 'orbit-credits',
       apply: 'build',
       generateBundle() {
-        this.emitFile({
-          type: 'asset',
-          fileName: 'licenses/orbit-notice.txt',
-          source: readFileSync(new URL('./NOTICE', import.meta.url)),
-        })
+        for (const document of ['LICENSE', 'NOTICE']) {
+          this.emitFile({
+            type: 'asset',
+            fileName: `licenses/orbit-${document.toLowerCase()}.txt`,
+            source: readFileSync(new URL(`./${document}`, import.meta.url)),
+          })
+        }
       },
     },
   ],

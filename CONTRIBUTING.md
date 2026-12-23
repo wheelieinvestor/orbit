@@ -27,4 +27,8 @@ The browser tests start a separate local server on port 4968. To use an installe
 
 Add focused tests for changes to calculations, imports, paper orders and storage. When changing layouts, check both desktop and phone widths. Submit only source files and synthetic examples. Keep account access, secrets, deployment configuration and broker-sourced datasets out of pull requests. See [SECURITY.md](SECURITY.md) for private reports.
 
+## Licensing
+
+By default, contributions intentionally submitted for inclusion in Orbit are covered by the [Apache License 2.0](LICENSE). Keep the applicable credits in [NOTICE](NOTICE).
+
 If a change introduces a runtime dependency or asset, include its origin, license and required notices. Only contribute material you have permission to share.

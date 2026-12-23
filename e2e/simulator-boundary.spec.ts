@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
 test('the static server serves the UI but has no broker or credential routes', async ({ request }) => {
@@ -27,6 +28,27 @@ test('the static server serves the UI but has no broker or credential routes', a
   expect((await request.get('/demo', { headers: { Origin: 'https://example.invalid' } })).status()).toBe(
     403,
   )
+})
+
+test('workspace settings serve the license and credits locally without redirects', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/demo')
+  await page.getByRole('button', { name: 'Workspace settings', exact: true }).click()
+  for (const [name, file] of [
+    ['Apache 2.0 license', 'LICENSE'],
+    ['Project credits', 'NOTICE'],
+  ]) {
+    const link = page.getByRole('link', { name, exact: true })
+    await expect(link).toBeVisible()
+    const url = new URL(await link.evaluate((a: HTMLAnchorElement) => a.href))
+    expect(url.origin).toBe(new URL(page.url()).origin)
+    const response = await request.get(url.href, { maxRedirects: 0 })
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('text/plain')
+    expect(await response.text()).toBe(await readFile(file, 'utf8'))
+  }
 })
 
 test('a stale provider setting and URL cannot connect an account or route a paper order', async ({

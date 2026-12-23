@@ -1,6 +1,6 @@
 # Orbit
 
-Created by [Wheelie Investor](https://github.com/wheelieinvestor).
+Created by [Wheelie Investor](https://github.com/wheelieinvestor) · [Apache 2.0](LICENSE)
 
 A desktop-first market simulator for charting, options analysis and paper trading. Choose a symbol once and follow it across a watchlist, three linked charts and the order ladder.
 
@@ -58,7 +58,9 @@ The app is written in React and TypeScript. Start with the [contribution guide](
 
 ## License and credits
 
-Copyright © 2026 Wheelie Investor. The original Orbit code is available for public review. An open-source license has not yet been granted. See the [project credits](NOTICE) and [third-party licenses](THIRD_PARTY_NOTICES.md).
+Copyright © 2026 Wheelie Investor. Orbit’s original code is available under the [Apache License 2.0](LICENSE). You can use, modify and distribute it, including commercially.
+
+When distributing a modified version, include the license, mark the files you changed and preserve applicable notices, including the Wheelie Investor credit in [NOTICE](NOTICE). [Third-party components](THIRD_PARTY_NOTICES.md) retain their own licenses.
 
 Suggested credit
 
