@@ -2,9 +2,18 @@
 
 Created by [Wheelie Investor](https://github.com/wheelieinvestor) · [Apache 2.0](LICENSE)
 
-A desktop-first market simulator for charting, options analysis and paper trading. Choose a symbol once and follow it across a watchlist, three linked charts and the order ladder.
+I built Orbit as an independent, open-source remake of the **thinkorswim desktop experience**. Pick a symbol in your watchlist, follow it across three linked charts and place a paper trade from the order ladder.
 
-**Runs locally.** The workstation generates sample prices in your browser. No account, API key or real money is needed. Orders stay in the simulator.
+**This version runs locally with simulated data.** You can try it without a brokerage account, API key or real money.
+
+## Support Orbit
+
+If you’re opening an account with one of the platforms that supplies data to the hosted version of Orbit, please use my referral links to support my work. I may receive compensation for qualifying sign-ups.
+
+- **[Public](https://public.com/atg)** — Market data through the Public API in the hosted version. Referral link.
+- **[Aries](https://try.aries.com/wheelie-investor)** — Market data and optional account and trading access in the hosted version. Paid partnership. For U.S. customers. Brokerage services provided by RAM Financial LLC (d/b/a Aries), member FINRA/SIPC.
+
+Both links are optional. Opening an account does not enable a live connection in this simulator.
 
 ![Orbit’s Classic desktop with three simulated charts, a watchlist and a paper trading ladder](docs/desktop.png)
 
@@ -32,15 +41,6 @@ Open [the Classic desktop](http://127.0.0.1:4966/demo) on the same computer. Use
 3. Open **Monitor** to see paper positions and the account statement. Explore **Scan** for filters and **Tools → Strategy Lab** for historical tests.
 
 Use **Alt+K** or **Option+K** to find a command. **Workspace → Workstation guide** explains the tools and their limits.
-
-## Support Orbit
-
-If you’re opening an account with one of the platforms that supplies data to the hosted version of Orbit, please use my referral links to support my work. I may receive compensation for qualifying sign-ups.
-
-- [Aries](https://try.aries.com/wheelie-investor) — Market data and optional account and trading access in the hosted version. Paid partnership. For U.S. customers. Brokerage services provided by RAM Financial LLC (d/b/a Aries), member FINRA/SIPC.
-- [Public](https://public.com/atg) — Market data through the Public API in the hosted version. Referral link.
-
-Both links are optional. Opening an account does not enable a live connection in this simulator.
 
 ## Where the data lives
 
