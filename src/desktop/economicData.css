@@ -1,0 +1,333 @@
+.ed-root {
+  --ed-bar: var(--desk-toolbar, var(--raised));
+  --ed-head: var(--desk-table-head, var(--panel));
+  --ed-row: var(--desk-row, var(--panel));
+  --ed-rule: var(--desk-rule, var(--line));
+  --ed-control: var(--desk-control, var(--deep));
+  --ed-active: var(--desk-current, var(--soft));
+  --ed-alt: var(--desk-stripe, var(--deep));
+  container: economy / inline-size;
+  flex: 1 1 auto;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--desk-canvas, var(--bg));
+  color: var(--text);
+  font: 12px/1.4 var(--font);
+}
+.ed-root header,
+.ed-tools,
+.ed-root h3,
+.ed-legend,
+.ed-root [role='group'],
+.ed-tools label {
+  display: flex;
+  align-items: center;
+  gap: 5px 9px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.ed-root header,
+.ed-tools,
+.ed-root h3,
+.ed-legend {
+  padding: 6px 9px;
+  background: var(--ed-bar);
+  border-bottom: 1px solid var(--line);
+}
+.ed-root h2,
+.ed-root h3 {
+  font: 600 12px var(--font);
+}
+.ed-root header > small,
+.ed-tools > span,
+.ed-root h3 [role='group'],
+.ed-root h3 b {
+  margin-left: auto;
+}
+.ed-root small,
+.ed-tools,
+.ed-root p,
+.ed-legend {
+  color: var(--muted);
+  font: 11px/1.5 var(--font);
+}
+.ed-root p {
+  padding: 6px 9px;
+}
+.ed-root .ed-warning,
+.ed-root [role='alert'] {
+  color: var(--gold);
+}
+.ed-root [role='group'] {
+  gap: 0;
+}
+.ed-root [role='group'] span {
+  padding: 0 8px;
+  font: 11px var(--mono);
+}
+.ed-root button,
+.ed-root select {
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--ed-control);
+  padding: 3px 9px;
+  min-height: 27px;
+  color: var(--text);
+  font: 500 11.5px/1.4 var(--font);
+  min-width: 0;
+  max-width: 100%;
+}
+.ed-root button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.ed-root button:hover:enabled,
+.ed-root tr:hover {
+  background: var(--desk-hover, var(--soft));
+}
+.ed-root button[aria-pressed='true'] {
+  color: var(--desk-active-text, var(--blue));
+  background: var(--desk-active, var(--soft));
+}
+.ed-tools,
+.ed-root thead th {
+  background: var(--ed-head);
+}
+.ed-tools label {
+  gap: 3px 6px;
+}
+.ed-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px;
+}
+.ed-body > p {
+  padding: 0 4px;
+}
+.ed-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  background: var(--ed-row);
+}
+.ed-summary button {
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  display: grid;
+  justify-content: start;
+  justify-items: start;
+  text-align: left;
+  gap: 2px;
+  padding: 6px 10px;
+  font: 11px var(--font);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.ed-summary button:last-child {
+  border-right: 0;
+}
+.ed-root b {
+  color: var(--text);
+  font: 400 12px/1.45 var(--mono);
+}
+.ed-summary b {
+  font-size: 16px;
+}
+.ed-chart {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) minmax(305px, 32%);
+}
+.ed-plot,
+.ed-body section {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--ed-row);
+}
+.ed-plot {
+  display: flex;
+  flex-direction: column;
+}
+.ed-plot svg {
+  width: 100%;
+  display: block;
+  outline-offset: -2px;
+  color: var(--muted);
+  cursor: crosshair;
+  touch-action: pan-y;
+  margin: auto 0;
+}
+.ed-plot svg:focus-visible {
+  outline: 1px solid var(--blue);
+}
+.ed-plot text {
+  fill: currentColor;
+  font: 10.5px var(--mono);
+}
+.ed-plot .ed-grid {
+  stroke: var(--ed-rule);
+}
+.ed-plot .ed-zero,
+.ed-plot .ed-guide {
+  stroke: var(--muted);
+  stroke-dasharray: 3 3;
+}
+.ed-plot .ed-a,
+.ed-legend span:nth-of-type(1) b {
+  color: var(--blue);
+}
+.ed-plot .ed-b,
+.ed-legend span:nth-of-type(2) b {
+  color: var(--gold);
+}
+.ed-legend {
+  background: var(--ed-head);
+}
+.ed-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+}
+.ed-root table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.ed-root td,
+.ed-root th {
+  text-align: right;
+  font: 11.5px/1.25 var(--mono);
+  padding: 3px 9px;
+  height: 26px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+.ed-root th {
+  font: 500 11px var(--font);
+  color: var(--muted);
+}
+.ed-root tr:nth-child(even) {
+  background: var(--ed-alt);
+}
+.ed-root tr.ed-current {
+  background: var(--ed-active);
+}
+.ed-root :is(td, th):first-child {
+  text-align: left;
+}
+.ed-root td:first-child {
+  padding: 0;
+}
+.ed-root td button,
+.ed-root td button[aria-pressed='true'] {
+  width: 100%;
+  border: 0;
+  justify-content: start;
+  padding: 3px 9px;
+  min-height: 25px;
+  background: none;
+  color: var(--text);
+  font: 11.5px var(--mono);
+}
+.ed-snapshot :is(td, th) {
+  height: 22px;
+  padding: 2px 7px;
+}
+.ed-snapshot td button {
+  font: 11px var(--font);
+  min-height: 22px;
+  padding: 1px 7px;
+}
+.ed-root .positive {
+  color: var(--up);
+}
+.ed-root .negative {
+  color: var(--down);
+}
+@container economy (max-width:800px) {
+  .ed-chart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ed-root header > small,
+  .ed-tools > span {
+    margin-left: 0;
+  }
+}
+@container economy (max-width:560px) {
+  .ed-root header,
+  .ed-tools,
+  .ed-root h3,
+  .ed-legend {
+    padding: 6px;
+    gap: 5px 6px;
+  }
+  .ed-root header h2 {
+    order: -2;
+  }
+  .ed-root header small {
+    order: -1;
+    margin-left: auto;
+  }
+  .ed-root header [role='group']:first-of-type {
+    width: 100%;
+  }
+  .ed-root button,
+  .ed-root select,
+  .ed-snapshot td button,
+  .ed-root td button {
+    min-height: 32px;
+  }
+  .ed-root button,
+  .ed-root select {
+    padding-inline: 6px;
+  }
+  .ed-root header button {
+    font-size: 11px;
+  }
+  .ed-root header [role='group'] button {
+    flex: auto;
+  }
+  .ed-tools label {
+    flex: 1 1 115px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ed-tools [role='group'] {
+    flex: 1 0 100%;
+  }
+  .ed-tools [role='group'] button {
+    flex: 1;
+  }
+  .ed-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ed-summary button {
+    border-bottom: 1px solid var(--line);
+    padding: 6px;
+  }
+  .ed-summary b {
+    font-size: 14px;
+  }
+  .ed-root td,
+  .ed-root th,
+  .ed-root td button {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  .ed-root .ed-scroll :is(td, th):first-child {
+    position: sticky;
+    left: 0;
+    background: var(--ed-row);
+  }
+  .ed-root .ed-scroll .ed-current td:first-child {
+    background: var(--ed-active);
+  }
+  .ed-root .ed-scroll thead th:first-child {
+    background: var(--ed-head);
+  }
+}

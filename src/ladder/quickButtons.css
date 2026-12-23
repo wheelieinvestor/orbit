@@ -1,0 +1,115 @@
+.ld-active > .ld-command-row {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.ld-active > .ld-sizes {
+  display: flex;
+  flex-wrap: wrap;
+}
+.ld-ladder .ld-sizes button {
+  flex: 1 1 auto;
+  min-width: 30px;
+  padding-inline: 5px;
+  font-family: var(--mono);
+}
+.ld-active .ld-sizes .ld-button-settings {
+  flex: 0 0 30px;
+  display: grid;
+  place-items: center;
+}
+.ld-top .ld-config .ld-quick-open[aria-expanded='true'] {
+  background: var(--desk-active, var(--raised));
+  color: var(--blue);
+}
+.ld-button-setup fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ld-button-setup legend {
+  padding: 0;
+  margin-bottom: 5px;
+  font: 600 12px var(--font);
+}
+.ld-button-setup fieldset > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ld-button-setup :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  min-height: 32px;
+  color: var(--text);
+  font: 12px var(--font);
+  background: var(--desk-control, var(--deep));
+  border: 1px solid var(--desk-border, var(--line));
+  padding: 4px 6px;
+  flex: 1 0 104px;
+}
+.ld-button-setup input {
+  flex-basis: 74px;
+  font-family: var(--mono);
+}
+.ld-button-setup .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: sticky;
+  bottom: 0;
+  background: var(--desk-canvas, var(--panel));
+  padding-block: 6px;
+}
+.ld-button-setup p[role='alert'] {
+  color: var(--gold);
+}
+.ld-ladder .ld-active .ld-command-row button {
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  line-height: 1.26;
+}
+@container ladder (max-width:245px) {
+  .ld-top:has(.ld-quick-open) {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+  .ld-top .ld-config {
+    margin-left: auto;
+  }
+}
+@media (pointer: coarse) {
+  .ld-button-setup :is(select, input, button) {
+    min-height: 38px;
+  }
+  .ld-button-setup input {
+    font-size: 16px;
+    flex-basis: 100px;
+  }
+  .ld-active .ld-sizes button,
+  .ld-active .ld-sizes .ld-button-settings {
+    min-height: 34px;
+    min-width: 34px;
+  }
+}
+@media (max-width: 370px) {
+  .ld-button-setup.modal-body {
+    padding: 12px;
+    gap: 10px;
+  }
+  .ld-button-setup select {
+    flex-basis: 80px;
+    padding-inline: 2px;
+    font-size: 11.5px;
+  }
+  .ld-button-setup input {
+    flex-basis: 75px;
+  }
+  .ld-button-setup.modal-body .actions button {
+    padding-inline: 6px;
+    font-size: 11.5px;
+  }
+}

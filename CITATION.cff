@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: 'If you build on Orbit, please credit Wheelie Investor and link to the original project.'
+title: 'Orbit'
+type: software
+authors:
+  - name: 'Wheelie Investor'
+    website: 'https://github.com/wheelieinvestor'
+repository-code: 'https://github.com/wheelieinvestor/orbit'
+url: 'https://github.com/wheelieinvestor/orbit'
+version: '0.1.0'

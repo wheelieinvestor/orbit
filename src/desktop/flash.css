@@ -1,0 +1,95 @@
+.mf-feed {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.mf-feed .mf-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 2px;
+}
+.mf-feed select {
+  background: var(--deep);
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+.mf-feed .icon-btn {
+  min-width: 26px;
+  min-height: 28px;
+}
+.mf-feed .mf-settings {
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.mf-settings label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 25px;
+  cursor: pointer;
+}
+.mf-settings label select {
+  flex: 0 1 85px;
+  margin-left: auto;
+}
+.mf-analysts p b {
+  display: block;
+  color: var(--text);
+  font-weight: 580;
+}
+.mf-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.mf-entry .mf-event {
+  display: grid;
+  text-align: left;
+  gap: 3px;
+  grid-template-columns: minmax(0, 1fr);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 12px;
+  padding: 6px 3px;
+  min-height: 42px;
+}
+.mf-event > span:first-child {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+}
+.mf-event b {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--blue);
+}
+.mf-event time {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.mf-entry:has(:focus-visible),
+.mf-entry:hover {
+  background: var(--desk-hover, var(--raised));
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .mf-feed :is(.icon-btn, select, .mf-settings label, .mf-analysts button) {
+    min-height: 36px;
+    min-width: 34px;
+  }
+  .mf-feed select {
+    font-size: 16px;
+  }
+}

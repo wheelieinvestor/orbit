@@ -1,0 +1,111 @@
+.position-groups-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 15px;
+  font-size: 12px;
+  max-height: calc(90dvh - 70px);
+  overflow: auto;
+  color: var(--text);
+  line-height: 1.45;
+}
+.position-groups-editor > * {
+  flex: none;
+}
+.position-groups-editor :is(form, .pg-line, footer),
+.position-beta .tw-actions,
+.position-beta label {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.position-groups-editor :is(input:not([type='checkbox']), select),
+.position-beta :is(select, button) {
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--desk-control, var(--deep));
+  color: var(--text);
+  border-radius: 3px;
+  min-width: 0;
+  min-height: 29px;
+  max-width: 100%;
+  padding: 4px 7px;
+  font: inherit;
+}
+.position-groups-editor .pg-line {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.position-groups-editor .pg-line strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.position-groups-editor form input {
+  flex: 1 1 104px;
+}
+.position-groups-editor :is(h3, p) {
+  margin: 0;
+}
+.position-groups-editor h3 {
+  font-size: 13px;
+}
+.position-groups-editor :is(p, [role='alert']),
+.position-beta :is(p, .tw-badge) {
+  color: var(--muted);
+}
+.position-groups-editor [role='alert'] {
+  color: var(--down);
+}
+.position-groups-editor footer {
+  justify-content: flex-end;
+  background: var(--panel);
+  padding: 5px 0;
+}
+.position-beta {
+  font-size: 12px;
+  background: var(--desk-row, var(--panel));
+  border-bottom: 1px solid var(--line);
+}
+.position-beta p {
+  line-height: 1.35;
+  margin: 4px 9px;
+}
+.position-beta progress {
+  width: 100%;
+  height: 5px;
+}
+.position-beta .tw-actions {
+  padding: 5px 9px;
+  background: var(--desk-toolbar, var(--raised));
+  border-bottom: 1px solid var(--line);
+}
+.position-beta .tw-actions button:hover:enabled,
+.position-activity button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.terminal .monitor .position-table :is(.paper-group, tfoot) td {
+  background: var(--desk-toolbar, var(--raised));
+  font-weight: 600;
+}
+.terminal .monitor .position-table .paper-group button {
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.terminal .monitor .position-table .paper-group button svg {
+  flex: none;
+}
+.terminal .monitor .position-table tfoot td {
+  border-top: 1px solid var(--desk-border, var(--line));
+}
+@media (max-width: 679px) {
+  .position-groups-editor :is(select, .icon-btn, button, input:not([type='checkbox'])),
+  .position-beta :is(select, button) {
+    min-height: 34px;
+  }
+  .position-beta p {
+    font-size: 11px;
+  }
+}

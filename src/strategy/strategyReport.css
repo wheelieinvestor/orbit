@@ -1,0 +1,150 @@
+.modal.wide:has(.sl-statement) {
+  width: min(960px, calc(100vw - 24px));
+}
+.sl-statement {
+  max-height: calc(87dvh - 56px);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  container-type: inline-size;
+  background: var(--panel);
+  font: 12px/1.45 var(--font);
+  color: var(--text);
+}
+.sl-statement header,
+.sl-report-controls,
+.sl-report-controls button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.sl-statement header,
+.sl-report-controls,
+.sl-statement footer {
+  padding: 8px 10px;
+  background: var(--desk-toolbar, var(--soft));
+  border-bottom: 1px solid var(--line);
+}
+.sl-statement header strong {
+  margin-left: auto;
+  color: var(--gold);
+  font-weight: 500;
+}
+.sl-statement dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.sl-statement dl div {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sl-statement dt,
+.sl-statement p,
+.sl-statement header span {
+  color: var(--muted);
+}
+.sl-statement dd {
+  margin: 2px 0 0;
+  font: 12px var(--mono);
+}
+.sl-statement .sl-report-controls span {
+  flex: 1;
+  min-width: 135px;
+}
+.sl-statement .sl-report-controls :is(button, select) {
+  padding: 5px 7px;
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--desk-control, var(--deep));
+  color: var(--text);
+  font: inherit;
+  border-radius: 2px;
+  min-height: 29px;
+}
+.sl-statement .sl-report-controls button:hover:enabled {
+  background: var(--desk-hover, var(--raised));
+}
+.sl-statement .sl-report-table {
+  min-height: 112px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 54dvh;
+}
+.sl-report-table table {
+  width: 100%;
+  white-space: nowrap;
+  border-spacing: 0;
+  font: 11px var(--mono);
+}
+.sl-report-table :is(td, th) {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.sl-report-table :is(td, th):nth-child(3) {
+  text-align: left;
+}
+.sl-report-table th {
+  position: sticky;
+  top: 0;
+  font: 500 11px var(--font);
+  background: var(--desk-table-head, var(--raised));
+  color: var(--muted);
+}
+.sl-report-table tbody tr:hover {
+  background: var(--desk-hover, var(--soft));
+}
+.sl-statement p {
+  margin: 4px 8px;
+  font-size: 11px;
+}
+.sl-statement footer p {
+  margin: 2px 0;
+}
+.sl-statement [role='alert'] {
+  color: var(--down);
+}
+@container (max-width:500px) {
+  .sl-statement dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sl-statement dl div {
+    padding-block: 4px;
+  }
+  .sl-statement header strong {
+    margin-left: 0;
+  }
+  .sl-statement .sl-report-controls span {
+    width: 100%;
+    flex: none;
+  }
+  .sl-statement .sl-report-controls :is(button, select) {
+    min-height: 35px;
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .sl-statement .sl-report-controls {
+    gap: 4px;
+    padding: 6px;
+  }
+  .sl-statement .sl-report-controls button svg {
+    display: none;
+  }
+  .sl-statement .sl-report-table {
+    min-height: 170px;
+  }
+}
+@media (max-height: 500px) {
+  .sl-statement {
+    max-height: calc(100dvh - 85px);
+  }
+  .sl-statement dl div,
+  .sl-statement header,
+  .sl-statement .sl-report-controls {
+    padding-block: 4px;
+  }
+}

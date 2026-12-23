@@ -1,0 +1,350 @@
+.terminal[data-phone] .phone-nav[data-quick] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.terminal[data-phone] .phone-nav[data-quick] button {
+  font-size: clamp(10px, 2.95vw, 12px);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.phone-nav button {
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.qa-custom,
+.qa-overview,
+.qa-finder {
+  color: var(--text);
+  background: var(--panel);
+  font-size: 13px;
+}
+.qa-finder .qa-search,
+.qa-actions,
+.qa-reorder,
+.qa-head,
+.qa-binding,
+.qa-check,
+.qa-foot,
+.qa-shortcuts,
+.qa-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qa-search {
+  padding: 6px 10px 6px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--deep);
+}
+.qa-search input {
+  font: inherit;
+  background: none;
+  flex: 1;
+  border: 0;
+  min-width: 0;
+  color: var(--text);
+  padding: 6px 0;
+}
+.qa-finder .qa-results {
+  max-height: min(56dvh, 490px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.qa-results button,
+.qa-foot,
+.qa-head {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 7px 15px;
+  border-bottom: 1px solid var(--line);
+}
+.qa-results button span {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.qa-results small {
+  min-width: 95px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.qa-results kbd {
+  color: var(--blue);
+  white-space: nowrap;
+}
+.qa-results button:hover,
+.qa-results button[data-highlighted],
+.qa-quote:hover,
+.qa-foot:hover,
+.qa-shortcuts button:hover {
+  background: var(--desk-current, var(--raised));
+}
+.qa-custom {
+  padding: 0 14px;
+}
+.qa-custom h3,
+.qa-overview h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  padding: 13px 0 9px;
+}
+.qa-custom p,
+.qa-overview p,
+.qa-results p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.qa-results p,
+.qa-overview p {
+  padding: 0 14px;
+}
+.qa-custom p[role='alert'] {
+  color: var(--gold);
+}
+.qa-custom input:not([type='checkbox']),
+.qa-custom select {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  min-height: 34px;
+  color: var(--text);
+  background: var(--deep);
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+}
+.qa-choice button,
+.qa-shortcuts button {
+  background: var(--raised);
+  padding: 7px;
+  min-height: 38px;
+  flex: 1;
+  border: 1px solid var(--line);
+}
+.qa-choice button[aria-pressed='true'] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.qa-grid,
+.qa-binding {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.qa-grid label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.qa-grid select {
+  margin-top: 3px;
+}
+.qa-reorder label,
+.qa-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+  padding: 8px 0;
+}
+.qa-reorder {
+  min-height: 39px;
+  border-bottom: 1px solid var(--line);
+}
+.qa-reorder button:disabled {
+  opacity: 0.25;
+}
+.qa-binding {
+  grid-template-columns: minmax(0, 1fr) minmax(112px, 30%);
+}
+.qa-binding input {
+  grid-column: 1/-1;
+}
+.qa-actions {
+  position: sticky;
+  bottom: 0;
+  padding: 10px 0;
+  z-index: 2;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.qa-actions button:first-child {
+  margin-right: auto;
+}
+.qa-overview h3 {
+  background: var(--desk-toolbar, var(--raised));
+  padding: 7px 14px;
+  border-block: 1px solid var(--line);
+}
+.qa-quote,
+.qa-capital {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 14px;
+  min-height: 36px;
+  font: 12px var(--mono);
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.qa-quote strong {
+  text-align: left;
+  font-family: var(--font);
+}
+.qa-quote > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qa-markets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+.qa-markets .qa-quote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--deep);
+  gap: 3px;
+  border: 0;
+}
+.qa-markets .qa-quote:hover {
+  background: var(--soft);
+}
+.qa-markets .qa-quote span:first-of-type {
+  font-size: 15px;
+}
+.qa-head {
+  font-size: 12px;
+  color: var(--muted);
+}
+.qa-head button,
+.qa-foot {
+  color: var(--blue);
+}
+.qa-head button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 32px;
+}
+.qa-capital {
+  padding-block: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.qa-capital b {
+  display: block;
+  margin-top: 5px;
+}
+.qa-shortcuts {
+  padding: 8px;
+  gap: 4px;
+}
+@media (max-width: 679px), (max-height: 510px) {
+  .qa-finder .qa-search input,
+  .qa-custom :is(select, input:not([type='checkbox'])) {
+    font-size: 16px;
+    min-height: 40px;
+  }
+  .qa-shortcuts button {
+    font-size: 11px;
+    padding: 4px 1px;
+    min-height: 42px;
+  }
+  .qa-reorder,
+  .qa-quote {
+    min-height: 42px;
+  }
+  .qa-reorder button.icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+  .qa-markets .qa-quote {
+    padding: 9px;
+  }
+  .qa-capital {
+    font-size: 11px;
+  }
+  .qa-custom {
+    padding: 0 10px;
+  }
+  .qa-binding {
+    grid-template-columns: 1fr;
+  }
+  .qa-results button span {
+    display: block;
+  }
+  .qa-results small {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .qa-results button {
+    padding-block: 10px;
+  }
+  .qa-actions {
+    position: static;
+  }
+  .qa-actions button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .qa-finder .qa-results {
+    max-height: min(53dvh, 420px);
+  }
+}
+.qa-symbol {
+  padding: 12px;
+}
+.qa-symbol > div {
+  margin-top: 6px;
+}
+.qa-symbol-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.qa-symbol-menu button {
+  background: var(--panel);
+  text-align: left;
+  padding: 7px 12px;
+  font-weight: 540;
+}
+.qa-symbol-menu button:hover,
+.qa-symbol-menu button:focus-visible {
+  background: var(--desk-current, var(--soft));
+}
+.qa-symbol-menu small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.qa-chart-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 8px;
+  background: var(--desk-toolbar, var(--panel));
+  color: var(--muted);
+  font-size: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.qa-chart-preview button {
+  color: var(--blue);
+  padding: 6px;
+  flex: none;
+}

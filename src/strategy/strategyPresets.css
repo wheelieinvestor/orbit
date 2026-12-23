@@ -1,0 +1,192 @@
+.modal.wide:has(.sp-presets) {
+  width: min(850px, calc(100% - 20px));
+}
+.sp-presets {
+  background: var(--panel);
+  font: 12px/1.45 var(--font);
+  overflow-wrap: anywhere;
+}
+.sp-presets :is(input, select, button) {
+  padding: 5px 8px;
+  border: 1px solid var(--desk-border, var(--line));
+  border-radius: 2px;
+  background: var(--desk-control, var(--deep));
+  color: var(--text);
+  min-height: 30px;
+  min-width: 0;
+  font: inherit;
+}
+.sp-presets button:hover:enabled {
+  background: var(--desk-hover, var(--raised));
+}
+.sp-search,
+.sp-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.sp-search {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--desk-table-head, var(--soft));
+}
+.sp-search input {
+  flex: 1 1 165px;
+}
+.sp-presets small,
+.sp-search span {
+  display: block;
+  color: var(--muted);
+  font: 11px/1.45 var(--font);
+}
+.sp-search span {
+  min-width: 48px;
+  text-align: right;
+}
+.sp-body {
+  display: grid;
+  grid-template-columns: minmax(195px, 30%) minmax(0, 1fr);
+  height: clamp(350px, 68dvh, 635px);
+}
+.sp-list,
+.sp-detail {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+}
+.sp-list {
+  background: var(--desk-row, var(--deep));
+  border-right: 1px solid var(--line);
+}
+.sp-list button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--desk-rule, var(--line));
+  background: transparent;
+}
+.sp-list button span {
+  font: 12px/1.45 var(--mono);
+}
+.sp-list button:focus-visible {
+  outline-offset: -2px;
+}
+.sp-list button[aria-pressed='true'],
+.sp-presets .sp-primary {
+  background: var(--desk-active, #16395a);
+  border-color: var(--blue);
+  color: var(--desk-active-text, var(--text));
+}
+.sp-list button[aria-pressed='true'] small {
+  color: var(--text);
+}
+.sp-detail,
+.sp-empty {
+  padding: 13px;
+}
+.sp-description h3 {
+  margin: 3px 0;
+  font: 600 15px/1.4 var(--mono);
+}
+.sp-presets p {
+  margin: 5px 0;
+}
+.sp-limit {
+  color: var(--muted);
+}
+.sp-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  gap: 7px;
+  margin: 10px 0;
+}
+.sp-options label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.sp-options :is(input, select) {
+  font: 12px var(--mono);
+  width: 100%;
+}
+.sp-options label:has(select option[value='']) {
+  grid-column: 1/-1;
+}
+.sp-review {
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+.sp-review b,
+.sp-frame {
+  color: var(--gold);
+}
+.sp-review [role='alert'] {
+  color: var(--down);
+}
+.sp-actions {
+  margin: 8px 0;
+}
+.sp-detail pre {
+  white-space: pre-wrap;
+  color: var(--desk-active-text, #c4e5ff);
+  font: 12px/1.55 var(--mono);
+  background: var(--deep);
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin: 12px 0 0;
+}
+.sp-detail code {
+  font: inherit;
+}
+@media (max-width: 630px) {
+  .sp-body {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .sp-search,
+  .sp-detail {
+    padding: 8px;
+  }
+  .sp-search input {
+    flex-basis: 100%;
+    font-size: 16px;
+  }
+  .sp-search select {
+    flex: 1;
+    padding-inline: 4px;
+  }
+  .sp-presets :is(button, input, select) {
+    min-height: 37px;
+  }
+  .sp-list {
+    height: clamp(83px, 16dvh, 140px);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sp-list button {
+    padding: 4px 9px;
+  }
+  .sp-detail {
+    overflow: visible;
+  }
+  .sp-description h3 {
+    font-size: 14px;
+  }
+  .sp-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sp-options :is(input, select) {
+    font-size: 14px;
+  }
+  .sp-detail pre {
+    font-size: 11px;
+    padding: 8px;
+  }
+}

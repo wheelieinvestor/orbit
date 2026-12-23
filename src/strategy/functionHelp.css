@@ -1,0 +1,136 @@
+.modal.wide:has(.sl-help) {
+  width: min(735px, calc(100% - 20px));
+}
+.sl-help {
+  font: 12px/1.5 var(--font);
+  background: var(--panel);
+}
+.sl-help :is(input, select, button) {
+  border: 1px solid var(--desk-border, var(--line));
+  border-radius: 2px;
+  background: var(--desk-control, var(--deep));
+  min-width: 0;
+  min-height: 30px;
+  padding: 4px 9px;
+  color: var(--text);
+  font: inherit;
+}
+.sl-help button:hover:enabled {
+  background: var(--desk-hover, var(--raised));
+}
+.sl-help-search,
+.sl-help-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.sl-help-search {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 12px;
+}
+.sl-help-search input {
+  flex: 1 1 185px;
+}
+.sl-help-search span,
+.sl-help-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+.sl-help-search span {
+  min-width: 75px;
+  text-align: right;
+}
+.sl-help-body {
+  display: grid;
+  grid-template-columns: 206px minmax(0, 1fr);
+}
+.sl-help-list {
+  height: clamp(310px, 54dvh, 485px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--desk-row, var(--deep));
+  border-right: 1px solid var(--line);
+}
+.sl-help-list button {
+  display: block;
+  width: 100%;
+  min-height: 29px;
+  background: transparent;
+  border: 0;
+  padding: 5px 12px;
+  border-radius: 0;
+  text-align: left;
+  font: 12px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+.sl-help-list button:focus-visible {
+  outline-offset: -2px;
+}
+.sl-help-list button[aria-pressed='true'],
+.sl-help-actions .sl-help-example {
+  color: var(--desk-active-text, var(--text));
+  background: var(--desk-active, #16395a);
+  border-color: var(--blue);
+}
+.sl-help-detail,
+.sl-help-empty {
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.sl-help-detail small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.sl-help-detail h3 {
+  font: 600 15px/1.5 var(--mono);
+  margin: 2px 0;
+}
+.sl-help p {
+  margin: 6px 0 10px;
+}
+.sl-help pre {
+  margin: 10px 0 12px;
+  padding: 10px;
+  color: var(--desk-active-text, #c4e5ff);
+  font: 12px/1.55 var(--mono);
+  background: var(--deep);
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+}
+.sl-help code {
+  font: inherit;
+}
+@media (max-width: 610px) {
+  .sl-help-search {
+    padding: 8px;
+    gap: 5px;
+  }
+  .sl-help-search input {
+    flex-basis: 100%;
+    font-size: 16px;
+  }
+  .sl-help-search select {
+    flex: 1;
+  }
+  .sl-help-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sl-help-list {
+    height: clamp(84px, 18dvh, 158px);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sl-help :is(button, select, input) {
+    min-height: 38px;
+  }
+  .sl-help-detail,
+  .sl-help-empty {
+    padding: 9px;
+  }
+  .sl-help pre {
+    padding: 7px;
+    font-size: 11px;
+  }
+}

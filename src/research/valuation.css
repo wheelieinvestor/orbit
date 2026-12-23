@@ -1,0 +1,223 @@
+.modal.wide:has(.co-drivers) {
+  width: min(840px, calc(100% - 12px));
+  background: var(--desk-canvas, var(--panel));
+}
+.modal.wide .modal-body.co-drivers {
+  padding: 10px;
+}
+.co-drivers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: 12px/1.35 var(--font);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  color: var(--text);
+  container: drivers / inline-size;
+}
+.co-base {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.co-base > span,
+.co-base > strong {
+  margin-right: auto;
+}
+.co-base > span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.co-base b {
+  color: var(--text);
+}
+.co-drivers :is(button, input, select) {
+  font: inherit;
+  padding: 4px 7px;
+  background: var(--desk-control, var(--raised));
+  color: var(--text);
+  border: 1px solid var(--desk-border, var(--line));
+  min-height: 28px;
+  min-width: 0;
+}
+.co-drivers :is(input, select) {
+  background: var(--desk-row, var(--deep));
+  width: 100%;
+}
+.co-drivers input[readonly] {
+  color: var(--muted);
+}
+.co-drivers button:enabled:hover {
+  background: var(--desk-hover, var(--soft));
+}
+.co-drivers button:disabled {
+  opacity: 0.6;
+}
+.co-tuning,
+.co-segment,
+.co-output {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.co-output {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.co-output > div {
+  background: var(--desk-row, var(--deep));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px;
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.co-output > div:last-child {
+  background: var(--desk-current, var(--raised));
+  color: var(--text);
+}
+.co-output b {
+  color: var(--text);
+  font-size: 16px;
+  letter-spacing: -0.2px;
+}
+.co-output small {
+  font-size: 11px;
+}
+.co-segment {
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+}
+.co-segment i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+}
+.co-drivers label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+.co-drivers label :is(input, select) {
+  font-size: 12px;
+}
+.modal-body.co-drivers p {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.modal-body.co-drivers p[role='status'] {
+  color: var(--gold);
+}
+.co-output-table {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid var(--line);
+}
+.co-output-table table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.co-output-table :is(th, td) {
+  padding: 4px 7px;
+  text-align: right;
+}
+.co-output-table tr {
+  background: var(--desk-row, var(--deep));
+  border-bottom: 1px solid var(--line);
+}
+.co-output-table thead tr {
+  color: var(--muted);
+  background: var(--desk-toolbar, var(--raised));
+}
+.co-output-table tbody tr:last-child {
+  border: 0;
+  background: var(--desk-current, var(--soft));
+}
+.co-output-table :is(th, td):nth-child(2) {
+  width: 42%;
+  min-width: 130px;
+  text-align: left;
+}
+.co-stack {
+  display: flex;
+  height: 10px;
+}
+.co-base select {
+  width: auto;
+  max-width: 100%;
+}
+.co-adjust {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.co-adjust output {
+  min-width: 115px;
+  color: var(--text);
+}
+.co-adjust input[type='range'] {
+  flex: 1;
+  min-height: 18px;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+@container drivers (max-width:580px) {
+  .co-adjust span {
+    display: none;
+  }
+  .co-adjust input[type='range'] {
+    min-height: 28px;
+  }
+  .co-output,
+  .co-segment {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .co-segment {
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+  }
+  .co-output b {
+    font-size: 14px;
+  }
+  .co-output-table :is(th, td) {
+    padding: 5px;
+  }
+  .co-drivers :is(button, input, select) {
+    min-height: 34px;
+  }
+  .co-drivers label :is(input, select) {
+    font-size: 16px;
+    padding: 3px;
+  }
+}
+@container drivers (max-width:390px) {
+  .co-tuning {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .co-tuning label:first-child {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .co-tuning label:first-child select {
+    width: calc(50% - 3px);
+  }
+}

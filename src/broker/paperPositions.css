@@ -1,0 +1,108 @@
+.paper-pills {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+  gap: 5px;
+  padding: 1px 5px;
+  background: var(--deep);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+.paper-pill-scroll {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+  overflow: auto;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.paper-pills button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-height: 24px;
+  min-width: 24px;
+  border-radius: 3px;
+  padding: 0 5px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.paper-pills button:is(:hover, :focus-visible) {
+  border-color: currentColor;
+  outline-offset: -2px;
+}
+.paper-pill-scroll small {
+  font-size: 11px;
+}
+.paper-pill-scroll [data-side='buy'],
+.paper-holdings [data-side='buy'] {
+  color: var(--up);
+}
+.paper-pill-scroll [data-side='sell'],
+.paper-holdings [data-side='sell'] {
+  color: var(--down);
+}
+.paper-holdings {
+  display: grid;
+  gap: 12px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.paper-holdings :is(h3, p) {
+  margin: 0;
+}
+.paper-holdings section {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.paper-holdings label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.paper-holdings select {
+  min-height: 30px;
+  min-width: 0;
+  max-width: 75%;
+  color: var(--text);
+  background: var(--deep);
+}
+.paper-holdings article {
+  display: grid;
+  gap: 3px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  overflow-wrap: anywhere;
+}
+.paper-holdings dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px;
+}
+.paper-holdings dt {
+  color: var(--muted);
+}
+.paper-holdings dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .paper-pills button {
+    min-height: 32px;
+    min-width: 32px;
+  }
+}

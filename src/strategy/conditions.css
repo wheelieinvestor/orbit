@@ -1,0 +1,128 @@
+.scb {
+  color: var(--text);
+  background: var(--desk-canvas, var(--deep));
+  font: 12px/1.45 var(--font);
+  padding: 8px 11px 0;
+  container: scb / inline-size;
+}
+.scb :is(input, select, button) {
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--desk-control, var(--panel));
+  padding: 4px 6px;
+  min-height: 28px;
+  min-width: 0;
+  color: var(--text);
+  border-radius: 2px;
+  font-size: 12px;
+}
+.scb button:enabled:hover {
+  background: var(--desk-hover, var(--raised));
+}
+.scb :is(.scb-apply, button[aria-pressed='true']) {
+  background: var(--desk-active, #153858);
+  border-color: var(--blue);
+}
+.scb input {
+  font-family: var(--mono);
+  text-align: right;
+  width: 43px;
+}
+.scb .scb-number {
+  width: 76px;
+}
+.scb :is(fieldset, pre) {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  min-width: 0;
+  background: var(--panel);
+}
+.scb :is(legend, .scb-heading) {
+  font-weight: 600;
+  color: var(--text);
+  padding-inline: 4px;
+}
+.scb .scb-heading {
+  padding: 5px 0 0;
+}
+.scb p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 6px 0;
+}
+.scb p[role='alert'] {
+  color: var(--down);
+}
+.scb-line,
+.scb-operand,
+.scb-window,
+.scb-window label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+}
+.scb-line,
+.scb-window {
+  flex-wrap: wrap;
+}
+.scb-operand select {
+  flex: 1;
+}
+.scb-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr);
+  gap: 5px;
+  padding: 7px 0 0;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.scb-window {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 11px;
+}
+.scb-window button {
+  background: none;
+  border: none;
+  color: var(--blue);
+  padding: 0 3px;
+}
+.scb pre {
+  font: 12px/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--desk-active-text, #c4e5ff);
+}
+.scb-foot {
+  position: sticky;
+  bottom: 0;
+  margin-inline: -11px;
+  padding: 8px 11px;
+  justify-content: flex-end;
+  background: var(--desk-toolbar, var(--panel));
+  border-top: 1px solid var(--line);
+}
+.scb-foot button {
+  min-width: 85px;
+}
+@container scb (max-width:475px) {
+  .scb-rule {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .scb :is(input, select) {
+    min-height: 36px;
+    font-size: 16px;
+  }
+  .scb input {
+    width: 55px;
+  }
+  .scb button {
+    min-height: 34px;
+  }
+  .scb .scb-number {
+    width: 100px;
+  }
+}

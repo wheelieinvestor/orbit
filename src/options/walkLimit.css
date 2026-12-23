@@ -1,0 +1,134 @@
+.option-lab .option-walk :is(.walk-controls, .walk-active) {
+  border-top: 1px solid var(--line);
+}
+.option-lab .option-walk .walk-active {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+}
+.tw-page.option-lab .option-walk .walk-controls button {
+  font-size: 12px;
+}
+@media (max-height: 440px) {
+  .option-lab .option-walk :is(h3, .walk-market, .walk-legs > div, .walk-fields, .walk-path) {
+    padding-block: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .modal:has(.option-lab) .dialog-title h2 {
+    font-size: 13px;
+  }
+  .option-lab > .tw-actions:first-child {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .option-lab > .tw-actions:first-child button {
+    font-size: 11px;
+    padding-inline: 4px;
+    min-height: 34px;
+  }
+}
+.option-walk {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.walk-market,
+.walk-levels,
+.walk-legs > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+.walk-market,
+.walk-legs > div {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.walk-market,
+.walk-path p {
+  color: var(--muted);
+}
+.walk-market strong {
+  color: var(--text);
+}
+.walk-market span:last-child,
+.walk-legs > div span:last-child,
+.walk-active button {
+  margin-left: auto;
+}
+.walk-legs > div:nth-child(even) {
+  background: var(--desk-stripe, var(--raised));
+}
+.walk-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 9px 10px;
+}
+.tw-page .walk-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-size: 12px;
+}
+.tw-page .walk-fields input[type='text'] {
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font: 13px var(--mono, monospace);
+  background: var(--desk-row, var(--deep));
+}
+.tw-page .walk-fields input[readonly] {
+  background: transparent;
+  border-color: transparent;
+}
+.walk-path {
+  padding: 6px 10px;
+}
+.walk-path p {
+  margin: 6px 0 0;
+}
+.walk-levels {
+  gap: 5px;
+}
+.walk-levels span {
+  font: 12px var(--mono, monospace);
+  padding: 5px 6px;
+  border: 1px solid var(--line);
+  background: var(--desk-control, var(--raised));
+}
+.walk-levels [aria-current='step'] {
+  outline: 1px solid var(--blue);
+  color: var(--desk-active-text, var(--blue));
+  background: var(--desk-active, var(--deep));
+}
+.walk-notice {
+  padding: 10px;
+  margin: 0;
+  color: var(--gold);
+}
+.walk-notice.positive {
+  color: var(--up);
+}
+.option-walk .walk-active {
+  padding: 9px;
+  gap: 7px;
+}
+@container (max-width:540px) {
+  .walk-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .walk-market span:last-child {
+    margin-left: 0;
+  }
+  .option-walk .walk-active button {
+    flex-basis: 100%;
+  }
+}
+@media (pointer: coarse), (max-width: 680px) {
+  .tw-page .option-walk :is(button, input[type='text']) {
+    min-height: 36px;
+    font-size: 16px;
+  }
+}

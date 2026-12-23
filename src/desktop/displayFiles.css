@@ -1,0 +1,93 @@
+.df-transfer {
+  border-block: 1px solid var(--line);
+  font-size: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.df-transfer summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 7px 0;
+}
+.df-transfer > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 35px;
+  font-weight: 570;
+  list-style: none;
+  color: var(--text);
+}
+.df-transfer > summary::-webkit-details-marker {
+  display: none;
+}
+.df-transfer > summary svg:first-child {
+  color: var(--blue);
+}
+.df-transfer > summary svg:last-child {
+  margin-left: auto;
+}
+.df-transfer[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.df-transfer .df-body,
+.df-preview,
+.df-panes > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-bottom: 10px;
+}
+.df-transfer .df-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.df-transfer input[hidden] {
+  display: none;
+}
+.df-buttons button {
+  flex: 1 1 auto;
+  min-height: 33px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.df-preview {
+  padding: 10px;
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--desk-row, var(--bg));
+  border-radius: 3px;
+}
+.df-preview dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0;
+  gap: 4px 8px;
+}
+.df-preview dd {
+  margin: 0;
+}
+.df-preview dt,
+.df-panes span {
+  color: var(--muted);
+}
+.df-panes > div {
+  gap: 2px;
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+.df-preview h3 {
+  scroll-margin: 60px 0 0;
+}
+.settings .df-transfer [role='alert'] {
+  color: var(--gold);
+}
+@media (max-width: 680px), (pointer: coarse) {
+  .df-transfer summary,
+  .df-transfer button {
+    min-height: 42px;
+  }
+}

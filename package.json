@@ -1,0 +1,50 @@
+{
+  "name": "orbit-workstation",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "author": "Wheelie Investor",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wheelieinvestor/orbit.git"
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/serve.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@tanstack/react-query": "5.108.9",
+    "lightweight-charts": "5.4.0",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  },
+  "description": "A browser-based charting, options analysis and paper trading workstation with simulated data."
+}

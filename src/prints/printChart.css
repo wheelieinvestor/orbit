@@ -1,0 +1,534 @@
+.pc-chart {
+  margin: 7px;
+  min-width: 0;
+  background: var(--desk-canvas, var(--deep));
+  border: 1px solid var(--desk-border, var(--line));
+  container-type: inline-size;
+}
+.pc-toolbar,
+.pc-readout,
+.pc-band,
+.pc-summary,
+.pc-notes,
+.pc-actions,
+.pc-toolbar form,
+.pc-style,
+.pc-kinds,
+.pc-play {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+.pc-toolbar,
+.pc-play {
+  background: var(--desk-toolbar, var(--raised));
+  padding: 5px 7px;
+  gap: 7px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.tw-page .pc-toolbar form input[type='text'] {
+  font: 12px var(--mono);
+  text-align: right;
+  width: 86px;
+}
+@container (min-width: 581px) {
+  .tw-page .pc-toolbar form input[inputmode='decimal'] {
+    width: calc(14ch + 18px);
+  }
+}
+.pc-toolbar .pc-style,
+.pc-band .pc-actions {
+  margin-left: auto;
+}
+.tw-page .pc-toolbar select[aria-label='Target presets'] {
+  width: 86px;
+}
+.pc-toolbar input[type='checkbox'] {
+  accent-color: var(--blue);
+}
+.pc-kinds {
+  gap: 0;
+}
+.tw-page .pc-kinds button {
+  border-radius: 0;
+  margin-right: -1px;
+}
+.pc-toolbar .pc-style {
+  gap: 11px;
+}
+.pc-counter-controls,
+.pc-counter-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+}
+.tw-page .pc-counter {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 28px;
+  margin-left: auto;
+  padding: 3px 7px;
+  background: var(--desk-toolbar, var(--raised));
+  border: 1px solid var(--desk-border, var(--line));
+  font: 11px/1.4 var(--mono);
+}
+.pc-counter-values {
+  gap: 1px 10px;
+  justify-content: flex-end;
+  overflow-wrap: anywhere;
+}
+.pc-counter-values b {
+  color: var(--text);
+  font-weight: 500;
+}
+.pc-counter:hover,
+.pc-counter:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.pc-counter svg {
+  flex: none;
+}
+/* The whole readout opens the native mode menu, including on touch screens. */
+.tw-page .pc-counter select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pc-summary,
+.pc-readout,
+.pc-band,
+.pc-notes {
+  padding: 5px 8px;
+  gap: 4px 16px;
+  background: var(--panel);
+  color: var(--muted);
+  font: 11px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.pc-summary,
+.pc-notes {
+  font-family: var(--font);
+  font-size: 12px;
+}
+.pc-summary strong,
+.pc-readout b,
+.pc-id {
+  color: var(--text);
+  font-weight: 500;
+}
+.pc-readout b.positive {
+  color: var(--up);
+}
+.pc-readout b.negative {
+  color: var(--down);
+}
+.pc-summary {
+  border-bottom: 1px solid var(--desk-rule, var(--line));
+}
+.pc-readout {
+  background: transparent;
+}
+.pc-chart .pc-vwap,
+.pc-chart .pc-vwap b {
+  color: var(--gold);
+}
+.pc-plot {
+  width: 100%;
+  height: clamp(234px, 44dvh, 610px);
+}
+.pc-plot[data-compact='true'] {
+  height: clamp(180px, 25dvh, 370px);
+}
+.pc-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline-offset: -2px;
+}
+.pc-plot text {
+  font: 11px var(--mono);
+  fill: var(--muted);
+}
+.pc-grid {
+  stroke: var(--desk-rule, var(--line));
+  stroke-width: 0.8;
+  fill: none;
+}
+.pc-plot text.pc-last {
+  fill: #0b1016;
+  font-weight: 650;
+}
+.pc-band {
+  border-block: 1px solid var(--line);
+  background: var(--desk-toolbar, var(--raised));
+}
+.pc-notes {
+  font-size: 11px;
+}
+.pc-band button,
+.pc-play button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.tw-page .pc-band button {
+  font: 12px var(--font);
+}
+.pc-demo .pc-play {
+  margin: 7px 7px 0;
+  border: 1px solid var(--line);
+}
+.pc-demo .pc-play input[type='range'] {
+  flex: 1 1 140px;
+  padding: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.pc-demo small {
+  color: var(--muted);
+}
+.pc-demo details {
+  margin: 7px;
+  padding: 7px 9px;
+  background: var(--panel);
+  color: var(--muted);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.pc-demo details summary {
+  color: var(--text);
+  cursor: pointer;
+}
+.pc-demo details code {
+  font: 11px var(--mono);
+}
+@container (max-width:580px) {
+  .tw-page .pc-counter {
+    min-height: 36px;
+  }
+  .pc-counter-values {
+    gap: 1px 6px;
+  }
+  .pc-toolbar,
+  .pc-play {
+    gap: 5px 8px;
+  }
+  .pc-toolbar .pc-style,
+  .pc-band .pc-actions {
+    margin-left: 0;
+  }
+  .pc-toolbar form {
+    flex: 1 0 100%;
+  }
+  .tw-page .pc-toolbar input[type='text'] {
+    font-size: 16px;
+    min-width: 0;
+    flex: 1;
+    width: 55px;
+  }
+  .tw-page .pc-toolbar :is(input[type='text'], select, button),
+  .tw-page .pc-band button,
+  .tw-page .pc-play :is(button, select) {
+    min-height: 34px;
+    padding: 3px 7px;
+  }
+  .pc-plot {
+    height: clamp(198px, 36dvh, 340px);
+  }
+  .pc-readout,
+  .pc-summary,
+  .pc-band {
+    gap: 2px 12px;
+  }
+  .pc-summary,
+  .pc-notes {
+    font-size: 11px;
+  }
+}
+@container (max-width:400px) {
+  .pc-chart {
+    margin: 4px;
+  }
+  .pc-toolbar {
+    gap: 4px 7px;
+    padding: 4px;
+  }
+  .pc-toolbar .pc-kinds {
+    flex: 1 0 100%;
+  }
+  .pc-toolbar .pc-kinds button {
+    flex: 1;
+  }
+  .pc-toolbar .pc-style {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+  .pc-band .pc-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pc-toolbar .pc-style select {
+    flex: 1;
+  }
+  .pc-counter-controls {
+    flex: 1 0 100%;
+  }
+  .pc-counter-controls label {
+    flex: 1 1 auto;
+  }
+}
+.pc-kinds .pc-setup {
+  display: none;
+}
+@media (max-width: 680px), (max-height: 540px) {
+  .pc-demo,
+  .pc-chart {
+    display: flex;
+    flex-direction: column;
+  }
+  .pc-demo > * {
+    flex: none;
+  }
+  .pc-demo .pc-play {
+    order: 1;
+    margin-top: 0;
+  }
+  .pc-demo details {
+    order: 2;
+  }
+  .pc-kinds .pc-setup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    margin-left: 6px;
+  }
+  .pc-kinds .pc-setup svg {
+    flex: none;
+  }
+  .pc-toolbar .pc-kinds button.pc-setup {
+    flex: 0 1 auto;
+  }
+  .pc-toolbar[data-editing='false'] :is(form, .pc-style) {
+    display: none;
+  }
+  .pc-summary {
+    order: 1;
+  }
+  .pc-chart .pc-readout {
+    order: 2;
+  }
+  .pc-band {
+    order: 3;
+  }
+  .pc-notes {
+    order: 4;
+  }
+}
+@media (max-height: 540px) {
+  .pc-chart .pc-plot {
+    height: clamp(170px, 42dvh, 224px);
+  }
+  .pc-chart:has(.pc-counter) .pc-plot {
+    height: clamp(134px, 100dvh - 252px, 224px);
+  }
+  .tw-page .pc-counter {
+    min-height: 34px;
+  }
+  .pc-toolbar {
+    padding-block: 2px;
+  }
+  .pc-plot text {
+    font-size: 10px;
+  }
+}
+
+/* Keep the fourth mode and touch settings on one line on short phones. */
+@container (max-width: 400px) {
+  .pc-toolbar .pc-kinds {
+    flex-wrap: nowrap;
+  }
+  .tw-page .pc-toolbar .pc-kinds button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .pc-toolbar .pc-kinds button.pc-setup {
+    max-width: 34%;
+  }
+  .pc-toolbar .pc-kinds .pc-setup span {
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .pc-toolbar .pc-kinds .pc-setup[data-long='true'] span {
+    display: none;
+  }
+  .pc-toolbar .pc-kinds .pc-setup[data-long='true']::after {
+    content: 'Edit';
+  }
+}
+@container (max-width: 345px) {
+  .tw-page .pc-toolbar .pc-kinds button {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  .pc-toolbar .pc-kinds button.pc-setup {
+    min-width: 34px;
+    margin-left: 4px;
+    max-width: 31%;
+  }
+}
+
+.tw-page .pc-step-open {
+  color: var(--desk-active-text, var(--blue));
+}
+.pc-step {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.pc-step-method,
+.pc-step-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+.pc-step-method {
+  gap: 2px;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px;
+  align-items: stretch;
+}
+.pc-step-method button {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 7px 6px;
+  border-radius: 4px;
+}
+.pc-step-method button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.pc-step-fields .field {
+  min-width: 0;
+  gap: 5px;
+}
+.pc-step-fields :is(select, input) {
+  width: 100%;
+  min-height: 35px;
+  color: var(--text);
+}
+.pc-step-fields input {
+  font-family: var(--mono);
+}
+.pc-step-load,
+.pc-step-preview,
+.pc-step-source,
+.pc-step-gaps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.pc-step-load,
+.pc-step-preview,
+.pc-step-source,
+.pc-step details {
+  color: var(--muted);
+  font-size: 12px;
+}
+.pc-step details summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+.pc-step code {
+  display: block;
+  font: 11px/1.6 var(--mono);
+  color: var(--text);
+}
+.pc-step-source strong {
+  color: var(--text);
+}
+.pc-step-gaps {
+  flex-wrap: nowrap;
+  cursor: pointer;
+}
+.pc-step-gaps input {
+  flex: none;
+  accent-color: var(--blue);
+}
+.pc-step p.pc-step-error,
+.pc-step-gaps {
+  color: var(--gold);
+}
+.pc-step-preview {
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-block: 1px solid var(--line);
+  background: var(--deep);
+}
+.pc-step-preview strong {
+  font: 500 14px var(--mono);
+  color: var(--brand);
+}
+@media (max-width: 480px), (max-height: 540px) {
+  .modal-body.pc-step {
+    gap: 10px;
+    padding: 12px;
+  }
+  .pc-step-fields input {
+    font-size: 16px;
+  }
+  .pc-step :is(button, select, input[type='text']) {
+    min-height: 36px;
+  }
+}
+@media (max-width: 380px), (max-height: 450px) {
+  .modal-body.pc-step {
+    gap: 8px;
+    padding: 10px;
+  }
+  .pc-step-fields {
+    gap: 7px;
+  }
+  .pc-step-fields select {
+    padding-inline: 4px;
+  }
+  .modal-body.pc-step p,
+  .pc-step-gaps {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .pc-step .actions {
+    margin-top: 0;
+  }
+  .pc-step-preview {
+    padding: 7px;
+  }
+}
+@media (max-width: 310px) {
+  .pc-step-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

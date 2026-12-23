@@ -1,0 +1,70 @@
+.modal.wide:has(.ct-picture) {
+  width: min(920px, calc(100% - 20px));
+}
+.ct-picture.modal-body {
+  padding: 12px 16px;
+  gap: 10px;
+}
+.ct-picture-selects,
+.ct-picture-fields,
+.ct-picture .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.ct-picture-selects label,
+.ct-picture-fields label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ct-picture-selects select {
+  max-width: 100%;
+  min-height: 30px;
+}
+.ct-picture-preview {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 54dvh;
+  align-self: center;
+  object-fit: contain;
+  border: 1px solid var(--line);
+}
+.ct-picture-fields:empty {
+  display: none;
+}
+.ct-picture .actions span {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.ct-picture .actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 10px;
+}
+@media (max-width: 540px) {
+  .ct-picture-preview {
+    max-height: min(49dvh, max(140px, calc(100dvh - 350px)));
+  }
+  .ct-picture-selects label {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .ct-picture .actions span {
+    width: 100%;
+  }
+  .ct-picture .actions button {
+    min-height: 38px;
+  }
+  .ct-picture.modal-body {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,61 @@
+.sn-filters,
+.sn-save {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.sn-filters {
+  padding: 6px 8px;
+}
+.sn-filters > div,
+.sn-pages,
+.sn-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.sn-filters :is(select, input),
+.sn-save input {
+  min-width: 0;
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+.sn-filters .icon-btn,
+.sn-pages .icon-btn {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+.sn-links {
+  flex-wrap: wrap;
+  justify-content: start;
+}
+.sn-links button,
+.sn-save button {
+  background: var(--desk-toolbar, var(--raised));
+  color: var(--blue);
+  min-height: 25px;
+  padding: 2px 6px;
+}
+.sn-save {
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.sn-save button {
+  min-height: 32px;
+}
+.sn-pages {
+  padding: 3px 6px;
+}
+@media (pointer: coarse) {
+  .sn-filters :is(input, select),
+  .sn-filters .icon-btn,
+  .sn-links button,
+  .sn-pages .icon-btn {
+    min-height: 37px;
+    min-width: 35px;
+  }
+}

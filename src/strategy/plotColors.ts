@@ -1,0 +1,28 @@
+// Named constants supplement integer RGB components. No raw CSS enters chart styles.
+// https://toslc.thinkorswim.com/center/reference/thinkScript/Constants/Color
+export const plotColors = new Map([
+  ['black', '#000000'],
+  ['blue', '#0000FF'],
+  ['cyan', '#00FFFF'],
+  ['dark_gray', '#404040'],
+  ['dark_green', '#006400'],
+  ['dark_orange', '#FF7F00'],
+  ['dark_red', '#800000'],
+  ['downtick', '#CC0000'],
+  ['gray', '#808080'],
+  ['green', '#00FF00'],
+  ['light_gray', '#C0C0C0'],
+  ['light_green', '#90EE72'],
+  ['light_orange', '#FFA500'],
+  ['light_red', '#FF3F00'],
+  ['lime', '#BFFF00'],
+  ['magenta', '#FF00FF'],
+  ['orange', '#FFC800'],
+  ['pink', '#FFAFAF'],
+  ['plum', '#800080'],
+  ['red', '#FF0000'],
+  ['uptick', '#038000'],
+  ['violet', '#9999FF'],
+  ['white', '#FFFFFF'],
+  ['yellow', '#FFFF00'],
+])

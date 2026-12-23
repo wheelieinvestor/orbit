@@ -1,0 +1,239 @@
+.modal.wide:has(.pe-editor) {
+  width: min(960px, calc(100% - 16px));
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--desk-row, var(--panel));
+  border-radius: 3px;
+}
+.modal.wide:has(.pe-editor) .dialog-title {
+  background: var(--desk-toolbar, var(--raised));
+  padding: 9px 12px;
+}
+.modal.wide:has(.pe-editor) .dialog-title h2 {
+  font: 600 14px var(--font);
+}
+.pe-editor {
+  --pe-row: var(--desk-row, var(--panel));
+  --pe-line: var(--desk-rule, var(--line));
+  --pe-bar: var(--desk-toolbar, var(--raised));
+  --pe-selection: var(--desk-active, var(--soft));
+  --pe-blue: var(--desk-active-text, var(--blue));
+  font: 12px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  container: pattern-editor / inline-size;
+}
+.pe-editor :is(button, input, select) {
+  padding: 4px 7px;
+  min-height: 29px;
+  min-width: 0;
+  border: 1px solid var(--desk-border, var(--line));
+  border-radius: 2px;
+  background: var(--desk-control, var(--deep));
+  color: var(--text);
+  font: 500 12px var(--font);
+}
+.pe-editor button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.pe-editor button:hover:not(:disabled) {
+  background: var(--desk-hover, var(--raised));
+}
+.pe-editor button[aria-pressed='true'],
+.pe-editor button.pe-save {
+  background: var(--pe-selection);
+  color: var(--pe-blue);
+  border-color: var(--blue);
+}
+.pe-editor :is(select, input) {
+  width: 100%;
+}
+.pe-editor :is(label, p, .pe-help, .pe-actions span) {
+  font-size: 11px;
+  color: var(--muted);
+}
+.pe-editor :is(p, .pe-help) {
+  margin: 0;
+  padding: 7px 10px;
+}
+.pe-editor .pe-error {
+  color: var(--gold, #ffca75);
+  border-top: 1px solid var(--pe-line);
+  font-size: 12px;
+}
+.pe-editor label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.pe-header,
+.pe-values {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  padding: 9px 10px;
+  gap: 8px;
+}
+.pe-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 1px;
+  background: var(--pe-line);
+}
+.pe-inspector,
+.pe-diagram {
+  min-width: 0;
+  background: var(--pe-row);
+}
+.pe-toolbar,
+.pe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  background: var(--pe-bar);
+  border-block: 1px solid var(--pe-line);
+}
+.pe-toolbar strong,
+.pe-actions > div {
+  margin-right: auto;
+}
+.pe-candles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  min-height: 196px;
+  padding: 9px;
+  background-color: var(--desk-canvas, var(--bg));
+  background-image:
+    linear-gradient(var(--pe-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pe-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.pe-candle {
+  width: 126px;
+  max-width: 100%;
+  display: grid;
+  gap: 4px;
+}
+.pe-candle > button {
+  display: flex;
+  flex-direction: column;
+  background: var(--pe-row);
+}
+.pe-candle > button span {
+  font-size: 11px;
+}
+.pe-candle .pe-ports {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(4, 1fr);
+}
+.pe-ports button {
+  cursor: crosshair;
+  font-family: var(--mono);
+}
+.pe-invalid {
+  height: 108px;
+  display: grid;
+  place-items: center;
+}
+.pe-values {
+  grid-template-columns: 1fr 1.4fr;
+}
+.pe-ranges {
+  display: grid;
+  grid-template-columns: minmax(87px, 1fr) repeat(2, minmax(0, 0.8fr));
+  text-align: right;
+  margin: 0 10px;
+  gap: 4px 6px;
+  align-items: center;
+}
+.pe-ranges > div {
+  display: contents;
+}
+.pe-ranges :is(span, b:first-child) {
+  text-align: left;
+}
+.pe-ranges b {
+  color: var(--muted);
+  font: 500 11px var(--font);
+}
+.pe-ranges input {
+  text-align: right;
+  font: 12px var(--mono);
+}
+.pe-rule,
+.pe-rule > div,
+.pe-rule label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.pe-rule {
+  gap: 6px 10px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--pe-line);
+}
+.pe-rule select {
+  width: auto;
+}
+.pe-rule label input {
+  width: 75px;
+}
+.pe-rule > button {
+  margin-left: auto;
+}
+.pe-actions {
+  padding: 10px;
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+}
+.pe-actions > div {
+  display: grid;
+  gap: 3px;
+}
+@container pattern-editor (max-width: 650px) {
+  .pe-header {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pe-split {
+    grid-template-columns: 1fr;
+  }
+  .pe-rule {
+    column-gap: 5px;
+  }
+  .pe-candles {
+    min-height: 0;
+  }
+  .pe-actions > div {
+    flex-basis: 100%;
+  }
+  .pe-actions {
+    justify-content: flex-end;
+  }
+}
+@container pattern-editor (max-width: 400px) {
+  .pe-editor :is(button, input, select) {
+    min-height: 32px;
+    padding: 4px 5px;
+  }
+  .pe-rule > div {
+    flex: 1 1 100%;
+  }
+  .pe-rule > div select:last-child {
+    flex: 1;
+  }
+  .pe-candles {
+    padding: 7px 4px;
+  }
+  .pe-actions {
+    position: static;
+  }
+}

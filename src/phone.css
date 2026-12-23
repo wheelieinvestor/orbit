@@ -1,0 +1,531 @@
+/* Keep desktop panels intact. A phone uses the same views with the main tools in thumb reach. */
+.terminal[data-phone] {
+  background: var(--bg);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+[data-phone] .topbar {
+  flex-wrap: nowrap;
+  height: 44px;
+  gap: 0;
+  padding: 0;
+}
+[data-phone] .top-actions {
+  gap: 3px;
+  padding-right: 5px;
+}
+[data-phone] .top-actions button,
+[data-phone] .symbol-bar :is(.tool-chip, .symbol-lookup, .icon-btn) {
+  min-width: 36px;
+  min-height: 36px;
+}
+[data-phone] .top-actions .feed {
+  padding-inline: 10px;
+}
+[data-phone] .workspaces svg:last-child,
+[data-phone] .workspaces span {
+  display: none;
+}
+[data-phone] .wordmark {
+  height: 100%;
+  padding-left: 10px;
+}
+@media (min-width: 314px) and (max-width: 365px) and (min-height: 511px) {
+  [data-phone][data-source='demo'] .wordmark span {
+    display: inline;
+  }
+}
+.phone-nav {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  height: 54px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.phone-nav button {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: clamp(9px, 2.68vw, 12px);
+  line-height: 1.1;
+  color: var(--muted);
+  font-weight: 530;
+  min-width: 0;
+  position: relative;
+}
+.phone-nav button[aria-current] {
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
+}
+.phone-nav button[aria-current]::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  height: 2px;
+  inset-inline: 12%;
+  background: var(--brand);
+}
+[data-phone] .symbol-bar {
+  min-height: 48px;
+  padding: 0 6px;
+  gap: 5px;
+}
+[data-phone] .symbol-tools {
+  gap: 3px;
+}
+[data-phone] .symbol-lookup {
+  padding-inline: 6px;
+  gap: 4px;
+  font-size: 13px;
+  max-width: 110px;
+  white-space: normal;
+}
+[data-phone] .symbol-lookup strong {
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+[data-phone] .symbol-bar .group-link {
+  min-width: 31px;
+  height: 32px;
+}
+.symbol-step {
+  display: flex;
+  align-items: center;
+  background: var(--deep);
+  border-radius: 4px;
+}
+.symbol-step .icon-btn {
+  color: var(--text);
+}
+.symbol-step .icon-btn + .icon-btn {
+  border-left: 1px solid var(--line);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.symbol-step .icon-btn:disabled {
+  opacity: 0.31;
+}
+[data-phone] .symbol-tools .tool-chip[aria-label='Show order entry'] {
+  color: var(--blue);
+}
+[data-phone] .symbol-bar .headline {
+  line-height: 1.12;
+}
+[data-phone] .symbol-bar .age-warning {
+  display: block;
+  white-space: normal;
+  max-width: 48px;
+  text-align: center;
+  line-height: 1.12;
+}
+@container main (max-width: 795px) {
+  [data-phone] .company,
+  [data-phone] .symbol-tools .tool-chip span,
+  [data-phone] .symbol-tools .tool-chip svg:not(:first-child),
+  [data-phone] .symbol-tools > .icon-btn {
+    display: none;
+  }
+}
+@container main (max-width: 535px) {
+  [data-phone] .symbol-bar .group-link,
+  [data-phone] .symbol-lookup svg:last-child {
+    display: none;
+  }
+  [data-phone] .symbol-bar .headline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+  [data-phone] .symbol-bar .headline b {
+    font-size: 15px;
+  }
+  [data-phone] .symbol-bar .headline span {
+    font-size: 11.5px;
+  }
+  [data-phone] .symbol-bar .symbol-lookup {
+    max-width: 90px;
+  }
+  [data-phone] .symbol-bar:has(.age-warning) .symbol-step {
+    display: none;
+  }
+}
+@container main (max-width: 369px) {
+  [data-phone] .symbol-bar {
+    padding: 0 3px;
+    gap: 3px;
+  }
+  [data-phone] .symbol-bar .symbol-lookup {
+    max-width: 69px;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  [data-phone] .symbol-lookup svg {
+    display: none;
+  }
+  [data-phone] .symbol-bar .headline b {
+    font-size: 13px;
+  }
+  [data-phone] .symbol-bar :is(.tool-chip, .icon-btn) {
+    min-width: 33px;
+  }
+}
+[data-phone] .plot-grid.stack3.narrow > .plot-slot {
+  flex: 1 0 184px;
+}
+[data-phone] .plot-grid.narrow:not(.stack3) > .plot-slot {
+  flex: 1 0 230px;
+}
+[data-phone] .lower-panel:not(.show) {
+  height: 39px;
+}
+[data-phone] .ledger-tabs {
+  height: 38px;
+}
+[data-phone] .ledger-tabs .icon-btn {
+  width: 35px;
+  height: 36px;
+}
+[data-phone] .statusbar {
+  min-height: 28px;
+}
+[data-phone] .statusbar .icon-btn {
+  width: 34px;
+  height: 27px;
+}
+[data-phone] .statusbar .clock {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Leave space for an on-screen keyboard and respect devices with a sensor cutout. */
+[data-phone] .floating {
+  max-width: calc(100% - 18px);
+}
+[data-phone] .floating :is(.watch-head, .ticket-head) {
+  min-height: 44px;
+  padding-inline: 10px 6px;
+}
+[data-phone] .ticket-head strong {
+  overflow-wrap: anywhere;
+}
+[data-phone] .floating :is(.icon-btn, .list-select, .quick-select) {
+  min-width: 36px;
+  min-height: 36px;
+}
+[data-phone] .floating .watch-cols {
+  height: 34px;
+}
+[data-phone] .watch-cols button {
+  height: 100%;
+}
+[data-phone] .watch-pane.floating .ticker-row {
+  height: 42px;
+}
+[data-phone] .watch-pane.floating :is(.ticker-row, .ticker-row strong) {
+  font-size: 13px;
+}
+[data-phone] .floating .key-tip {
+  display: none;
+}
+[data-phone] .ticket-mode {
+  height: 41px;
+}
+[data-phone] .ticket-mode button {
+  flex: 1;
+  font-size: 13px;
+}
+[data-phone]
+  .floating
+  :is(
+    .ticket-side button,
+    .quick-sizes button,
+    .ticket-field select,
+    .ticket-field > input,
+    .ld-tools button,
+    .ld-tools select,
+    .ld-row
+  ) {
+  min-height: 36px;
+}
+[data-phone] .floating :is(.ticket-field input, .ticket-field select) {
+  font-size: 16px;
+}
+[data-phone] .floating .review-order {
+  min-height: 44px;
+}
+[data-phone] .monitor .action,
+[data-phone] .monitor .subtle {
+  min-height: 38px;
+}
+@container main (max-width: 480px) {
+  [data-phone] .monitor .totals {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    overflow-wrap: anywhere;
+  }
+  [data-phone] .monitor .totals > div {
+    gap: 2px;
+  }
+  [data-phone] .monitor .totals > div:first-child {
+    grid-column: 1 / -1;
+  }
+  [data-phone] .monitor .totals > div:first-child strong {
+    font-size: 22px;
+  }
+  [data-phone] .monitor-title .flex-space {
+    display: block;
+  }
+  [data-phone] .monitor-subhead {
+    flex-wrap: wrap;
+  }
+}
+[data-phone] .ledger :is(th, td) {
+  padding: 9px 10px;
+}
+[data-phone] .ledger :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+[data-phone] .ledger th:first-child {
+  z-index: 2;
+}
+[data-phone] .ledger .row-link {
+  min-height: 27px;
+}
+@media (max-width: 679px), (max-width: 1024px) and (max-height: 510px) {
+  .modal {
+    max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px);
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);
+  }
+  .modal :is(.icon-btn, .subtle, .action, .check-line),
+  .menu-row,
+  .lookup-results button {
+    min-height: 41px;
+  }
+  .modal .icon-btn {
+    min-width: 40px;
+  }
+  .dialog-title {
+    padding-block: 3px;
+  }
+  .modal:has(.lookup-search) {
+    margin-top: max(8px, env(safe-area-inset-top));
+  }
+  .lookup-search kbd {
+    display: none;
+  }
+  .modal .lookup-search input,
+  .modal .field :is(input, textarea, select),
+  .modal .jr-shell :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .modal .lookup-results button {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  .modal .lookup-results strong {
+    width: auto;
+    max-width: 40%;
+    overflow-wrap: anywhere;
+  }
+  .modal .jr-shell button {
+    min-height: 36px;
+  }
+  .modal .jr-shell .jr-icon {
+    min-width: 36px;
+  }
+}
+@media (max-height: 510px) {
+  [data-phone] .topbar {
+    height: 40px;
+    padding-right: 2px;
+    gap: 4px;
+  }
+  [data-phone] .topbar nav {
+    order: 0;
+    flex: 1 1 auto;
+    height: 100%;
+    padding: 0;
+    justify-content: start;
+    gap: 0;
+  }
+  [data-phone] .topbar nav button {
+    flex: 1;
+    justify-content: center;
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  [data-phone] .topbar .feed {
+    padding-inline: 6px;
+  }
+  [data-phone] .symbol-bar {
+    min-height: 41px;
+  }
+  [data-phone] .view-body > :is(.op-workspace, .chart-desk) {
+    min-height: 0;
+  }
+  [data-phone] .plot-grid.stack3 > .plot-slot {
+    min-height: 202px;
+  }
+  [data-phone] .plot-grid.stack3 {
+    grid-template-rows: repeat(3, minmax(202px, 1fr));
+  }
+  [data-phone] .plot-grid.solo > .plot-slot {
+    min-height: 176px;
+  }
+  [data-phone] .chart-desk:has(.lower-panel.show) .plot-grid {
+    min-height: 176px;
+  }
+  [data-phone] .chart-desk:has(.lower-panel.show) {
+    overflow: auto;
+  }
+  [data-phone] .ticket-wrap.floating {
+    width: min(420px, 90vw);
+  }
+  [data-phone] .ticket:has(.ld-ladder) .ticket-head,
+  [data-phone] .ticket:has(.ld-ladder) .ticket-mode {
+    min-height: 37px;
+    height: 37px;
+  }
+  [data-phone] .ld-ladder .ld-levels {
+    min-height: 135px;
+  }
+  [data-phone] .ld-ladder .ld-quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-phone] .ld-summary strong {
+    justify-content: space-between;
+  }
+  [data-phone] .ld-ladder button.ld-last {
+    padding-block: 4px;
+  }
+  [data-phone] .statusbar .lock-hint {
+    display: none;
+  }
+}
+@media (max-height: 510px) and (max-width: 740px) {
+  [data-phone] .wordmark span {
+    display: none;
+  }
+}
+@media (max-height: 510px) and (min-width: 510px) and (max-width: 619px) {
+  [data-phone] .wordmark {
+    display: none;
+  }
+}
+
+/* Keep both complete quotes visible between swipes. */
+@media (max-width: 679px) {
+  .terminal .ribbon {
+    grid-template-columns: repeat(6, 50%);
+    scroll-snap-type: x mandatory;
+  }
+  .terminal .benchmark {
+    min-width: 0;
+    gap: 5px;
+    scroll-snap-align: start;
+    padding: 0 3px;
+    font-size: clamp(10px, 2.8vw, 12px);
+  }
+  .terminal .benchmark b {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Touch can use the full workstation at tablet widths. Expand the control
+   itself so the visible hit area never steals taps from a neighboring price. */
+@media (pointer: coarse) {
+  /* Native menu rendering can shrink the entire hit box to 19px in WebKit.
+     Keep the system picker while sizing its closed face with the desk. */
+  :root[data-skin] select:not([multiple], [size]) {
+    appearance: none;
+    padding-inline-end: 20px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-size: 4px 4px;
+    background-position:
+      right 11px center,
+      right 7px center;
+    background-repeat: no-repeat;
+  }
+  .terminal .ws-range-row {
+    padding-block: 2px;
+  }
+  .terminal .ws-range-row :is(.ws-link, .ws-range-bar),
+  .terminal .ao-desk :is(.ao-link, .ao-price),
+  .terminal .jr-presets button,
+  .terminal .sl-scroll :is(th, td) button,
+  .terminal .ed-snapshot td button {
+    min-height: 32px;
+    min-width: 28px;
+  }
+  .terminal .ledger .paper-sort,
+  .terminal .sl-editor .sl-edit-tools button {
+    min-width: 28px;
+  }
+  .terminal :is(.rp-price, .tw-panel, .pc-chart, .sa-desk) label:has(> input[type='checkbox']) {
+    min-height: 30px;
+  }
+
+  /* Keep the chart attribution in place and extend the link above it. */
+  a#tv-attr-logo {
+    min-height: 26px;
+    display: flex;
+    align-items: end;
+  }
+  .oa-mast nav a {
+    min-width: 26px;
+  }
+}
+
+/* Phone tickets already have taller rows. Keep their sizing and the desktop
+   mouse layout, including the user's choice of ladder density. */
+@media (pointer: coarse) and (min-width: 680px) and (min-height: 511px),
+  (pointer: coarse) and (min-width: 1025px) {
+  .terminal .watch-pane .watch-cols {
+    min-height: 31px;
+  }
+  .terminal .watch-pane .watch-cols button,
+  .terminal .watch-pane :is(.list-select, .quick-select),
+  .terminal .ticket-line .text-action {
+    min-height: 28px;
+  }
+  .terminal .op-workspace .op-inner:not(.op-small) .op-chain-table .op-price-cell button.op-quote,
+  .terminal .op-workspace .op-inner:not(.op-small) .op-chain-table button.oc-inspect {
+    min-height: 32px;
+  }
+  .terminal .ld-ladder[data-height='compact'] .ld-levels .ld-row {
+    height: 26px;
+  }
+  .terminal .ld-ladder[data-height='standard'] .ld-levels .ld-row {
+    height: 31px;
+  }
+  .terminal .ledger .paper-sort,
+  .terminal .ld-top .ld-config button,
+  .terminal .ld-ladder .ld-exposure button,
+  .terminal .ws-data :is(th button, .ws-link, .qv-actions button),
+  .terminal .co-root th button,
+  .terminal .risk-positions .tw-table th button,
+  .terminal .dc-table :is(th button, .dc-open button),
+  .terminal .dc-root .dc-criterion > .sc-hist button.sc-brush {
+    min-height: 28px;
+    min-width: 26px;
+  }
+  .terminal .ct-chart-tools button,
+  .terminal .statusbar .icon-btn,
+  .terminal .symbol-bar .group-link,
+  .terminal .op-table-status .op-table-help {
+    min-height: 24px;
+    min-width: 24px;
+  }
+}

@@ -1,0 +1,537 @@
+.fg {
+  --fg-bar: var(--desk-toolbar, var(--raised));
+  --fg-border: var(--desk-border, var(--line));
+  --fg-control: var(--desk-control, var(--deep));
+  --fg-row: var(--desk-row, var(--panel));
+  --fg-highlight: var(--desk-current, #234662);
+  background: var(--bg);
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  container: flexdesk / inline-size;
+  font-size: 12px;
+}
+.fg :is(.fg-bar, .fg-cell-head, .fg-receipt) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex: none;
+  background: var(--fg-bar);
+  border-bottom: 1px solid var(--line);
+  padding: 3px 5px;
+  min-height: 32px;
+}
+.fg .fg-bar {
+  background: var(--panel);
+  padding-inline: 7px;
+}
+.fg :is(.fg-chip, .fg-symbol, .fg-list select) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 0 7px;
+  background: var(--fg-control);
+  border: 1px solid var(--fg-border);
+  border-radius: 3px;
+  color: var(--text);
+  font-size: 11.5px;
+  white-space: nowrap;
+  min-width: 0;
+}
+.fg .fg-symbol {
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 2px;
+  min-width: 28px;
+  flex-shrink: 1;
+}
+.fg-symbol strong,
+.fg-kind span,
+.fg-target {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fg-kind {
+  flex-shrink: 0;
+}
+.fg .fg-target {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fg :is(.fg-chip, .fg-symbol):enabled:hover,
+.fg .fg-chip[aria-expanded='true'] {
+  background: var(--desk-hover, var(--raised));
+}
+.fg :is(.fg-bar, .fg-cell-head, .fg-receipt) .icon-btn {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.fg .fg-cell-head .group-link {
+  height: 23px;
+  min-width: 23px;
+  flex: none;
+}
+.fg-count,
+.fg .fg-bar small {
+  color: var(--muted);
+  font-size: 11px;
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+.fg-window {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.fg-layout {
+  width: 100%;
+  height: 100%;
+  min-width: var(--fg-width);
+  min-height: var(--fg-height);
+}
+.fg-split {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+.fg-divider {
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  background: var(--deep);
+  cursor: col-resize;
+  user-select: none;
+}
+.fg-divider::after {
+  content: '';
+  width: 2px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--fg-border);
+}
+.fg-below > .fg-divider {
+  cursor: row-resize;
+}
+.fg-below > .fg-divider::after {
+  width: 28px;
+  height: 2px;
+}
+.fg-divider:is(:hover, :focus-visible, :active) {
+  background: color-mix(in srgb, var(--blue) 27%, var(--bg));
+  outline: none;
+}
+.fg-divider:is(:hover, :focus-visible, :active)::after {
+  background: var(--blue);
+}
+.fg-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  container: flexcell / inline-size;
+}
+.fg-content {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--fg-row);
+  overflow: hidden;
+}
+.fg-content > .ledger-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.fg-content > .ledger-scroll .ledger th {
+  background: var(--desk-table-head, var(--panel));
+}
+.fg-content > .ledger-scroll .ledger td:not(.positive, .negative) {
+  color: var(--text);
+}
+.fg-message {
+  margin: 0;
+  padding: 8px 9px;
+  color: var(--gold);
+  font-size: 12px;
+}
+.fg-quote,
+.fg-rows {
+  min-height: 0;
+  overflow: auto;
+}
+.fg-quote > div {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--line);
+}
+.fg-quote strong {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.fg-quote small {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+.fg-quote dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  background: var(--line);
+}
+.fg-quote dl > div {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel);
+  padding: 7px;
+}
+.fg-quote dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+.fg-quote dd {
+  font: 12px var(--mono);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.fg-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.fg-range b {
+  font: 11px var(--mono);
+  color: var(--text);
+}
+.fg-range div {
+  height: 5px;
+  flex: 1;
+  position: relative;
+  background: var(--line);
+}
+.fg-range i {
+  position: absolute;
+  width: 3px;
+  height: 11px;
+  top: -3px;
+  background: var(--blue);
+  transform: translateX(-50%);
+}
+@container flexcell (width<405px) {
+  .fg-quote dl > div {
+    display: block;
+    padding: 5px;
+  }
+  .fg-quote dd {
+    font-size: 11px;
+  }
+  .fg-range > span {
+    display: none;
+  }
+}
+.fg-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.fg .fg-list select {
+  margin: 4px 6px;
+  flex: none;
+  max-width: calc(100% - 12px);
+}
+.fg-rows > div,
+.fg-rows > button {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 5px;
+  align-items: center;
+  text-align: right;
+  width: 100%;
+  padding: 4px 8px;
+  min-height: 24px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--desk-rule, var(--line));
+}
+.fg-rows > div {
+  position: sticky;
+  top: 0;
+  background: var(--desk-table-head, var(--panel));
+  color: var(--muted);
+  font-size: 11px;
+}
+.fg-rows > button:nth-child(even) {
+  background: var(--desk-stripe, var(--deep));
+}
+.fg-rows > button:hover {
+  background: var(--raised);
+}
+.fg-rows > button[aria-pressed='true'] {
+  background: var(--fg-highlight);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.fg-rows > div span:first-child,
+.fg-rows strong {
+  text-align: left;
+  font-weight: 600;
+}
+.fg .fg-receipt {
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--blue);
+}
+.fg-review {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.fg-review label {
+  display: grid;
+  gap: 6px;
+}
+.fg-review input {
+  background: var(--deep);
+  padding: 7px 10px;
+  font-size: 15px;
+  border: 1px solid var(--line);
+}
+.fg-review p {
+  margin: 0;
+  color: var(--muted);
+}
+@container flexcell (width<340px) {
+  .fg-rows > div,
+  .fg-rows > button {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .fg-rows > div span:last-child,
+  .fg-rows > button span:last-child,
+  .fg .fg-symbol svg {
+    display: none;
+  }
+  .fg .fg-cell-head {
+    gap: 2px;
+    padding-inline: 3px;
+  }
+  .fg .fg-kind {
+    max-width: 96px;
+    padding-inline: 4px;
+  }
+}
+@container flexdesk (width<605px) {
+  .fg-bar small {
+    display: none;
+  }
+  .fg-layout {
+    min-width: 0;
+    height: auto;
+    min-height: 100%;
+  }
+  .fg-split {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 5px;
+  }
+  .fg-divider {
+    display: none;
+  }
+  .fg-cell {
+    height: max(310px, 48dvh);
+  }
+  .fg-cell[data-widget='quote'] {
+    height: 230px;
+  }
+  .fg-cell[data-widget='ladder'],
+  .fg-cell[data-widget='options'] {
+    height: max(470px, 60dvh);
+  }
+  .fg[data-full] .fg-layout {
+    height: 100%;
+    min-height: 235px;
+  }
+  .fg[data-full] .fg-cell {
+    height: 100%;
+  }
+  .fg[data-full] .fg-cell[data-widget='options'] {
+    min-height: 420px;
+  }
+  .fg[data-full] .fg-cell[data-widget='ladder'] {
+    min-height: 375px;
+  }
+  .fg .fg-bar,
+  .fg .fg-cell-head {
+    min-height: 39px;
+  }
+  .fg .fg-chip,
+  .fg .fg-symbol,
+  .fg .fg-list select,
+  .fg .fg-rows > button {
+    min-height: 34px;
+  }
+  .fg .fg-cell-head .group-link {
+    min-width: 30px;
+    height: 32px;
+  }
+  .fg :is(.fg-bar, .fg-cell-head, .fg-receipt) .icon-btn {
+    height: 32px;
+    width: 32px;
+  }
+}
+@container flexdesk (width<355px) {
+  .fg .fg-count {
+    display: none;
+  }
+}
+
+@container flexdesk (width<371px) {
+  .fg .fg-bar {
+    gap: 2px;
+    padding-inline: 3px;
+  }
+  .fg .fg-bar .fg-chip {
+    padding-inline: 4px;
+    gap: 2px;
+  }
+  .fg .fg-bar .fg-chip svg:not(.lucide-chevron-down) {
+    display: none;
+  }
+}
+.fg-divider.cs-grip,
+.fg-scale.cs-grip {
+  position: relative;
+}
+.fg-divider.cs-grip[aria-valuemin='50'][aria-valuemax='50'] {
+  cursor: default;
+}
+.fg-scale.cs-grip {
+  flex: none;
+  height: 9px;
+}
+.fg-editbar,
+.fg-cell-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 3px 5px;
+  background: var(--fg-bar);
+  border-bottom: 1px solid var(--line);
+}
+.fg-cell-tools {
+  background: color-mix(in srgb, var(--blue) 8%, var(--fg-row));
+}
+.fg-cell-tools .icon-btn {
+  border: 1px solid var(--fg-border);
+  width: 24px;
+  height: 24px;
+}
+.fg .fg-edit[aria-pressed='true'],
+.fg-move[aria-pressed='true'] {
+  background: var(--fg-highlight);
+  color: var(--text);
+  border-color: var(--blue);
+}
+.fg-move {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  cursor: grab;
+  padding: 3px 8px 3px 4px;
+  color: var(--blue);
+  font-size: 11.5px;
+  font-weight: 580;
+  border: 1px solid transparent;
+  min-height: 25px;
+}
+.fg-move:hover:enabled {
+  border-color: var(--fg-border);
+}
+.fg-cell[data-selected] .fg-cell-tools {
+  background: var(--fg-highlight);
+}
+.fg-cell[data-selected] {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.fg-help {
+  color: var(--muted);
+  font-size: 11px;
+  padding-inline: 5px;
+}
+.fg-editbar .icon-btn {
+  margin-left: auto;
+}
+.fg[data-editing] .fg-window {
+  overflow-anchor: none;
+}
+.fg[data-editing] .fg-layout {
+  padding-bottom: 3px;
+}
+@container flexdesk (width<690px) {
+  .fg .fg-bar small {
+    display: none;
+  }
+  .fg-editbar {
+    flex-wrap: wrap;
+  }
+  .fg-help {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .fg .fg-editbar .icon-btn,
+  .fg .fg-cell-tools .icon-btn,
+  .fg-move {
+    min-height: 34px;
+    min-width: 34px;
+  }
+}
+@container flexdesk (width<440px) {
+  .fg .fg-bar button.fg-edit {
+    width: 34px;
+    flex: none;
+    padding-inline: 5px;
+  }
+  .fg .fg-bar button.fg-edit svg {
+    display: block !important;
+  }
+  .fg .fg-bar button.fg-edit span {
+    display: none;
+  }
+}
+@container flexdesk (width<360px) {
+  .fg .fg-bar .fg-chip:not(.fg-edit) {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  .fg .fg-bar .icon-btn {
+    width: 27px;
+  }
+  .fg .fg-bar .flex-space {
+    min-width: 0;
+  }
+}

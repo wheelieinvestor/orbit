@@ -1,0 +1,67 @@
+import { test, expect } from '@playwright/test'
+
+test('sidebar gadgets link quotes, rearrange and persist notes with explicit deletion', async ({
+  page,
+}) => {
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
+  const item = (name: string) =>
+    page.locator('.flyout').getByRole('button', { name, exact: true }).click()
+  const add = async (name: string) => {
+    await click('Add gadget')
+    await item(name)
+  }
+  const quote = page.locator('.sg-quote')
+  const note = page.getByLabel('Scratch pad note')
+  await page.goto('/demo')
+  await expect(page.locator('.sg-card')).toHaveCount(0)
+  await add('Quick quote')
+  await expect(quote).toContainText('NVDA')
+  await click('Pin quick quote')
+  await page.locator('.ticker-row[data-symbol="AAPL"]').click()
+  await expect(quote).toContainText('NVDA')
+  await click('Unpin quick quote')
+  await expect(quote).toContainText('AAPL')
+  await add('Scratch pad')
+  await note.fill('Watch the spread')
+  await click('Customize gadgets')
+  await click('Move Scratch pad up')
+  await click('Done')
+  await click('Collapse Scratch pad')
+  await page.reload()
+  await expect(page.locator('.sg-card').first()).toHaveAccessibleName('Scratch pad')
+  await click('Expand Scratch pad')
+  await expect(note).toHaveValue('Watch the spread')
+  await click('Scratch pad gadget actions')
+  await item('Remove gadget')
+  await click('Keep note')
+  await expect(note).toHaveValue('Watch the spread')
+  await click('Scratch pad gadget actions')
+  await item('Remove gadget')
+  await click('Delete note')
+  await expect(note).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Pinned benchmark' })).toBeVisible()
+})
+
+test.describe('small phone gadgets', () => {
+  test.use({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true })
+  test('two watchlists stay independently usable with a scrolling sidebar', async ({ page }) => {
+    const tap = (name: string) => page.getByRole('button', { name, exact: true }).tap()
+    const item = (name: string) =>
+      page.locator('.flyout').getByRole('button', { name, exact: true }).tap()
+    await page.goto('/demo')
+    await tap('Show watchlist')
+    await tap('Add gadget')
+    await item('Watchlist')
+    await tap('Choose list for Watchlist')
+    await item('Sectors')
+    await expect(page.locator('.sg-card')).toContainText('XLK')
+    await tap('Add gadget')
+    await item('List breadth')
+    await expect(page.locator('.sg-card').last()).toContainText('14/14')
+    await tap('Scroll gadgets up')
+    await expect(page.locator('.ticker-row[data-symbol="NVDA"]')).toBeInViewport()
+    await expect(page.locator('.sg-stack')).toBeInViewport()
+    await page.locator('.sg-focus-list button').first().tap()
+    await expect(page.locator('.symbol-lookup')).toHaveText('XLK')
+  })
+})

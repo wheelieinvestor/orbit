@@ -1,0 +1,422 @@
+.modal.wide:has(.composite) {
+  width: min(1820px, calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 18px));
+  max-width: none;
+  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 18px);
+  max-height: none;
+}
+.modal.wide:has(.composite) > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.modal.wide:has(.composite) .dialog-title {
+  padding: 6px 9px;
+}
+.modal.wide:has(.composite) .cx-head > strong {
+  display: none;
+}
+.composite {
+  --cx-head: var(--desk-toolbar, var(--raised));
+  --cx-item: var(--desk-control, var(--panel));
+  --cx-line: var(--desk-border, var(--line));
+  --cx-hover: var(--desk-hover, var(--soft));
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  container: composite / size;
+  background: var(--desk-canvas, var(--bg));
+  color: var(--text);
+  font: 500 12px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior: contain;
+}
+.composite :is(h3, p) {
+  margin: 0;
+}
+.composite :is(button, select, input) {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 7px;
+  background: var(--cx-item);
+  border: 1px solid var(--cx-line);
+  border-radius: 3px;
+  font: inherit;
+  color: var(--text);
+}
+.composite button,
+.cx-head > strong,
+.cx-library,
+.cx-zoom,
+.cx-studies > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.composite :is(button, select):hover:enabled {
+  background: var(--cx-hover);
+}
+.composite :is(button[aria-pressed='true'], .cx-build) {
+  color: var(--desk-active-text, var(--blue));
+  background: var(--desk-active, var(--soft));
+  border-color: var(--blue);
+}
+.composite :focus-visible {
+  outline: 1px solid var(--blue);
+  outline-offset: -1px;
+}
+.cx-head,
+.cx-entry,
+.cx-toolbar,
+.cx-confirm,
+.cx-studies,
+.cx-source,
+.cx-ohlc,
+.cx-legend,
+.cx-caption,
+.composite > p,
+.cx-loading {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+  border-bottom: 1px solid var(--line);
+  padding: 5px 9px;
+  background: var(--cx-head);
+}
+.cx-head > strong {
+  font-size: 13px;
+}
+.cx-head > strong svg {
+  color: var(--blue);
+}
+.cx-head > span,
+.cx-help,
+.cx-start p,
+.cx-source,
+.cx-caption,
+.cx-legend,
+.cx-ohlc,
+.cx-coverage,
+.cx-value span,
+.cx-chart-body aside header span {
+  color: var(--muted);
+}
+.cx-library {
+  margin-left: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.cx-library select {
+  max-width: min(280px, 50cqw);
+  text-overflow: ellipsis;
+}
+.cx-library button {
+  flex: none;
+}
+.cx-entry {
+  flex-wrap: nowrap;
+}
+.composite .cx-entry input {
+  flex: 1;
+  font: 500 13px/1.4 var(--mono);
+  background: var(--deep);
+  text-transform: uppercase;
+  user-select: text;
+}
+.cx-entry :is(select, button) {
+  flex: none;
+}
+.cx-zoom {
+  gap: 3px;
+  margin-left: auto;
+}
+.cx-source,
+.cx-caption,
+.cx-ohlc,
+.cx-legend,
+.cx-help,
+.cx-studies {
+  font-size: 11.5px;
+}
+.cx-source,
+.cx-caption,
+.cx-ohlc,
+.cx-legend {
+  background: var(--panel);
+  gap: 2px 15px;
+}
+.cx-ohlc,
+.cx-legend {
+  font-family: var(--mono);
+  padding-block: 4px;
+  min-height: 25px;
+}
+.cx-ohlc :is(time, b),
+.cx-source strong,
+.cx-coverage strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.cx-caption {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+.cx-chart-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 320px;
+}
+.cx-series {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.cx-frame {
+  flex: 1;
+  min-height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+.cx-frame:focus-visible {
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.cx-canvas {
+  position: absolute;
+  inset: 0;
+}
+.cx-chart-body aside {
+  flex: none;
+  width: clamp(270px, 28cqw, 370px);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  overflow: auto;
+}
+.cx-chart-body aside :is(header, .cx-value),
+.cx-coverage > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+}
+.cx-chart-body aside :is(header, .cx-value),
+.cx-coverage {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 9px;
+}
+.cx-chart-body aside header {
+  background: var(--cx-head);
+}
+.cx-value b {
+  font: 500 19px var(--mono);
+  overflow-wrap: anywhere;
+}
+.cx-chart-body aside table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11px;
+  table-layout: fixed;
+}
+.cx-chart-body aside :is(td, th) {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  text-align: right;
+  padding: 6px 5px;
+  border-bottom: 1px solid var(--line);
+  background: var(--desk-row, var(--deep));
+}
+.cx-chart-body aside th:first-child {
+  text-align: left;
+  width: 21%;
+}
+.cx-chart-body aside thead th {
+  background: var(--desk-table-head, var(--panel));
+  color: var(--muted);
+  font-family: var(--font);
+}
+.cx-chart-body aside td:last-child {
+  color: var(--blue);
+}
+.cx-coverage {
+  font: 400 11px/1.55 var(--mono);
+}
+.cx-coverage time {
+  color: var(--text);
+}
+.cx-help {
+  padding: 9px;
+}
+.cx-help p + p,
+.cx-start p + p {
+  margin-top: 8px;
+}
+.composite .cx-warn,
+.composite [role='alert'] {
+  color: var(--gold);
+}
+.composite > p {
+  background: var(--panel);
+}
+.cx-start {
+  margin: auto;
+  max-width: 600px;
+  padding: 24px 18px;
+  line-height: 1.55;
+}
+.cx-start h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+.cx-start > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.cx-start button {
+  font-family: var(--mono);
+}
+.cx-loading {
+  justify-content: center;
+  margin: auto;
+  background: transparent;
+  border: none;
+}
+@container composite (max-width:860px) {
+  .cx-chart-body {
+    display: block;
+    flex: none;
+    min-height: auto;
+  }
+  .cx-series {
+    min-height: max(340px, 48dvh);
+  }
+  .cx-chart-body aside {
+    width: 100%;
+    border-left: none;
+  }
+  .cx-frame {
+    min-height: 260px;
+  }
+}
+@container composite (max-width:570px) {
+  .cx-entry {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1.6fr;
+  }
+  .composite .cx-entry input {
+    grid-column: 1/-1;
+    font-size: 16px;
+  }
+  .cx-head,
+  .cx-entry,
+  .cx-toolbar,
+  .cx-studies,
+  .cx-ohlc,
+  .cx-legend,
+  .cx-source,
+  .cx-caption {
+    padding: 5px 7px;
+    gap: 3px 6px;
+  }
+  .cx-library {
+    flex: 1 1 230px;
+  }
+  .cx-library select {
+    max-width: none;
+    flex: 1;
+    width: 0;
+  }
+  .composite :is(button, select, input) {
+    min-height: 34px;
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .cx-toolbar > select,
+  .cx-toolbar > button {
+    flex: 1;
+  }
+  .cx-entry .cx-build svg {
+    display: none;
+  }
+}
+@container composite (max-width:424px) {
+  .cx-head > span {
+    margin-left: auto;
+  }
+  .cx-head .cx-library {
+    flex-basis: 100%;
+  }
+  .cx-zoom {
+    margin: 0;
+    flex-basis: 100%;
+  }
+  .cx-zoom button {
+    flex: 1;
+  }
+  .cx-ohlc time {
+    flex-basis: 100%;
+  }
+  .cx-toolbar > select,
+  .cx-toolbar > button {
+    flex: 1 1 40%;
+    width: 0;
+  }
+  .composite .cx-entry select,
+  .composite .cx-build {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+}
+
+/* The wide editor can otherwise cover the entire plot on an SE-sized phone. */
+.composite .cx-toggle,
+.cx-short {
+  display: none;
+}
+@container composite (max-width: 610px) or (max-height:460px) {
+  .composite .cx-toggle {
+    display: flex;
+  }
+  .composite[data-collapsed]
+    :is(.cx-head, .cx-toolbar, .cx-studies, .cx-entry select, .cx-read, .cx-through) {
+    display: none;
+  }
+  .composite[data-collapsed] .cx-short {
+    display: inline;
+  }
+  .composite[data-collapsed] .cx-entry {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .composite[data-collapsed] .cx-entry input {
+    width: 0;
+    grid-column: auto;
+  }
+  .composite[data-collapsed] .cx-source {
+    padding-block: 3px;
+  }
+  .composite[data-collapsed] .cx-ohlc {
+    padding-block: 3px;
+  }
+}
+@container composite (max-width:570px) {
+  .composite:not([data-collapsed]) .cx-entry:has(.cx-toggle) {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 0.8fr);
+  }
+  .composite:not([data-collapsed]) .cx-entry .cx-toggle {
+    font-size: 11px;
+    gap: 3px;
+    padding-inline: 2px;
+  }
+}

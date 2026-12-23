@@ -1,0 +1,127 @@
+.inbox {
+  display: flex;
+  flex-direction: column;
+  max-height: min(75dvh, 660px);
+  min-height: 0;
+  color: var(--text);
+  background: var(--panel);
+  font-size: 12px;
+}
+.inbox header,
+.inbox-actions,
+.inbox article,
+.inbox-row > span,
+.inbox-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.inbox header,
+.inbox-actions {
+  flex-wrap: wrap;
+  background: var(--desk-toolbar, var(--raised));
+  border-bottom: 1px solid var(--line);
+  padding: 6px 9px;
+}
+.inbox header input {
+  flex: 1;
+  min-width: 120px;
+}
+.inbox header :is(button, input, select),
+.inbox-actions button {
+  padding: 4px 6px;
+  min-height: 29px;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--desk-row, var(--panel));
+  border-radius: 2px;
+}
+.inbox header button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.inbox-actions span {
+  flex: 1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.inbox button:hover:enabled {
+  background: var(--desk-hover, var(--soft));
+}
+.inbox-list {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.inbox article {
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--line);
+  padding-right: 5px;
+}
+.inbox article[data-unread='true'] {
+  border-left-color: var(--accent);
+}
+.inbox article[data-unread='true'] .inbox-row > span {
+  color: var(--accent);
+}
+.inbox-row {
+  flex: 1;
+  padding: 9px 8px;
+  text-align: left;
+  min-width: 0;
+  color: var(--text);
+}
+.inbox-row > span {
+  color: var(--muted);
+  font-weight: 600;
+}
+.inbox-row time {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 450;
+}
+.inbox-row strong {
+  font-size: 12px;
+  font-weight: 540;
+  display: block;
+  padding-block: 3px;
+  overflow-wrap: anywhere;
+}
+.inbox :is(p, small, footer) {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.inbox :is(p, footer) {
+  padding: 10px;
+  margin: 0;
+}
+.inbox footer {
+  border-top: 1px solid var(--line);
+}
+.inbox-compact {
+  max-height: 200px;
+}
+.inbox-compact header {
+  padding: 3px 5px;
+}
+.inbox-compact header button {
+  flex: 1;
+  color: var(--accent);
+}
+.inbox-compact .inbox-row {
+  padding: 6px;
+}
+.inbox-compact .inbox-row > span {
+  flex-wrap: wrap;
+}
+.inbox-compact .inbox-row time {
+  font-size: 10px;
+}
+@media (width < 680px) {
+  .inbox header :is(button, input, select),
+  .inbox-actions button {
+    min-height: 36px;
+  }
+}

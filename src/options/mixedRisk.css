@@ -1,0 +1,230 @@
+.op-mixed-only {
+  color: var(--op-amber);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.op-stock {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 3px 8px;
+  background: var(--op-alt, var(--panel));
+  color: var(--op-dim);
+  border-bottom: 1px solid var(--op-line);
+  font-size: 11px;
+}
+.op-stock > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.op-stock b {
+  font: 550 11px/1.4 var(--op-mono);
+}
+.op-stock button {
+  flex: none;
+  border: 1px solid var(--desk-border, var(--op-line));
+  background: var(--desk-control, var(--panel));
+  color: var(--op-blue);
+  min-height: 23px;
+}
+.op-stock-form .op-share-fields {
+  display: grid;
+  grid-template-columns: 0.84fr 0.91fr 1.2fr;
+  gap: 8px;
+}
+.modal.wide:has(.op-payoff-focus) {
+  width: min(1080px, calc(100% - 24px));
+}
+.op-workspace.op-payoff-focus {
+  height: min(610px, calc(100dvh - 96px));
+  min-height: 176px;
+  display: flex;
+  flex-direction: column;
+}
+.op-payoff-focus .op-payoff-position {
+  order: 1;
+  padding: 6px 9px;
+  color: var(--op-amber);
+  background: var(--op-surface);
+  font-size: 11px;
+}
+.op-payoff-focus .op-plot {
+  flex: 1;
+  min-height: 0;
+}
+.op-payoff-focus .op-plot-head {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.op-payoff-focus .op-legend {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.op-payoff-focus .op-plot .op-chart-tools button {
+  min-width: 32px;
+  min-height: 32px;
+}
+.op-payoff-focus .op-plot-surface {
+  min-height: 98px;
+}
+.op-payoff-focus .op-plot-surface:focus-within {
+  outline: 1px solid var(--op-blue);
+  outline-offset: -1px;
+}
+@media (max-height: 620px) {
+  .modal-body.op-stock-form {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .modal-body.op-stock-form .actions {
+    margin: 0;
+    padding-top: 3px;
+  }
+  .modal-body.op-stock-form .actions button {
+    padding-inline: 7px;
+  }
+}
+@media (max-height: 400px) and (min-width: 480px) {
+  .modal-body.op-stock-form {
+    gap: 4px;
+    padding-block: 6px;
+  }
+  .modal-body.op-stock-form :is(p, p.op-stock-terms) {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .modal-body.op-stock-form .op-share-fields label {
+    gap: 3px;
+  }
+}
+@media (max-width: 680px) {
+  .op-payoff-focus .op-plot-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 3px 5px;
+  }
+  .op-payoff-focus .op-sample {
+    grid-column: 1 / 3;
+  }
+  .op-payoff-focus .op-chart-tools {
+    grid-column: 3;
+    grid-row: 1/3;
+  }
+}
+.op-share-fields label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.op-share-fields :is(input, select),
+.op-slice-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  background: var(--desk-control, var(--deep));
+  border: 1px solid var(--desk-border, var(--line));
+  border-radius: 2px;
+  color: var(--text);
+  padding-inline: 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.op-stock-form [aria-invalid='true'],
+.op-slice-field [aria-invalid='true'] {
+  border-color: var(--down);
+}
+.op-stock-form [role='alert'] {
+  color: var(--down);
+}
+.op-stock-form .op-basis,
+.op-stock-form .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.op-stock-form .op-basis {
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.op-stock-form .op-basis b {
+  color: var(--text);
+}
+.op-stock-form .op-remove-stock {
+  margin-right: auto;
+  color: var(--down);
+}
+.op-stock-form p.op-stock-terms {
+  font-size: 12px;
+  color: var(--muted);
+}
+.op-risk:has(.op-stock b) .op-measures dd {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.op-risk:has(.op-stock b) .op-plot-head {
+  height: auto;
+  min-height: 30px;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.op-risk:has(.op-stock b) .op-legend {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.op-risk:has(.op-stock b) .op-slices {
+  overflow-x: auto;
+}
+.op-slice-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  padding-block: 5px;
+}
+.op-slice-field input {
+  max-width: 144px;
+  min-height: 26px;
+}
+@media (max-width: 680px) {
+  .op-share-fields :is(input, select),
+  .op-slice-field input {
+    font-size: 16px;
+    min-height: 40px;
+  }
+}
+@media (max-width: 398px) {
+  .op-stock-form .op-share-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+  .op-share-fields label:last-child {
+    grid-column: 1/-1;
+  }
+}
+@container opts (max-width: 985px) {
+  .op-examples:has(.op-mixed-examples) .op-example-heading span {
+    display: none;
+  }
+}
+@container opts (max-width: 760px) {
+  .op-examples:has(.op-mixed-examples) .op-example-heading {
+    display: none;
+  }
+  .op-examples .op-mixed-examples {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+  }
+  .op-examples .op-mixed-examples button {
+    padding-inline: 3px;
+  }
+}

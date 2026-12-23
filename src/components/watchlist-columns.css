@@ -1,0 +1,178 @@
+/* Shared tracks keep quotes aligned when tickers are longer than the sidebar. */
+.watch-pane {
+  container: watchlist / inline-size;
+}
+.watch-pane .watch-cols,
+.watch-pane .ticker-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr) minmax(0, 1fr);
+}
+.watch-pane .ticker-row strong,
+.watch-symbol {
+  min-width: 0;
+}
+.watch-symbol {
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+.watch-symbol.long {
+  font: 11px/1.1 var(--mono);
+}
+.watch-value {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.watch-value.pct-box {
+  display: block;
+  text-align: right;
+  line-height: 23px;
+  min-width: min(64px, 100%);
+}
+.watch-value.long,
+.watch-value.detailed {
+  font-size: 11px;
+  letter-spacing: -0.18px;
+}
+/* Keep fractional cents visible even on six-figure quotes at minimum rail width. */
+@container watchlist (max-width: 290px) {
+  .watch-value.detailed {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: -0.55px;
+  }
+}
+@container watchlist (max-width: 250px) {
+  .watch-pane .watch-cols,
+  .watch-pane .ticker-row {
+    grid-template-columns: minmax(0, 0.88fr) repeat(2, minmax(0, 1fr));
+    padding-right: 8px;
+  }
+  .watch-pane .watch-cols button {
+    font-size: 10.5px;
+  }
+  .watch-value.pct-box {
+    padding-inline: 3px;
+  }
+  .watch-value.long {
+    font-size: 10.5px;
+  }
+  .watch-symbol.long {
+    font-size: 10.5px;
+  }
+}
+.watch-column-editor .watch-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.watch-pairs button {
+  flex: 1 1 auto;
+  border: 1px solid #314050;
+  background: var(--panel);
+  border-radius: 5px;
+  padding: 7px 8px;
+  color: #c1cfe0;
+  font-size: 12px;
+  font-weight: 520;
+}
+.watch-pairs button:hover {
+  background: var(--raised);
+}
+.watch-pairs button[aria-pressed='true'] {
+  color: #add9ff;
+  background: #152d44;
+  border-color: #3573ac;
+}
+.watch-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 7px;
+  align-items: end;
+}
+.watch-pickers .icon-btn {
+  height: 34px;
+}
+.watch-pickers select {
+  color: var(--text);
+  width: 100%;
+  height: 34px;
+  font-size: 13px;
+}
+.watch-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  text-align: right;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  gap: 6px 10px;
+  padding: 10px 12px;
+}
+.watch-preview small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.watch-preview strong,
+.watch-preview small:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.watch-column-editor .mini-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width: 405px) {
+  .watch-pickers {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .watch-pickers .icon-btn {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+  }
+  .watch-pickers select {
+    font-size: 16px;
+    height: 38px;
+  }
+  .watch-column-editor .watch-pairs {
+    gap: 4px;
+  }
+  .watch-pairs button {
+    padding: 7px 5px;
+    font-size: 11px;
+  }
+  .watch-preview {
+    font-size: 12px;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+}
+.watch-pane[data-cards='true'] .ticker-row {
+  height: auto;
+  padding: 7px 9px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  row-gap: 5px;
+}
+.watch-pane[data-cards='true'] .ticker-row .watch-company {
+  font: 11px/1.25 var(--font, sans-serif);
+  text-align: right;
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.watch-pane[data-cards='true'] .ticker-row .watch-value {
+  text-align: right;
+  line-height: 1.25;
+  padding: 3px 5px;
+}
+.watch-pane[data-cards='true'] .ticker-row .watch-value:first-of-type {
+  text-align: left;
+}
+.watch-pane[data-cards='true'] .ticker-row .watch-value small {
+  display: block;
+  color: var(--muted);
+  font: 11px/1.3 var(--font, sans-serif);
+}

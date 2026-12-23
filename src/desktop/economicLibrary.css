@@ -1,0 +1,200 @@
+.el-library,
+.el-review {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.el-library input:not([type='checkbox'], [type='file']),
+.el-review input:not([type='checkbox']) {
+  background: var(--ed-control);
+  color: var(--text);
+  font: 12px var(--font);
+  border: 1px solid var(--desk-border, var(--line));
+  min-height: 27px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 3px 6px;
+}
+.el-review input,
+.el-library input {
+  accent-color: var(--blue);
+}
+.ed-root .el-action {
+  color: var(--desk-active-text, var(--blue));
+  background: var(--desk-active, var(--soft));
+  border: 1px solid var(--blue);
+  border-radius: 2px;
+}
+.el-upload {
+  position: relative;
+  overflow: hidden;
+  padding: 3px 9px;
+  min-height: 27px;
+  font: 500 11.5px var(--font);
+}
+.el-upload input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.el-upload:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.el-library summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 6px 9px;
+}
+.el-help {
+  background: var(--ed-row);
+  border-bottom: 1px solid var(--line);
+}
+.el-help code {
+  display: block;
+  margin: 0 9px;
+  padding: 7px 9px;
+  background: var(--deep);
+  font: 12px var(--mono);
+}
+.el-library strong,
+.el-review strong {
+  color: var(--text);
+}
+.modal.wide:has(.el-review) {
+  width: min(840px, calc(100% - 24px));
+}
+.el-review.ed-root {
+  height: auto;
+  overflow: visible;
+}
+.el-review .ed-tools:has(input[maxlength]) {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 1.25fr) minmax(0, 0.7fr) minmax(0, 1fr);
+}
+.el-review .ed-tools > label {
+  display: grid;
+  gap: 3px;
+}
+.el-review small {
+  display: block;
+}
+.el-review time {
+  white-space: nowrap;
+}
+.el-review .ed-tools:last-child {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--line);
+}
+.el-confirm {
+  display: flex;
+  gap: 9px;
+  padding: 9px;
+  color: var(--gold);
+}
+.el-catalog {
+  border-bottom: 1px solid var(--line);
+}
+.el-list {
+  max-height: 200px;
+  overflow: auto;
+}
+.el-list > div {
+  padding: 4px 9px;
+  display: grid;
+  grid-template-columns: minmax(75px, 0.3fr) 1fr auto;
+  align-items: center;
+  gap: 4px;
+  background: var(--ed-row);
+}
+.el-list > div:nth-child(even) {
+  background: var(--ed-alt);
+}
+.el-list span {
+  color: var(--muted);
+  font-size: 11px;
+}
+.el-select label {
+  flex: 1;
+}
+.el-select select {
+  flex: 1;
+  max-width: min(100%, 310px);
+}
+.el-library .el-range button {
+  margin-left: auto;
+}
+.el-library .el-snapshot > div {
+  display: grid;
+  gap: 2px;
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+.el-snapshot b {
+  font-size: 14px;
+}
+.el-library .ed-legend b {
+  overflow-wrap: anywhere;
+}
+.el-library .ed-legend span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.el-library .ed-tools input[type='date'] {
+  width: 138px;
+}
+.el-library .el-plot details {
+  border-top: 1px solid var(--ed-rule);
+  margin-top: auto;
+}
+.el-library .el-plot .ed-tools label:has(input) {
+  flex-direction: row;
+  align-items: center;
+}
+@container economy (max-width:800px) {
+  .el-library .el-snapshot {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  }
+  .el-snapshot :is(h3, p) {
+    grid-column: 1/-1;
+  }
+}
+@container economy (max-width:660px) {
+  .el-review .ed-tools:has(input[maxlength]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+  .el-review .ed-tools div label {
+    flex-direction: row;
+    align-items: center;
+  }
+  .el-library .el-upload {
+    min-height: 34px;
+    flex: 0 1 auto;
+    justify-content: center;
+  }
+  .el-list > div {
+    grid-template-columns: minmax(76px, 0.5fr) minmax(0, 1fr);
+  }
+  .el-list [role='group'] {
+    grid-column: 1/-1;
+  }
+  .el-library .ed-tools input:not([type='checkbox']),
+  .el-review .ed-tools input:not([type='checkbox']),
+  .el-library .ed-tools select {
+    width: 100%;
+    min-height: 34px;
+  }
+  .el-library summary {
+    min-height: 34px;
+    padding-block: 9px;
+  }
+  .el-library .el-range button {
+    margin-left: 0;
+  }
+}

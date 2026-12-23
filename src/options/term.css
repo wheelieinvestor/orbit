@@ -1,0 +1,219 @@
+.modal.wide:has(.term-lab) {
+  width: min(880px, calc(100% - 20px));
+}
+.term-lab {
+  font-size: 12px;
+  background: var(--desk-canvas, var(--panel));
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.term-lab p {
+  margin: 0;
+  padding: 7px 14px;
+  color: var(--muted);
+}
+.term-lab p[role='alert'] {
+  color: var(--gold);
+}
+.term-top,
+.term-line,
+.term-leg,
+.term-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.term-top {
+  justify-content: space-between;
+  background: var(--desk-toolbar, var(--raised));
+}
+.term-top:first-child {
+  color: var(--gold);
+}
+.term-line,
+.term-leg {
+  align-items: flex-end;
+}
+.term-leg > div {
+  min-width: 168px;
+  flex: 1;
+}
+.term-leg small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.term-lab label {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  max-width: 100%;
+}
+.term-line label {
+  flex: 1 1 110px;
+}
+.term-line input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.term-lab :is(input, button:not(.action), select) {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  min-height: 30px;
+  min-width: 0;
+  background: var(--deep);
+  color: var(--text);
+  padding: 4px 8px;
+  font: inherit;
+}
+.term-lab button:not(.action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--raised);
+}
+.term-lab button:not(.action):hover:enabled {
+  background: var(--desk-current, var(--soft));
+}
+.term-lab button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.term-leg input {
+  width: 90px;
+}
+.term-leg label:nth-child(3) input {
+  width: 58px;
+}
+.term-lab svg[role='img'] {
+  display: block;
+  width: 100%;
+  background: var(--deep);
+  cursor: crosshair;
+}
+.term-lab svg text {
+  fill: var(--muted);
+  font: 12px var(--mono);
+}
+.term-now {
+  color: var(--blue);
+}
+.term-exp {
+  color: var(--gold);
+}
+.term-scroll {
+  overflow: auto;
+}
+.term-lab table {
+  border-collapse: collapse;
+  width: 100%;
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.term-lab th,
+.term-lab td {
+  padding: 5px 9px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.term-lab thead {
+  color: var(--muted);
+}
+.term-lab tr[data-spot] {
+  background: var(--desk-current, var(--soft));
+}
+.term-actions {
+  justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.op-inner:not(.op-short) .op-toolbar {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.op-inner .op-toolbar .op-dates {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+@media (max-width: 679px), (max-height: 510px) {
+  .term-lab :is(input, button:not(.action), select) {
+    min-height: 39px;
+  }
+  .term-lab :is(input, select) {
+    font-size: 16px;
+  }
+  .term-lab .term-leg {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  .term-leg > div {
+    flex-basis: 100%;
+  }
+  .term-leg input {
+    width: 74px;
+  }
+  .term-leg .icon-btn {
+    width: 34px;
+  }
+  .term-lab .term-leg label:nth-child(3) input {
+    width: 48px;
+  }
+  .term-lab svg text {
+    font-size: 16px;
+  }
+}
+@container opts (max-width:445px) {
+  .op-inner.op-small .op-toolbar .op-dates {
+    padding-inline: 5px;
+    min-width: 28px;
+  }
+  .op-inner.op-small .op-toolbar .op-iv {
+    display: none;
+  }
+  .op-inner.op-small .op-toolbar .op-date svg {
+    display: none;
+  }
+}
+.term-library {
+  background: var(--desk-row, var(--panel));
+  border-bottom: 1px solid var(--line);
+}
+.term-library summary {
+  cursor: pointer;
+  padding: 9px 12px;
+  font-weight: 600;
+}
+.term-library fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+.term-library select,
+.term-library input {
+  width: 100%;
+}
+.term-proposal {
+  margin: 6px;
+  border: 1px solid var(--blue);
+}
+.term-proposal p {
+  color: var(--text);
+}
+.term-top input[type='range'] {
+  flex: 1 1 124px;
+  min-width: 0;
+  padding-inline: 0;
+  accent-color: var(--blue);
+}
+.term-top select {
+  max-width: 100%;
+}

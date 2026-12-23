@@ -1,0 +1,45 @@
+.ct-drawings .ct-tool-filter {
+  color: var(--kit-muted);
+  gap: 7px;
+  padding-left: 6px;
+}
+.ct-drawings .ct-path-group {
+  margin: 8px 0 4px;
+  color: var(--kit-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+.ct-drawings .ct-frame-grid button svg {
+  color: var(--kit-muted);
+}
+.ct-drawings .ct-path-editor,
+.ct-drawings .ct-path-summary,
+.ct-drawings .ct-drawing-file {
+  margin-block: 7px;
+  padding: 5px;
+  background: var(--kit-soft);
+  border: 1px solid var(--kit-line);
+  overflow-wrap: anywhere;
+}
+.ct-drawings .ct-path-editor .ct-kit-row:first-child button {
+  padding: 0;
+  width: 28px;
+  height: 30px;
+}
+.ct-drawings .ct-drawing-file summary {
+  padding: 6px 4px;
+  cursor: pointer;
+  font-weight: 550;
+}
+.ct-drawings .ct-drawing-file input[type='file'] {
+  width: 100%;
+  margin-block: 6px;
+  min-height: 34px;
+}
+@media (pointer: coarse) {
+  .ct-drawings .ct-path-editor .ct-kit-row:first-child button {
+    width: 34px;
+    height: 38px;
+  }
+}

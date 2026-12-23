@@ -1,0 +1,35 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ isMobile: true, hasTouch: true, viewport: { width: 320, height: 568 } })
+
+test('a phone can inspect a payoff, rotate, and return to the selected strike', async ({ page }) => {
+  await page.goto('/')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Workspaces').tap()
+  await button('Classic desktop').tap()
+  await button('Options').tap()
+  const atm = button('Buy 185 call at ask')
+  await expect(atm).toBeInViewport({ ratio: 1 })
+  const ask = button('Buy 205 put at ask')
+  await ask.tap()
+  await expect(page.locator('.op-table-status')).toContainText('1 contract')
+  await ask.tap()
+  await expect(page.locator('.op-table-status')).toContainText('2 contracts')
+  await button('Risk (1)').tap()
+
+  const payoff = page.getByRole('slider', { name: /Inspect underlying price/ })
+  await expect(payoff).toBeInViewport({ ratio: 0.95 })
+  const before = await payoff.getAttribute('aria-valuenow')
+  await payoff.tap({ position: { x: 76, y: 60 } })
+  await expect(payoff).not.toHaveAttribute('aria-valuenow', before!)
+  await page.setViewportSize({ width: 568, height: 320 })
+  await expect(payoff).toBeInViewport({ ratio: 0.95 })
+  await expect(page.getByLabel('Quantity for 205 put')).toHaveValue('2')
+
+  await button('Chain').tap()
+  await expect(ask).toBeInViewport({ ratio: 1 })
+  await expect(ask).toHaveAttribute('aria-pressed', 'true')
+  await button('Center nearest strike').tap()
+  await expect(atm).toBeInViewport({ ratio: 1 })
+  await expect(ask).not.toBeInViewport()
+})

@@ -1,0 +1,224 @@
+.chart-window {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+.window-plot {
+  flex: 1;
+  min-height: 0;
+}
+.chart-window > header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--desk-toolbar, var(--raised));
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.chart-window > header strong {
+  font-size: 15px;
+}
+.chart-window > header span {
+  margin-right: auto;
+  color: var(--muted);
+}
+.chart-window :is(header button, header select) {
+  padding: 4px 7px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font: inherit;
+}
+.chart-window header button:hover {
+  background: var(--soft);
+}
+.chart-window > [role='status'] {
+  padding: 5px 10px;
+  color: var(--gold);
+  font-size: 12px;
+}
+.window-actions,
+.window-manager section > header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.window-actions :is(button, select),
+.window-manager .window-actions button {
+  min-height: 32px;
+  font-size: 12px;
+  padding: 5px 9px;
+  color: var(--text);
+  background: var(--desk-toolbar, var(--raised));
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.window-actions button:hover:enabled {
+  background: var(--desk-hover, var(--soft));
+  border-color: var(--accent);
+}
+.window-actions select {
+  min-width: 108px;
+  flex: 1;
+}
+
+.modal.wide:has(.window-manager) {
+  width: min(640px, calc(100% - 18px));
+}
+.modal-body.window-manager {
+  gap: 12px;
+  padding: 14px;
+  font-size: 12px;
+}
+.window-manager :is(p, span, small) {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+.window-manager p {
+  line-height: 1.4;
+}
+.window-manager :is(.window-actions, .wm-records) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 9px;
+  min-height: 30px;
+  font-size: 12px;
+  background: var(--desk-toolbar, var(--raised));
+  border: 1px solid var(--desk-border, var(--line));
+}
+.window-manager .wm-records button:hover {
+  border-color: var(--accent);
+}
+.window-manager .wm-launch button:first-child {
+  background: var(--desk-active, #163d64);
+  color: var(--desk-active-text, #d6ebff);
+  border-color: var(--accent);
+}
+.window-manager select {
+  max-width: 100%;
+  min-height: 30px;
+  background: var(--desk-control, var(--deep));
+  border-color: var(--desk-border, var(--line));
+}
+.wm-launch span,
+.window-manager section header span {
+  margin-left: auto;
+}
+.wm-toolbar {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.wm-toolbar span {
+  margin-right: auto;
+}
+.wm-list {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.window-manager section {
+  display: grid;
+  gap: 6px;
+  padding: 9px;
+  background: var(--desk-canvas, var(--panel));
+}
+.window-manager section > header {
+  gap: 5px 9px;
+  font-size: 13px;
+}
+.window-manager section > header b {
+  color: var(--accent);
+  font-size: 12px;
+}
+.window-manager section header span {
+  font: 11px var(--mono);
+}
+.window-manager section header em {
+  color: var(--gold);
+  font-size: 11px;
+  font-style: normal;
+}
+.wm-layout {
+  display: grid;
+  gap: 7px;
+}
+/* Leave the live region in the accessibility tree before its first update. */
+.wm-layout [role='status']:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wm-layout [role='status']:not(:empty) {
+  border-left: 2px solid var(--accent);
+  padding: 7px 8px;
+  background: var(--desk-table-head, var(--raised));
+}
+.window-manager [role='alert'] {
+  color: var(--gold);
+}
+.window-manager .wm-records h3 {
+  font-size: 13px;
+  margin: 4px 0;
+}
+.wm-records ul {
+  padding: 0;
+  margin: 5px 0 0;
+}
+.wm-records li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+.wm-records small {
+  display: block;
+}
+.wm-records li > small {
+  max-width: 50%;
+  text-align: right;
+}
+.wm-records strong {
+  margin-right: 4px;
+}
+.wm-close,
+.wm-confirm {
+  justify-content: end;
+}
+.window-manager .wm-close button:last-child {
+  color: var(--gold);
+}
+@media (max-width: 520px) {
+  .modal-body.window-manager {
+    padding: 10px;
+  }
+  .window-manager .window-actions select {
+    flex-basis: 100%;
+  }
+  .wm-launch span,
+  .wm-toolbar span,
+  .window-manager section header span {
+    width: 100%;
+    margin-left: 0;
+  }
+  .window-manager .window-actions button,
+  .window-manager .wm-records button,
+  .window-manager .window-actions select {
+    min-height: 38px;
+  }
+  .window-manager .window-actions button {
+    flex: auto;
+  }
+}

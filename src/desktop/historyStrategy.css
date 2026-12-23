@@ -1,0 +1,85 @@
+.hs-root {
+  margin: 7px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--oh-panel);
+}
+.hs-root .hs-tools {
+  align-items: center;
+}
+.hs-tools strong {
+  margin-right: auto;
+}
+.hs-leg {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+.hs-leg h3 span code {
+  color: var(--text);
+  overflow-wrap: anywhere;
+  font: 11px var(--mono);
+}
+.hs-leg fieldset {
+  margin: 0;
+  border-width: 0 0 1px;
+  min-width: 0;
+}
+.hs-leg .oh-fields input[type='number'] {
+  width: 85px;
+}
+.hs-leg details {
+  border-top: 1px solid var(--oh-row);
+  padding-bottom: 4px;
+}
+.hs-leg summary {
+  cursor: pointer;
+  padding: 7px 10px;
+  color: var(--blue);
+  font-size: 11px;
+}
+.hs-leg .oh-values span {
+  padding: 7px 10px;
+}
+.hs-leg .oh-values b {
+  font-size: 12px;
+}
+.hs-root .oh-note + .oh-note {
+  padding-top: 0;
+}
+.hs-root .hs-total {
+  background: var(--oh-alt);
+  border-top: 1px solid var(--line);
+}
+.oh-mode .hs-modes button {
+  white-space: nowrap;
+}
+@container oh (max-width:640px) {
+  .hs-root {
+    margin: 4px;
+  }
+  .hs-leg h3 span {
+    width: 100%;
+    order: 3;
+  }
+  .hs-leg h3 button {
+    margin-left: auto;
+  }
+  .hs-leg .oh-fields label {
+    flex: 1 1 115px;
+  }
+  .hs-leg .oh-fields label:has(input[type='number']) {
+    flex-basis: 85px;
+  }
+  .hs-leg .oh-fields input[type='number'] {
+    width: 100%;
+  }
+  .hs-tools strong {
+    flex-basis: 100%;
+  }
+  .hs-leg .oh-values span {
+    padding: 7px;
+  }
+  .hs-root .oh-fields :is(input, select) {
+    font-size: 16px;
+  }
+}

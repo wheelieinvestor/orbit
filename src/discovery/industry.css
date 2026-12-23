@@ -1,0 +1,135 @@
+.modal.wide:has(.ind-body) {
+  width: min(650px, calc(100% - 20px));
+}
+.modal-body.ind-body {
+  padding: 12px;
+  gap: 9px;
+  min-width: 0;
+  font-size: 12px;
+}
+.modal-body.ind-body p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ind-body .ind-actions,
+.ind-body form,
+.ind-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.ind-actions strong {
+  margin-right: auto;
+}
+.ind-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.ind-body :is(select, input) {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  min-width: 0;
+  font: inherit;
+  padding: 4px;
+  height: 32px;
+  max-width: 100%;
+}
+.ind-body form input {
+  flex: 1;
+}
+.ind-body label.ind-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.ind-body .ind-check input {
+  flex: none;
+  height: 16px;
+  width: 16px;
+}
+.ind-body form p {
+  width: 100%;
+}
+.ind-body .ind-table {
+  overflow: auto;
+  max-height: min(36dvh, 315px);
+  min-height: 95px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  scroll-padding-top: 34px;
+}
+.ind-body table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: 12px;
+}
+.ind-body :is(th, td) {
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 5px 7px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+.ind-body th:first-child {
+  width: 20%;
+}
+.ind-body thead th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding: 0;
+}
+.ind-body thead button {
+  width: 100%;
+  color: var(--text);
+  text-align: left;
+  font-weight: 600;
+  padding: 6px;
+  min-height: 32px;
+}
+.ind-body tbody th {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.ind-body tbody tr:hover {
+  background: var(--panel);
+}
+.ind-body .ind-table p {
+  padding: 12px;
+}
+.ind-body > button:last-child {
+  align-self: flex-end;
+}
+@media (max-width: 540px) {
+  .modal-body.ind-body {
+    padding: 8px;
+    gap: 7px;
+  }
+  .ind-body .ind-actions label {
+    flex-basis: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .ind-body .ind-actions select {
+    flex: 1;
+  }
+  .ind-body :is(td, th) {
+    padding: 6px 3px;
+    font-size: 11px;
+  }
+  .ind-body th:first-child {
+    width: 25%;
+  }
+  .ind-body thead button {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+}

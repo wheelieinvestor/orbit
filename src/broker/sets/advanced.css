@@ -1,0 +1,389 @@
+.ao-desk {
+  --ao-control: var(--desk-control, var(--deep));
+  --ao-border: var(--desk-border, var(--line));
+  --ao-bar: var(--desk-toolbar, var(--raised));
+  --ao-grid: 26px minmax(76px, 1.2fr) minmax(65px, 0.92fr) minmax(55px, 0.8fr) minmax(98px, 1.35fr)
+    repeat(2, minmax(74px, 1fr)) minmax(58px, 0.85fr) 78px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  background: var(--desk-canvas, var(--deep));
+  color: var(--text);
+  font-size: 12px;
+  container-type: inline-size;
+}
+.ao-bar,
+.ao-add,
+.ao-footer,
+.ao-tape,
+.ao-modes,
+.ao-manage {
+  display: flex;
+  align-items: center;
+}
+.ao-bar,
+.ao-footer {
+  flex: none;
+  padding: 7px 12px;
+  gap: 8px;
+  background: var(--ao-bar);
+  border-bottom: 1px solid var(--line);
+}
+.ao-desk h2,
+.ao-desk h3,
+.ao-desk p {
+  margin: 0;
+}
+.ao-bar h2,
+.ao-summary h3 {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ao-bar .ao-link,
+.ao-add button,
+.ao-manage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--text);
+  font-size: 12px;
+}
+.ao-bar .ao-link {
+  margin-left: auto;
+  color: var(--blue);
+}
+.ao-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.ao-desk button:not(:disabled):hover {
+  background: var(--desk-hover, var(--raised));
+}
+.ao-desk button:disabled {
+  opacity: 0.45;
+}
+.ao-setup {
+  padding: 11px 12px;
+  display: grid;
+  gap: 8px;
+}
+.ao-modes {
+  gap: 1px;
+  flex-wrap: wrap;
+}
+.ao-add button,
+.ao-modes button {
+  color: var(--text);
+  background: var(--ao-control);
+  border: 1px solid var(--ao-border);
+  min-height: 29px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.ao-modes button[aria-pressed='true'] {
+  color: var(--desk-active-text, var(--blue));
+  background: var(--desk-active, var(--raised));
+  border-color: var(--blue);
+}
+.ao-desk p {
+  line-height: 1.45;
+  color: var(--muted);
+}
+.ao-column-head,
+.ao-line {
+  display: grid;
+  grid-template-columns: var(--ao-grid);
+  gap: 6px;
+  align-items: center;
+  padding: 0 12px;
+}
+.ao-column-head {
+  background: var(--desk-table-head, var(--raised));
+  border-block: 1px solid var(--line);
+  color: var(--muted);
+  padding-block: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: 11px;
+}
+.ao-column-head span:first-child,
+.ao-column-head span:last-child {
+  text-align: center;
+}
+.ao-order {
+  --ao-side: var(--up);
+  padding: 10px 0 7px;
+  border-bottom: 1px solid var(--line);
+  background: var(--desk-row, var(--panel));
+  box-shadow: inset 2px 0 var(--ao-side);
+}
+.ao-order[data-side='sell'] {
+  --ao-side: var(--down);
+}
+.ao-line label {
+  display: block;
+  min-width: 0;
+}
+.ao-line label span {
+  display: none;
+}
+.ao-marker {
+  font: 600 13px var(--mono);
+  color: var(--muted);
+  text-align: center;
+}
+.ao-line :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  border: 1px solid var(--ao-border);
+  background: var(--ao-control);
+  padding: 4px 6px;
+  height: 29px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ao-line input {
+  font-family: var(--mono);
+  text-align: right;
+}
+.ao-line select {
+  padding-inline: 4px;
+}
+.ao-line input:disabled {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--muted);
+  opacity: 0.6;
+}
+.ao-symbol input {
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.ao-side select {
+  color: var(--ao-side);
+  font-weight: 700;
+}
+.ao-side option {
+  color: var(--text);
+}
+.ao-manage {
+  justify-content: flex-end;
+}
+.ao-manage button {
+  width: 26px;
+  height: 29px;
+  color: var(--muted);
+}
+.ao-tape {
+  font-size: 11px;
+  color: var(--muted);
+  gap: 5px 15px;
+  flex-wrap: wrap;
+  padding: 6px 14px 0 44px;
+}
+.ao-tape strong {
+  font-weight: 500;
+  color: var(--blue);
+}
+.ao-tape button {
+  color: var(--muted);
+  font-size: inherit;
+  padding: 3px;
+}
+.ao-tape button b {
+  font: 600 12px var(--mono);
+  color: var(--text);
+  padding-left: 3px;
+}
+.ao-preview {
+  margin-left: auto;
+}
+.ao-add {
+  padding: 9px 12px;
+  gap: 10px;
+  color: var(--muted);
+}
+.ao-summary {
+  margin: 9px 12px 16px;
+  border: 1px solid var(--line);
+  background: var(--desk-row, var(--panel));
+  padding: 12px;
+  display: grid;
+  gap: 9px;
+}
+.ao-summary dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 12px;
+  padding-block: 4px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.ao-summary dt {
+  color: var(--muted);
+  font-size: 11px;
+}
+.ao-summary dd {
+  margin: 4px 0 0;
+  font: 600 14px var(--mono);
+  overflow-wrap: anywhere;
+}
+.ao-footer {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ao-footer p {
+  flex: 1 1 155px;
+}
+.ao-footer button {
+  margin-left: auto;
+}
+.ao-footer p.positive {
+  color: var(--up);
+}
+.ao-desk .ao-warning,
+.ao-review .ao-warning {
+  color: var(--gold);
+}
+.ao-review ol {
+  padding-left: 25px;
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.ao-review li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.ao-review small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.ao-review h3 {
+  font-size: 14px;
+  margin: 0;
+}
+@container (max-width:765px) {
+  .ao-column-head {
+    display: none;
+  }
+  .ao-line {
+    grid-template-columns: 25px repeat(4, minmax(0, 1fr));
+    grid-template-areas: 'idx sym side qty controls' 'idx type limit stop tif';
+    align-items: end;
+  }
+  .ao-line label span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .ao-marker {
+    grid-area: idx;
+    align-self: start;
+    margin-top: 21px;
+  }
+  .ao-symbol {
+    grid-area: sym;
+  }
+  .ao-type {
+    grid-area: type;
+  }
+  .ao-side {
+    grid-area: side;
+  }
+  .ao-qty {
+    grid-area: qty;
+  }
+  .ao-limit {
+    grid-area: limit;
+  }
+  .ao-stop {
+    grid-area: stop;
+  }
+  .ao-tif {
+    grid-area: tif;
+  }
+  .ao-manage {
+    grid-area: controls;
+  }
+  .ao-manage button {
+    width: 30px;
+  }
+  .ao-order {
+    border-top: 1px solid var(--line);
+  }
+}
+@container (max-width:500px) {
+  .ao-bar {
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .ao-bar > svg {
+    display: none;
+  }
+  .ao-bar .ao-link {
+    font-size: 11px;
+  }
+  .ao-modes button {
+    flex: 1 1 0;
+    padding: 3px;
+    font-size: 11px;
+    min-height: 40px;
+  }
+  .ao-line {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas: 'idx sym sym sym controls controls' 'side side qty qty type type' 'limit limit stop stop tif tif';
+    padding-inline: 9px;
+  }
+  .ao-marker {
+    margin-top: 24px;
+  }
+  .ao-manage button {
+    height: 36px;
+    flex: 1;
+  }
+  .ao-line :is(input, select) {
+    height: 36px;
+  }
+  .ao-line input {
+    font-size: 16px;
+  }
+  .ao-tape {
+    padding-inline: 9px;
+    gap: 4px 10px;
+  }
+  .ao-tape button {
+    padding-block: 6px;
+  }
+  .ao-summary dl {
+    grid-template-columns: 1fr;
+  }
+  .ao-summary dl div {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .ao-footer {
+    padding: 8px;
+  }
+  .ao-footer button {
+    min-height: 36px;
+  }
+}

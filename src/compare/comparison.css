@@ -1,0 +1,374 @@
+.cmp {
+  --cmp-pane: var(--desk-row, var(--panel));
+  --cmp-canvas: var(--desk-canvas, var(--bg));
+  --cmp-control: var(--desk-control, var(--deep));
+  --cmp-border: var(--desk-border, var(--line));
+  --cmp-header: var(--desk-toolbar, var(--raised));
+  --cmp-active: var(--desk-active, var(--soft));
+  container: comparison / inline-size;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--cmp-canvas);
+  color: var(--text);
+  overflow: auto;
+  font: 12px/1.4 var(--font);
+}
+.cmp > * {
+  flex: none;
+  min-width: 0;
+}
+.cmp :is(button, select, input) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--cmp-border);
+  border-radius: 2px;
+  padding: 4px 8px;
+  background: var(--cmp-control);
+  min-height: 28px;
+  max-width: 100%;
+  min-width: 0;
+}
+.cmp button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-align: left;
+}
+.cmp button:not(:disabled):hover {
+  color: var(--text);
+  border-color: var(--blue);
+  background: var(--cmp-active);
+}
+.cmp button:disabled {
+  opacity: 0.52;
+}
+.cmp :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.cmp
+  :is(
+    .cmp-toolbar,
+    .cmp-picks,
+    .cmp-suggestions,
+    .cmp-control,
+    .cmp-state,
+    .cmp-symbols,
+    .cmp-picks form,
+    .cmp-feeds
+  ) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.cmp :is(.cmp-toolbar, .cmp-picks, .cmp-suggestions, .cmp-control, .cmp-state) {
+  border-bottom: 1px solid var(--line);
+  padding: 5px 9px;
+  background: var(--cmp-pane);
+}
+.cmp .cmp-toolbar {
+  justify-content: space-between;
+  background: var(--cmp-header);
+  padding-block: 0;
+}
+.cmp .cmp-toolbar span {
+  font-size: 11px;
+  color: var(--gold);
+  padding-block: 4px;
+}
+.cmp .cmp-feeds {
+  gap: 0;
+}
+.cmp .cmp-feeds button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 2px solid transparent;
+  min-height: 32px;
+}
+.cmp .cmp-feeds button[aria-pressed='true'] {
+  background: var(--cmp-active);
+  border-bottom-color: var(--blue);
+}
+.cmp .cmp-symbols {
+  gap: 3px;
+}
+.cmp .cmp-symbols button {
+  font-family: var(--mono);
+  padding-inline: 5px;
+  overflow-wrap: anywhere;
+}
+.cmp .cmp-symbols button:first-child {
+  border-color: var(--blue);
+}
+.cmp form input {
+  width: 108px;
+}
+.cmp .cmp-load {
+  margin-left: auto;
+  background: var(--cmp-active);
+  border-color: var(--blue);
+}
+.cmp .cmp-suggestions {
+  background: var(--cmp-canvas);
+}
+.cmp .cmp-suggestions span {
+  color: var(--muted);
+  margin-right: 5px;
+}
+.cmp .cmp-state {
+  font-size: 11px;
+  color: var(--muted);
+  gap: 4px 18px;
+}
+.cmp .cmp-control {
+  gap: 5px 12px;
+}
+.cmp .cmp-control label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 0;
+}
+.cmp .cmp-control select {
+  color: var(--text);
+  font-size: 12px;
+}
+.cmp .cmp-plots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.cmp .cmp-bars {
+  flex: 1 1 290px;
+  min-width: 0;
+}
+.cmp-bar {
+  display: grid;
+  grid-template-columns: minmax(68px, auto) minmax(24px, 1fr) minmax(72px, auto);
+  align-items: center;
+  gap: 8px;
+  font: 12px var(--mono);
+}
+.cmp .cmp-link,
+.cmp th button {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.cmp .cmp-link {
+  color: var(--blue);
+  padding-inline: 0;
+  overflow-wrap: anywhere;
+}
+.cmp .cmp-link i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: none;
+}
+.cmp-track {
+  position: relative;
+  height: 15px;
+  background: var(--cmp-pane);
+}
+.cmp-track b {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  border-left: 1px solid var(--muted);
+}
+.cmp-track i {
+  position: absolute;
+  height: 100%;
+  opacity: 0.84;
+}
+.cmp-bar span {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.cmp .cmp-trend {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.cmp-trend svg {
+  width: 100%;
+  height: 100px;
+  display: block;
+}
+.cmp-trend input[type='range'] {
+  display: block;
+  width: 100%;
+  padding: 0;
+  min-height: 21px;
+  margin: 0;
+  accent-color: var(--blue);
+  touch-action: pan-y;
+}
+.cmp-trend div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+.cmp .cmp-table {
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+}
+.cmp table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  white-space: nowrap;
+  font: 12px/1.35 var(--mono);
+  color: var(--text);
+}
+.cmp table :is(th, td) {
+  padding: 1px 10px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-weight: 400;
+}
+.cmp thead th {
+  background: var(--cmp-header);
+}
+.cmp th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  width: 170px;
+  min-width: 145px;
+  z-index: 1;
+  font-family: var(--font);
+}
+.cmp tbody th {
+  padding-inline: 2px;
+  background: var(--cmp-pane);
+}
+.cmp tbody button {
+  width: 100%;
+}
+.cmp td {
+  min-width: 99px;
+}
+.cmp tbody tr:nth-child(odd) td {
+  background: var(--cmp-pane);
+}
+.cmp tbody tr:is(:hover, [data-active]) :is(th, td) {
+  background: var(--cmp-active);
+}
+.cmp p {
+  padding: 8px 10px;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+  max-width: 960px;
+  overflow-wrap: anywhere;
+}
+.cmp .cmp-warn,
+.cmp [role='alert'] {
+  color: var(--gold);
+}
+.cmp .cmp-empty {
+  padding: 20px;
+  max-width: 560px;
+}
+.cmp .cmp-empty h3 {
+  font-size: 14px;
+  margin: 0;
+}
+.cmp .cmp-empty p {
+  padding: 8px 0;
+}
+.cmp .cmp-edit-tickers {
+  display: none;
+}
+@container comparison (max-width: 570px) {
+  .cmp :is(.cmp-toolbar, .cmp-picks, .cmp-control, .cmp-state, .cmp-suggestions, .cmp-plots) {
+    padding: 5px 6px;
+    gap: 5px;
+  }
+  .cmp :is(button, input, select) {
+    min-height: 35px;
+  }
+  .cmp input {
+    font-size: 16px;
+  }
+  .cmp .cmp-toolbar {
+    padding-block: 0;
+  }
+  .cmp .cmp-feeds {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .cmp .cmp-feeds button {
+    padding: 4px;
+    font-size: 11px;
+    text-align: center;
+    justify-content: center;
+    line-height: 1.18;
+  }
+  .cmp .cmp-toolbar span {
+    padding-block: 0 4px;
+  }
+  .cmp .cmp-control {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cmp .cmp-control label {
+    display: grid;
+    gap: 1px;
+  }
+  .cmp .cmp-control select {
+    width: 100%;
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+  .cmp .cmp-edit-tickers {
+    display: inline-flex;
+  }
+  .cmp .cmp-picks[data-editing='false'] > :not(.cmp-edit-tickers, .cmp-load, .cmp-stop) {
+    display: none;
+  }
+  .cmp .cmp-stop {
+    margin-left: auto;
+  }
+  .cmp .cmp-symbols {
+    flex-basis: 100%;
+  }
+  .cmp .cmp-symbols button {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .cmp .cmp-bar {
+    font-size: 11px;
+  }
+  .cmp table {
+    font-size: 11px;
+  }
+  .cmp th:first-child {
+    min-width: 116px;
+    white-space: normal;
+  }
+  .cmp tbody button {
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .cmp td {
+    min-width: 87px;
+  }
+}

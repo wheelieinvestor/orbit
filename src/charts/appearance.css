@@ -1,0 +1,177 @@
+.ct-chart-pop:has(.ct-display) {
+  scroll-padding-bottom: 56px;
+  width: min(294px, calc(100vw - 12px));
+}
+.ct-display {
+  --control-bg: #0c131d;
+  --control-border: #34455a;
+  --control-panel: #121b27;
+  padding: 0 3px;
+  font-size: 11.5px;
+}
+.ct-chart-pop[data-classic] .ct-display {
+  --control-bg: #1b1b1b;
+  --control-border: #535353;
+  --control-panel: #292929;
+}
+.ct-display-sample {
+  position: relative;
+  display: flex;
+  height: 53px;
+  border: 1px solid var(--control-border);
+  gap: 10px;
+  padding: 0 6px;
+  overflow: hidden;
+}
+.ct-display-sample i {
+  position: absolute;
+  left: 0;
+  top: 43%;
+  width: 100%;
+  height: 1px;
+}
+.ct-display-sample i.ct-sample-vertical {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+.ct-display-sample > div {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.ct-display-sample b {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid;
+}
+.ct-display-sample b:before,
+.ct-display-sample b:after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  background: currentColor;
+  height: 6px;
+  bottom: 100%;
+}
+.ct-display-sample b:after {
+  top: 100%;
+  height: 4px;
+}
+.ct-display-sample[data-wicks='false'] b::before,
+.ct-display-sample[data-wicks='false'] b::after {
+  display: none;
+}
+.ct-display label:has(input:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+.ct-display-sample span {
+  width: 16px;
+}
+.ct-display-colors,
+.ct-display-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 5px;
+  padding-block: 3px;
+}
+.ct-display label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  cursor: pointer;
+  min-width: 0;
+}
+.ct-display :is(input, select) {
+  color: inherit;
+  background: var(--control-bg);
+  border: 1px solid var(--control-border);
+  font: inherit;
+  min-width: 0;
+  margin: 0;
+  border-radius: 2px;
+  padding: 2px 4px;
+  height: 25px;
+  box-sizing: border-box;
+}
+.ct-display input[type='color'] {
+  cursor: pointer;
+  width: 30px;
+  padding: 1px 3px;
+}
+.ct-display input[type='checkbox'] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  accent-color: var(--blue, #72bcff);
+  cursor: pointer;
+}
+.ct-display :is(input, select):focus-visible {
+  outline: 1px solid var(--blue, #72bcff);
+}
+.ct-display-choices {
+  border-top: 1px solid var(--control-border);
+  padding-top: 5px;
+}
+.ct-display-choices label {
+  justify-content: space-between;
+  min-height: 30px;
+}
+.ct-display-choices select {
+  width: 49%;
+}
+.ct-display-choices input:not([type='checkbox']) {
+  width: 62px;
+  text-align: right;
+}
+.ct-display-choices input[type='number'] {
+  width: 49%;
+}
+.ct-display .ct-chart-fineprint {
+  padding-inline: 0;
+}
+.ct-display p[role='alert'] {
+  color: var(--down, #ff796e);
+}
+.ct-display-actions {
+  display: flex;
+  gap: 5px;
+  position: sticky;
+  bottom: -5px;
+  padding-block: 4px;
+  border-top: 1px solid var(--control-border);
+  background: var(--control-panel);
+}
+.ct-chart-pop .ct-display-actions button {
+  justify-content: center;
+  width: auto;
+  flex: 1;
+}
+.ct-chart-pop .ct-display-actions .ct-display-save:enabled {
+  background: #244c70;
+  color: #e4f3ff;
+}
+@media (pointer: coarse), (max-width: 520px) {
+  .ct-display label {
+    min-height: 38px;
+  }
+  .ct-display :is(input, select):not([type='checkbox']) {
+    font-size: 16px;
+    height: 34px;
+  }
+  .ct-display input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+  }
+  .ct-display-choices select {
+    width: 55%;
+  }
+}

@@ -1,0 +1,103 @@
+.oprem-root {
+  border-block: 1px solid var(--line);
+  background: var(--desk-canvas, var(--bg));
+}
+.oh-root .oprem-toggle {
+  width: 100%;
+  min-height: 34px;
+  border: 0;
+  display: grid;
+  grid-template-columns: auto max-content minmax(30px, 1fr) auto;
+  gap: 8px;
+  justify-content: start;
+  text-align: left;
+  background: var(--oh-toolbar);
+  color: var(--text);
+}
+.oprem-toggle span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.oprem-toggle svg:first-child {
+  color: var(--up);
+}
+.oprem-toggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.oprem-root .oprem-assumptions {
+  background: var(--oh-panel);
+}
+.oprem-root .oprem-assumptions > span {
+  max-width: 360px;
+  align-self: center;
+}
+.oprem-root .oprem-chart {
+  min-width: 0;
+  margin: 0 10px;
+}
+.oprem-readout,
+.oprem-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 11px;
+  gap: 4px 14px;
+  color: var(--muted);
+}
+.oprem-readout {
+  padding: 7px 0;
+  font-family: var(--mono);
+}
+.oprem-readout b,
+.oprem-readout span:nth-child(2) {
+  color: var(--text);
+}
+.oprem-readout span:last-child {
+  margin-left: auto;
+}
+.oprem-foot {
+  padding: 6px 10px;
+  background: var(--oh-panel);
+  border-top: 1px solid var(--oh-row);
+}
+.oprem-svg {
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+.oprem-svg text {
+  fill: var(--muted);
+  font: 11px var(--mono);
+}
+.oprem-svg:focus-visible,
+.oprem-toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.oprem-theo {
+  color: var(--gold);
+}
+.oprem-oi {
+  color: var(--accent);
+}
+@container oh (width < 410px) {
+  .oh-root .oprem-toggle {
+    grid-template-columns: auto 1fr auto;
+    gap: 4px 7px;
+  }
+  .oprem-toggle svg:last-child {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .oprem-toggle span {
+    grid-column: 2 / -1;
+  }
+  .oprem-root .oh-fields {
+    gap: 6px;
+  }
+}
+@media (pointer: coarse) {
+  .oh-root .oprem-root :is(input, select, button) {
+    min-height: 40px;
+  }
+}

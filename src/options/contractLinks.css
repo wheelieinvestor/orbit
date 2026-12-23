@@ -1,0 +1,163 @@
+.oc-custom col.oc-link-col {
+  width: 42px;
+}
+.op-chain-table th.oc-send-head {
+  text-align: center;
+  padding-inline: 2px;
+}
+.oc-receiver-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+}
+.oc-receiver-head > button {
+  width: 36px;
+}
+.oc-links-title {
+  margin-top: 10px;
+}
+.oc-link-choices {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.oc-link-choices label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  min-height: 31px;
+  background: var(--desk-row, var(--deep));
+  cursor: pointer;
+  border: 1px solid var(--line);
+}
+.oc-link-choices label:has(:checked) {
+  border-color: var(--blue);
+}
+.oc-link-choices input {
+  margin: 0;
+  accent-color: var(--blue);
+}
+.op-chain-table td.oc-destination {
+  padding: 0 2px;
+}
+.op-chain-table td.oc-destination button {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font-weight: 700;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.op-chain-table td.oc-destination button[aria-pressed='true'] {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  border-color: currentColor;
+}
+.oc-sent,
+.oc-send-tools,
+.oc-send-tools label,
+.oc-link-market,
+.oc-link-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.oc-sent {
+  flex: none;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  background: var(--desk-toolbar, var(--panel));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+  padding: 3px 7px;
+}
+.op-workspace .oc-sent button,
+.oc-dialog .oc-sent button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  white-space: nowrap;
+  background: var(--desk-control, var(--deep));
+  color: var(--text);
+  border: 1px solid var(--line);
+  min-height: 24px;
+}
+.oc-sent b {
+  font-size: 13px;
+}
+.oc-sent button span,
+.oc-receiver .oc-actions span,
+.oc-receiver > span:where(:not(.oc-caution)) {
+  color: var(--muted);
+}
+.oc-send-tools,
+.oc-link-market,
+.oc-link-stats {
+  flex-wrap: wrap;
+}
+.oc-receiver {
+  grid-template-columns: minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+}
+.oc-link-market button:first-child {
+  color: var(--down);
+}
+.oc-link-market button:nth-child(2) {
+  color: var(--up);
+}
+.oc-link-stats {
+  gap: 4px 12px;
+}
+.oc-link-stats span {
+  color: var(--muted);
+}
+.oc-link-stats b {
+  color: var(--text);
+}
+.oc-receiver .oc-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.op-workspace.oc-link-graph {
+  height: clamp(174px, 32dvh, 222px);
+  flex: none;
+  border: 1px solid var(--line);
+}
+.oc-link-graph .op-plot {
+  height: 100%;
+}
+.oc-link-graph .op-plot-head {
+  flex-wrap: wrap;
+  height: auto;
+  gap: 4px 8px;
+}
+.oc-link-graph .op-chart-tools button:not(.action) {
+  padding: 0;
+  width: 28px;
+}
+@media (pointer: coarse), (max-width: 680px) {
+  .oc-receiver {
+    gap: 6px;
+  }
+  .oc-receiver .oc-actions {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .oc-receiver .oc-actions span {
+    font-size: 11px;
+  }
+  .oc-link-market > button {
+    flex: 1;
+  }
+  .oc-link-choices label,
+  .op-workspace .oc-sent button,
+  .oc-dialog .oc-sent button {
+    min-height: 36px;
+  }
+  .oc-dialog .oc-sent {
+    padding-inline: 2px;
+  }
+}

@@ -1,0 +1,164 @@
+.rp-desk .rp-import {
+  position: relative;
+  overflow: hidden;
+}
+.rp-desk .rp-import input[type='file'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.rp-desk .rp-import:focus-within {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.rp-price {
+  background: var(--desk-canvas, var(--deep));
+  border-block: 1px solid var(--line);
+  min-width: 0;
+}
+.rp-desk .tw-stats > div,
+.rp-fx .tw-stats > div,
+.rp-desk .tw-badge,
+.rp-fx .tw-actions,
+.rp-legend {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rp-price .tw-actions,
+.rp-fx .tw-actions {
+  gap: 5px 10px;
+}
+.rp-price input[type='checkbox'] {
+  accent-color: var(--blue);
+}
+.rp-price label:has(:disabled) {
+  cursor: not-allowed;
+}
+.rp-legend {
+  margin-left: auto;
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
+}
+.rp-legend b {
+  color: var(--text);
+  font-weight: 500;
+}
+.rp-plot {
+  width: 100%;
+  height: clamp(130px, 16dvh, 210px);
+}
+.rp-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  outline-offset: -2px;
+}
+.rp-plot text {
+  fill: var(--muted);
+  font: 11px var(--mono);
+}
+.rp-grid {
+  stroke: var(--line);
+  stroke-dasharray: 3 3;
+}
+.rp-volume {
+  stroke: var(--blue);
+  opacity: 0.75;
+}
+.rp-desk .rp-explain {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  padding-block: 4px;
+}
+.modal.wide:has(.rp-fx) {
+  width: min(960px, calc(100% - 24px));
+}
+.rp-fx .rp-filters {
+  align-items: flex-end;
+}
+.rp-fx .rp-filters label {
+  display: grid;
+  gap: 3px;
+}
+.rp-fx .tw-scroll {
+  max-height: min(51dvh, 490px);
+  outline-offset: -2px;
+}
+.rp-fx .tw-table td:nth-child(5) {
+  color: var(--gold);
+}
+.rp-fx .tw-table td {
+  font-size: 11px;
+}
+@container (max-width: 740px) {
+  .rp-legend {
+    flex: 1 0 100%;
+    margin: 0;
+  }
+  .rp-desk .tw-actions > span,
+  .rp-price .tw-actions label {
+    font-size: 11px;
+  }
+  .rp-desk .tw-actions > .tw-badge {
+    margin: 0;
+  }
+  .rp-price .tw-actions {
+    gap: 3px 7px;
+  }
+  .rp-desk .tw-stats > div {
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .rp-fx .rp-filters :is(input, select, button) {
+    min-height: 36px;
+    padding-inline: 6px;
+  }
+  .rp-fx .rp-filters label {
+    flex: 1 0 112px;
+  }
+  .rp-fx .rp-filters label:first-child {
+    flex-basis: 100%;
+  }
+  .rp-fx .tw-stats > div {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .rp-fx .tw-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .rp-fx .tw-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rp-fx .tw-table td {
+    padding: 3px;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .rp-fx .tw-table td:first-child {
+    grid-column: span 2;
+  }
+  .rp-fx .tw-table td::before {
+    display: block;
+    content: attr(data-label);
+    font: 10px/1.4 var(--font);
+    color: var(--muted);
+  }
+}

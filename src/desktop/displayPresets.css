@@ -1,0 +1,128 @@
+.dp-presets {
+  border-top: 1px solid var(--line);
+  min-width: 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.dp-presets summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding-block: 7px;
+}
+.dp-presets > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text);
+  font-weight: 570;
+  list-style: none;
+  min-height: 35px;
+}
+.dp-presets > summary::-webkit-details-marker {
+  display: none;
+}
+.dp-presets > summary svg:first-child {
+  color: var(--blue);
+}
+.dp-presets > summary svg:last-child {
+  margin-left: auto;
+}
+.dp-presets[open] > summary svg:last-child,
+.dp-select[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.dp-body,
+.dp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.dp-count {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dp-select {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 10px;
+  text-align: left;
+  padding: 8px;
+  border-radius: 3px;
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--desk-row, var(--bg));
+  overflow-wrap: anywhere;
+}
+.dp-select strong,
+.dp-select small {
+  grid-column: 2;
+  white-space: normal;
+}
+.dp-select strong {
+  grid-row: 1;
+  font-size: 12px;
+  font-weight: 620;
+}
+.dp-select small {
+  grid-row: 2;
+  font-size: 11px;
+  color: var(--muted);
+}
+.dp-select svg:first-of-type {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  stroke: var(--desk-row, var(--bg));
+  stroke-width: 32;
+  fill: var(--blue);
+}
+.dp-select svg:last-child {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  color: var(--muted);
+}
+.dp-select:hover,
+.dp-select[aria-expanded='true'] {
+  border-color: var(--blue);
+}
+.dp-name,
+.dp-presets .df-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dp-name input {
+  min-width: 0;
+  width: 100%;
+  flex: 1 1 170px;
+  min-height: 33px;
+  padding-inline: 8px;
+}
+.dp-name button {
+  min-height: 33px;
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+}
+.settings .dp-presets [role='alert'] {
+  color: var(--gold);
+}
+.dp-presets button:focus-visible,
+.dp-presets summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+@media (max-width: 680px), (pointer: coarse) {
+  .dp-presets summary,
+  .dp-presets button,
+  .dp-name input {
+    min-height: 42px;
+  }
+  .dp-name input {
+    font-size: 16px;
+  }
+}

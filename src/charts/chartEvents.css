@@ -1,0 +1,197 @@
+.ct-events-strip {
+  position: relative;
+  flex: none;
+  height: 26px;
+  background: var(--deep);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  min-width: 0;
+}
+.ct-events-strip button,
+.ct-events button {
+  color: var(--text);
+  font: inherit;
+  line-height: 1.15;
+  background: var(--desk-control, var(--raised));
+  border: 1px solid var(--desk-border, var(--line));
+  padding: 5px 9px;
+  min-height: 28px;
+  border-radius: 3px;
+}
+.ct-events-strip button:hover,
+.ct-events button:enabled:hover,
+.ct-events button[aria-pressed='true'] {
+  background: var(--desk-hover, #234361);
+  border-color: var(--blue);
+}
+.ct-events-strip button {
+  flex: none;
+  padding: 0;
+  display: grid;
+  place-content: center;
+  font-size: 11px;
+  height: 24px;
+  min-height: 24px;
+  min-width: 24px;
+  font-weight: 650;
+}
+.ct-events-strip .ct-event-dot {
+  position: absolute;
+  margin-left: var(--ct-left-width, 0px);
+  top: 0;
+  width: 25px;
+  background: var(--panel);
+  border-top: 2px solid currentColor;
+}
+.ct-events-strip button:focus-visible {
+  outline-offset: -3px;
+}
+.ct-event-access {
+  position: absolute;
+  inset: 0 1px 0 auto;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  background: var(--deep);
+}
+.ct-event-access button:first-child {
+  width: 32px;
+  font-size: 10px;
+}
+.ct-events [data-kind],
+.ct-event-dot[data-kind] {
+  color: var(--blue);
+}
+.ct-events [data-kind='Earnings'],
+.ct-events-strip [data-kind='Earnings'] {
+  color: var(--gold);
+}
+.ct-events [data-kind='Dividends'],
+.ct-events-strip [data-kind='Dividends'] {
+  color: var(--up);
+}
+.ct-events [data-kind='Economy'],
+.ct-events-strip [data-kind='Economy'] {
+  color: #debbff;
+}
+.ct-events [data-kind='Splits'],
+.ct-events-strip [data-kind='Splits'] {
+  color: var(--text);
+}
+.ct-events button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.ct-events {
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ct-events p,
+.ct-events h3 {
+  margin: 0;
+  line-height: 1.42;
+}
+.ct-events h3 {
+  font-size: 15px;
+}
+.ct-events :is(.ct-ev-controls, .ct-ev-filters, .ct-ev-actions) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ct-events label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-height: 28px;
+}
+.ct-events input[type='month'] {
+  width: 159px;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--deep);
+  color: var(--text);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: inherit;
+}
+.ct-events input[type='checkbox'] {
+  margin: 0;
+}
+.ct-events .ct-ev-filters {
+  gap: 3px 10px;
+}
+.ct-events .ct-ev-controls > span {
+  color: var(--muted);
+}
+.ct-event-provenance {
+  display: grid;
+  gap: 4px;
+  color: var(--gold);
+}
+.ct-event-provenance span:first-child {
+  color: var(--muted);
+}
+.ct-event-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.ct-event-read {
+  background: var(--deep);
+  padding: 12px;
+  display: grid;
+  gap: 7px;
+  border: 1px solid var(--line);
+}
+.ct-event-read strong {
+  color: var(--blue);
+}
+.ct-event-list {
+  display: grid;
+  gap: 2px;
+}
+.ct-event-list > button {
+  display: grid;
+  grid-template-columns: 14px 41px minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+  text-align: left;
+  line-height: 1.35;
+  background: var(--panel);
+}
+.ct-event-list time {
+  color: var(--muted);
+}
+.ct-events .ct-ev-actions {
+  justify-content: flex-end;
+}
+@media (max-width: 600px) {
+  .ct-event-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-event-list {
+    overflow: auto;
+    max-height: 32dvh;
+  }
+  .ct-events button {
+    min-height: 34px;
+  }
+  .ct-events,
+  .ct-event-read {
+    padding: 9px;
+  }
+}
+@media (max-height: 480px) {
+  .ct-event-list {
+    max-height: 48dvh;
+    overflow: auto;
+  }
+}

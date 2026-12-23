@@ -1,0 +1,116 @@
+.header-editor {
+  font-size: 12px;
+  max-height: calc(88dvh - 63px);
+  overflow: auto;
+  padding: 12px;
+  container-type: inline-size;
+  color: var(--text);
+}
+.header-editor :is(form, .he-options, label, footer, .he-symbol, .he-move) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.header-editor form input {
+  flex: 1 1 100px;
+  min-width: 64px;
+  text-transform: uppercase;
+}
+.header-editor :is(input:not([type='checkbox']), select) {
+  border: 1px solid var(--desk-border, var(--line));
+  border-radius: 3px;
+  background: var(--deep);
+  color: var(--text);
+  padding: 5px 7px;
+  min-height: 30px;
+  max-width: 100%;
+  font: inherit;
+}
+.header-editor .he-options {
+  padding: 9px 0;
+  justify-content: space-between;
+}
+.header-editor :is(.he-title, p, .he-options > span) {
+  color: var(--muted);
+}
+.header-editor [role='alert'] {
+  color: var(--down);
+  padding: 6px 0;
+}
+.header-editor .he-table {
+  border: 1px solid var(--line);
+}
+.header-editor .he-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 1.3fr) 1fr 0.9fr 1fr 104px;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 8px;
+  text-align: right;
+}
+.header-editor .he-row + .he-row {
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+}
+.header-editor .he-row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.header-editor .he-title {
+  background: var(--desk-toolbar, var(--raised));
+  padding-block: 6px;
+}
+.header-editor .he-title span:first-child {
+  text-align: left;
+}
+.header-editor .he-row[data-edit] {
+  background: var(--desk-active, var(--soft));
+}
+.header-editor .he-symbol {
+  text-align: left;
+  color: var(--blue);
+  min-height: 28px;
+}
+.header-editor .he-symbol svg {
+  cursor: grab;
+  color: var(--muted);
+}
+.header-editor .he-move {
+  gap: 3px;
+  justify-content: flex-end;
+}
+.header-editor .he-move button {
+  height: 30px;
+  width: 30px;
+}
+.header-editor p {
+  margin: 10px 0;
+  line-height: 1.4;
+}
+.header-editor footer {
+  justify-content: flex-end;
+}
+.header-editor footer :first-child {
+  margin-right: auto;
+}
+@container (max-width:490px) {
+  .header-editor .he-row {
+    grid-template-columns: 1.15fr 1fr 1fr 1fr;
+    font-size: 11px;
+  }
+  .header-editor .he-title span:last-child,
+  .header-editor .he-symbol svg {
+    display: none;
+  }
+  .header-editor .he-move {
+    grid-column: 1/-1;
+  }
+  .header-editor .he-move button {
+    width: 36px;
+    height: 34px;
+  }
+  .header-editor form label {
+    width: 100%;
+  }
+}

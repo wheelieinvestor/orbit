@@ -1,0 +1,492 @@
+.fx-desk {
+  container: fx / inline-size;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--desk-bg, var(--bg));
+  color: var(--text);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.fx-page,
+.fx-window {
+  flex: 1;
+  width: 100%;
+  overflow: auto;
+  padding: 8px;
+}
+.fx-window {
+  height: 100dvh;
+}
+.fx-mini {
+  width: 100%;
+  padding: 5px;
+  font-size: 12px;
+}
+.fx-desk
+  :where(
+    label,
+    button,
+    .fx-file,
+    .fx-title,
+    header,
+    .fx-fin-controls,
+    .fx-dates,
+    .fx-pair,
+    .fx-pair > div,
+    .fx-selected > div
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fx-desk :is(button, input:not([hidden]), select) {
+  color: var(--text);
+  background: var(--desk-control, var(--raised));
+  min-height: 29px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  font: inherit;
+  padding: 3px 7px;
+  border-radius: 2px;
+}
+.fx-desk :is(button, select):enabled:hover,
+.fx-desk .fx-pair:hover {
+  background: var(--desk-hover, var(--raised));
+}
+.fx-desk button:disabled {
+  opacity: 0.46;
+}
+.fx-desk .icon-btn {
+  justify-content: center;
+  width: 30px;
+  padding: 0;
+  flex: none;
+}
+.fx-desk [aria-pressed='true'].icon-btn {
+  color: var(--blue);
+}
+.fx-desk :is(.fx-file, .fx-title, header, .fx-fin-controls, .fx-selected > div) {
+  flex-wrap: wrap;
+}
+.fx-desk > * {
+  flex: none;
+  min-width: 0;
+}
+.fx-desk header,
+.fx-desk .fx-title {
+  padding: 4px 7px;
+  background: var(--desk-toolbar, var(--raised));
+  min-height: 34px;
+  border-bottom: 1px solid var(--line);
+}
+.fx-desk header span,
+.fx-desk .fx-title label,
+.fx-desk .fx-title > select {
+  margin-left: auto;
+}
+.fx-desk header span,
+.fx-desk small,
+.fx-desk p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.fx-desk small {
+  display: block;
+  padding: 6px 9px;
+}
+.fx-desk p {
+  margin: 2px 0;
+}
+.fx-desk a {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 3px;
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+.fx-file,
+.fx-fin-controls {
+  padding: 0 2px;
+}
+.fx-desk :is(.fx-origin, .fx-issue) {
+  color: var(--amber, #edc871);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.fx-origin {
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  margin-right: 6px;
+}
+.fx-empty {
+  max-width: 550px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  align-self: center;
+}
+.fx-empty h3 {
+  margin: 0 0 10px;
+}
+.fx-empty p {
+  margin: 6px 0;
+}
+.fx-desk .fx-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 34%);
+  gap: 8px;
+  align-items: start;
+}
+.fx-map > div,
+.fx-grid {
+  background: var(--desk-row, var(--panel));
+  min-width: 0;
+  border: 1px solid var(--line);
+}
+.fx-histogram {
+  position: relative;
+  background: var(--deep);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 4px;
+  gap: 2px;
+}
+.fx-desk .fx-histogram button {
+  width: 100%;
+  flex-direction: column;
+  font-weight: 600;
+  padding: 5px 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 0;
+}
+.fx-histogram .fx-stem {
+  position: relative;
+  width: 100%;
+  height: clamp(100px, 30dvh, 355px);
+  background: linear-gradient(
+    transparent calc(50% - 0.5px),
+    var(--line) calc(50% - 0.5px),
+    var(--line) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+}
+.fx-stem i {
+  position: absolute;
+  left: 23%;
+  width: 54%;
+  background: currentColor;
+}
+.fx-up {
+  --fx-value: var(--up);
+}
+.fx-down {
+  --fx-value: var(--down);
+}
+.fx-histogram :is(.fx-stem, .fx-values),
+.fx-desk :is(strong, td, span):is(.fx-down, .fx-up) {
+  color: var(--fx-value, var(--muted));
+}
+.fx-histogram .fx-values {
+  font-weight: 500;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.fx-histogram button[data-current] {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+}
+.fx-selected {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 7px 9px;
+  border-block: 1px solid var(--line);
+}
+.fx-selected > div > span:first-child,
+.fx-selected > div:first-child span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fx-selected b {
+  font-weight: 630;
+}
+.fx-pairs {
+  max-height: 60dvh;
+  overflow: auto;
+}
+.fx-pair {
+  padding: 2px 4px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.fx-desk .fx-pair > button {
+  background: transparent;
+  border: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  flex: 1;
+  text-align: right;
+  gap: 8px;
+  padding-inline: 3px;
+  white-space: nowrap;
+}
+.fx-pair > button b {
+  font-weight: 530;
+}
+.fx-desk .fx-pair > div {
+  gap: 1px;
+}
+.fx-pair > div button.icon-btn {
+  width: 25px;
+  border-color: transparent;
+  background: transparent;
+}
+.fx-pairs p {
+  padding: 8px;
+}
+.fx-desk .fx-dates {
+  gap: 1px;
+}
+.fx-desk .fx-fin-controls input[type='text'] {
+  width: 92px;
+  text-align: right;
+}
+.fx-desk [aria-invalid='true'] {
+  border-color: var(--down);
+}
+.fx-desk .fx-grid {
+  flex: 1 0 160px;
+  min-height: 170px;
+  overflow: auto;
+}
+.fx-grid table {
+  border-spacing: 0;
+  width: 100%;
+  white-space: nowrap;
+}
+.fx-grid th,
+.fx-grid td {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 10px;
+  text-align: right;
+  font-size: 13px;
+}
+.fx-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--desk-toolbar, var(--raised));
+  padding: 0;
+}
+.fx-grid th button {
+  background: transparent;
+  width: 100%;
+  border: 0;
+  justify-content: flex-end;
+  padding: 7px 10px;
+  font-weight: 600;
+}
+.fx-grid tr th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  background: var(--desk-toolbar, var(--raised));
+}
+.fx-grid thead th:first-child {
+  z-index: 2;
+}
+.fx-grid th:first-child button {
+  justify-content: flex-start;
+}
+.fx-grid tr:nth-child(even) {
+  background: var(--deep);
+}
+.fx-grid tr:hover {
+  background: var(--desk-hover, var(--raised));
+}
+@container fx (max-width:870px) {
+  .fx-desk .fx-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fx-pairs {
+    max-height: none;
+  }
+}
+@container fx (max-width:560px) {
+  .fx-histogram .fx-values {
+    display: none;
+  }
+  .fx-histogram .fx-stem {
+    height: clamp(100px, 22dvh, 190px);
+  }
+  .fx-selected {
+    padding: 5px;
+  }
+  .fx-desk .fx-fin-controls label {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
+@container fx (max-width:339px) {
+  .fx-histogram {
+    gap: 0;
+    padding: 2px;
+  }
+  .fx-desk .fx-histogram button {
+    font-size: 11px;
+  }
+  .fx-desk header strong {
+    display: none;
+  }
+  .fx-desk header .fx-origin {
+    margin: 0 auto 0 0;
+    font-size: 11px;
+  }
+  .fx-desk .fx-pair {
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+  .fx-desk .fx-pair > button {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px;
+    min-width: 126px;
+    padding: 3px;
+    font-size: 12px;
+  }
+  .fx-pair > button b {
+    grid-row: span 2;
+    text-align: left;
+    align-self: center;
+  }
+  .fx-pair > div {
+    margin-left: auto;
+  }
+  .fx-desk .fx-title {
+    padding: 3px 5px;
+    gap: 4px;
+  }
+  .fx-desk .fx-title label {
+    font-size: 11px;
+  }
+  .fx-desk .fx-stem {
+    height: 98px;
+  }
+}
+@media (max-width: 679px), (max-height: 509px) {
+  .fx-desk :is(select, input:not([hidden])) {
+    font-size: 16px;
+  }
+  .fx-desk :is(button, input:not([hidden]), select, a) {
+    min-height: 36px;
+  }
+  .fx-desk .fx-pair > div .icon-btn,
+  .fx-desk .icon-btn {
+    width: 35px;
+  }
+}
+.fx-desk button.fx-toggle {
+  display: none;
+}
+.fx-grid th button {
+  border: none;
+  background: transparent;
+}
+.fx-mini > header {
+  padding-block: 1px;
+}
+.fx-desk .fx-explain {
+  order: 2;
+  font-size: 12px;
+}
+.fx-desk .fx-grid {
+  min-height: 152px;
+}
+.fx-desk .fx-fin-controls select[aria-label='Dates in file'] {
+  max-width: 84px;
+}
+.fx-desk .fx-fin-controls select[aria-label='Unit presets'] {
+  max-width: 96px;
+}
+@container fx (max-width: 870px) {
+  .fx-desk:not([data-files]) .fx-file {
+    display: none;
+  }
+  .fx-desk header button.fx-toggle {
+    display: inline-flex;
+  }
+  .fx-desk header {
+    padding: 2px 5px;
+  }
+  .fx-desk .fx-dates input {
+    width: 138px;
+    padding-inline: 3px;
+  }
+}
+@container fx (max-width: 559px) {
+  .fx-desk .fx-fin-controls .fx-toggle {
+    display: inline-flex;
+  }
+  .fx-desk .fx-fin-controls [aria-pressed='true'] {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+  .fx-grid:not([data-extra]) tr > :is(:nth-child(2), :nth-child(3), :nth-child(5)) {
+    display: none;
+  }
+  .fx-grid :is(th, td, th button) {
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .fx-grid thead th {
+    padding: 0;
+  }
+  .fx-desk .fx-fin-controls {
+    gap: 4px;
+    padding: 0;
+    justify-content: space-between;
+  }
+  .fx-desk .fx-fin-controls label {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .fx-desk .fx-fin-controls .fx-list-scope span {
+    display: none;
+  }
+  .fx-desk .fx-fin-controls select[aria-label='Dates in file'] {
+    max-width: min(80px, calc(100% - 214px));
+    min-width: 68px;
+    padding-inline: 3px;
+  }
+  .fx-desk .fx-fin-controls select[aria-label='Show FX pairs'] {
+    width: 125px;
+    max-width: 100%;
+    padding-inline: 3px;
+  }
+}
+@container fx (max-width: 259px) {
+  .fx-desk .fx-histogram button {
+    font-size: 10px;
+  }
+  .fx-desk .fx-pair > button {
+    min-width: 114px;
+    font-size: 11px;
+  }
+  .fx-desk .fx-file {
+    gap: 3px;
+  }
+  .fx-desk header {
+    gap: 3px;
+    padding-inline: 2px;
+  }
+}

@@ -1,0 +1,201 @@
+.order-gadget {
+  container: main / inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+}
+.modal.wide:has(.order-gadget[data-inline]) {
+  width: min(880px, calc(100vw - 10px));
+  max-height: calc(100dvh - 10px);
+}
+.order-gadget[data-inline] {
+  height: calc(100dvh - 68px);
+}
+.order-gadget > [role='status'] {
+  padding: 5px 8px;
+  color: var(--gold);
+  background: var(--raised);
+  border-bottom: 1px solid var(--line);
+}
+.gadget-bar,
+.gadget-tabs,
+.gadget-details header {
+  display: flex;
+  align-items: center;
+  background: var(--desk-toolbar, var(--raised));
+  border-bottom: 1px solid var(--line);
+  gap: 5px;
+  padding: 4px 8px;
+  flex: none;
+}
+.gadget-bar {
+  flex-wrap: wrap;
+}
+.gadget-bar :is(button, select),
+.gadget-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  font-size: 12px;
+  min-height: 30px;
+  background: var(--desk-row, var(--panel));
+  border: 1px solid var(--desk-border, var(--line));
+  padding: 4px 8px;
+}
+.gadget-bar strong {
+  font-weight: 650;
+  font-size: 14px;
+}
+.gadget-bar span {
+  margin-right: auto;
+  white-space: nowrap;
+  color: var(--gold);
+}
+.gadget-tabs {
+  flex-wrap: nowrap;
+  overflow: auto;
+  padding: 0;
+  gap: 0;
+}
+.gadget-tabs button {
+  white-space: nowrap;
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+  border-right: 1px solid var(--line);
+  border-bottom: 2px solid transparent;
+}
+.gadget-tabs button:nth-child(3) {
+  margin-left: auto;
+  border-left: 1px solid var(--line);
+}
+.gadget-tabs button[aria-pressed='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  background: var(--desk-row, var(--panel));
+}
+.gadget-bar button:hover,
+.gadget-tabs button:hover {
+  background: var(--desk-hover, var(--soft));
+  color: var(--text);
+}
+.gadget-equity:not([hidden]) {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, 48%);
+}
+.gadget-ticket.ticket-wrap {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  position: static;
+  background: var(--panel);
+}
+.gadget-ticket .ticket {
+  min-width: 0;
+}
+.gadget-details {
+  overflow: auto;
+  color: var(--text);
+  background: var(--desk-row, var(--panel));
+}
+.gadget-details header {
+  justify-content: space-between;
+  min-height: 32px;
+  font-weight: 600;
+  border-top: 1px solid var(--line);
+}
+.gadget-details dl {
+  margin: 0;
+  padding: 5px 10px 10px;
+  font-size: 12px;
+}
+.gadget-details dl > div {
+  display: flex;
+  padding-block: 6px;
+  gap: 8px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.gadget-details :is(dt, p) {
+  color: var(--muted);
+}
+.gadget-details p {
+  padding: 0 10px;
+}
+.gadget-details dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.gadget-fields > div {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.gadget-fields label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+.gadget-fields footer {
+  margin-top: 12px;
+  justify-content: space-between;
+}
+.gadget-chain {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  overflow: auto;
+}
+@media (width < 620px) {
+  .gadget-equity:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .gadget-equity .gadget-details {
+    flex: none;
+  }
+  .gadget-equity .gadget-ticket {
+    order: -1;
+    flex: 1 0 max(355px, 100%);
+  }
+  .gadget-bar {
+    gap: 3px;
+    padding: 3px 4px;
+  }
+  .gadget-bar span {
+    font-size: 11px;
+  }
+  .gadget-bar :is(button, select),
+  .gadget-tabs button {
+    min-height: 36px;
+    padding-inline: 6px;
+  }
+  .gadget-bar select {
+    max-width: 120px;
+  }
+  .gadget-tabs button {
+    font-size: 11px;
+  }
+}
+@media (height < 460px) {
+  .order-gadget {
+    overflow: auto;
+  }
+  .gadget-equity:not([hidden]),
+  .gadget-chain {
+    min-height: 360px;
+  }
+}

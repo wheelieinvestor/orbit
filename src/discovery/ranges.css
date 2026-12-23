@@ -1,0 +1,321 @@
+.sc-rules {
+  min-width: 0;
+  container: rulebook / inline-size;
+  flex: none;
+  color: var(--text);
+  background: var(--desk-table-head, var(--panel));
+  border-top: 1px solid var(--line);
+}
+.sc-sizzle-help {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.sc-sizzle-help summary,
+.sc-sizzle-help a {
+  color: var(--blue);
+  cursor: pointer;
+}
+.sc-sizzle-help p {
+  margin-block: 6px;
+}
+.sc-add,
+.sc-sets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
+  gap: 6px;
+  padding: 6px 10px;
+  min-width: 0;
+}
+.sc-add b {
+  font-weight: 550;
+  margin-right: 4px;
+}
+.sc-add span,
+.sc-sets label,
+.sc-rules p {
+  font-size: 11px;
+  color: var(--muted);
+}
+.sc-sets label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sc-sets select {
+  font-size: 12px;
+  max-width: 170px;
+  text-overflow: ellipsis;
+}
+.sc-fundamentals {
+  padding: 7px 10px;
+  background: var(--desk-table-head, var(--panel));
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  font-size: 12px;
+}
+.sc-fundamentals > div,
+.sc-fundamentals label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sc-fundamentals :is(span, p, label) {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.sc-fundamentals p {
+  margin: 5px 0 0;
+}
+.sc-fundamentals select {
+  max-width: 100%;
+}
+.dc-root .sc-ratio-caption {
+  display: block;
+  max-width: calc(100% - 20px);
+  margin: 0 10px 5px;
+  color: var(--text);
+  font-size: 11px;
+  white-space: normal;
+}
+.sc-rules p {
+  margin: 0 10px 7px;
+  line-height: 1.4;
+}
+.sc-rules button.sc-clear {
+  margin-left: auto;
+  color: var(--blue);
+  border: 0;
+  background: transparent;
+}
+.sc-rows {
+  max-height: clamp(155px, 32dvh, 375px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sc-rule {
+  display: grid;
+  grid-template-columns: 75px minmax(120px, 0.9fr) minmax(142px, 1fr) minmax(140px, 1.6fr) 30px;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 5px 10px;
+  background: var(--desk-row, var(--bg));
+  border-top: 1px solid var(--line);
+}
+.sc-rule[data-group='Any'] > select:first-child {
+  color: var(--blue);
+}
+.sc-rule[data-group='None'] > select:first-child {
+  color: var(--gold);
+}
+.sc-rule .sc-inputs {
+  display: flex;
+  gap: 5px;
+  min-width: 0;
+}
+.sc-rule .sc-inputs input {
+  width: 100%;
+  font-family: var(--mono);
+}
+.sc-rule select {
+  width: 100%;
+  max-width: none;
+  text-overflow: ellipsis;
+}
+.sc-rule > button:last-child {
+  padding: 0;
+  color: var(--muted);
+  border-color: transparent;
+  background: transparent;
+}
+.sc-hist {
+  display: grid;
+  grid-template-columns: minmax(60px, 1fr) minmax(65px, 28%);
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  container: distribution / inline-size;
+}
+.sc-hist > span {
+  font: 11px/1.2 var(--mono);
+  text-align: right;
+  white-space: nowrap;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:is(.dc-root, .ds) .sc-hist button.sc-brush {
+  display: flex;
+  gap: 2px;
+  align-items: end;
+  height: 28px;
+  min-height: 28px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.sc-brush i {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  background: var(--desk-border, var(--line));
+  pointer-events: none;
+}
+.sc-brush i span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--blue);
+}
+.sc-brush i[data-pick],
+.sc-brush i[data-pick] span {
+  background: var(--gold);
+}
+.sc-hist:has(i[data-pick]) > span {
+  color: var(--gold);
+}
+.sc-hist:has(i[data-pick]) {
+  position: relative;
+}
+.sc-hist:has(i[data-pick]) > span {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  max-width: 100%;
+  line-height: 13px;
+  padding: 0 4px;
+  background: var(--deep);
+  pointer-events: none;
+}
+@container rulebook (max-width: 640px) {
+  .sc-rule {
+    grid-template-columns: 75px minmax(0, 1fr) 39px;
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .sc-rule > button:last-child {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .sc-rule .sc-inputs {
+    grid-column: 1/-1;
+  }
+  .sc-rule .sc-hist {
+    grid-column: 1/-1;
+  }
+  .sc-add {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .sc-add b {
+    width: 100%;
+  }
+  .sc-add span {
+    margin-left: auto;
+  }
+}
+@container discovery (max-width: 560px) {
+  .sc-sets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px 8px;
+  }
+  .sc-sets label {
+    min-width: 0;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sc-sets select {
+    max-width: 100%;
+  }
+}
+.sc-alerts {
+  padding: 5px 10px;
+  flex: none;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 11.5px;
+}
+.sc-alerts > div,
+.sc-alert-rows > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sc-alerts > div > span,
+.sc-alert-rows button {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-alerts > div > span,
+.sc-alerts p {
+  color: var(--muted);
+}
+.sc-alerts section {
+  max-height: 220px;
+  overflow: auto;
+  line-height: 1.45;
+}
+.sc-alert-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 5px;
+  margin-block: 4px;
+}
+.sc-alert-rows > div button {
+  display: block;
+  flex: 1;
+  text-align: left;
+  color: var(--blue);
+}
+.sc-alerts ol {
+  overflow-wrap: anywhere;
+  padding-left: 20px;
+}
+.dc-root .dc-criterion > .sc-hist {
+  display: grid;
+  margin-top: 4px;
+}
+.dc-root .dc-criterion > .sc-hist button.sc-brush {
+  height: 23px;
+  min-height: 23px;
+}
+.dc-root .dc-criterion > .sc-hist > span {
+  font-size: 10.5px;
+}
+.sc-sets {
+  padding-top: 0;
+}
+.sc-sets .sc-explain {
+  color: var(--muted);
+  font-size: 11px;
+}
+@container discovery (max-width: 560px) {
+  .sc-sets .sc-explain {
+    grid-column: 1/-1;
+  }
+  .sc-alerts > div {
+    gap: 5px;
+  }
+}
+@media (max-height: 510px) {
+  .dc-header > .sc-sets,
+  .dc-header > .sc-rules {
+    grid-column: 1/-1;
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.server/
+coverage/
+.local/
+package-lock.json
+test-results/
+playwright-report/
+public/licenses/
+.wrangler/

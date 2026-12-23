@@ -1,0 +1,50 @@
+.ct-formula-select {
+  border-top: 1px solid var(--line);
+  padding: 6px;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+}
+.ct-formula-select label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+.ct-formula-select select {
+  background: var(--desk-control, var(--deep));
+  color: var(--text);
+  min-width: 0;
+  max-width: 64%;
+  border: 1px solid var(--line);
+  padding: 5px;
+  font: inherit;
+  border-radius: 2px;
+}
+.ct-formula-select small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.ct-formula-values {
+  display: flex;
+  flex: none;
+  white-space: nowrap;
+  gap: 10px;
+  overflow-x: auto;
+  min-height: 20px;
+  align-items: center;
+  background: var(--desk-canvas, var(--deep));
+  padding: 0 7px;
+  font: 11px/1.35 var(--mono);
+  scrollbar-width: thin;
+}
+.ct-formula-values b {
+  font: 500 11px/1.35 var(--font);
+  color: var(--muted);
+}
+
+.ct-formula-label {
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-weight: 600;
+}

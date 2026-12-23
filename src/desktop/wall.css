@@ -1,0 +1,285 @@
+.cw {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--desk-canvas, var(--deep));
+}
+.cw-tools,
+.cw-buttons,
+.cw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.cw-tools,
+.cw-head {
+  background: var(--desk-toolbar, var(--soft));
+  border-bottom: 1px solid var(--desk-border, var(--line));
+  padding: 4px 7px;
+  font-size: 11px;
+}
+.cw-tools > span,
+.cw-head span {
+  color: var(--muted);
+  min-width: 0;
+  flex: 1 1 150px;
+}
+.cw :is(.cw-head, .cw-tools) button,
+.cw-setup :is(button, input, select) {
+  font: inherit;
+  background: var(--desk-control, var(--deep));
+  border: 1px solid var(--desk-border, var(--line));
+  padding: 4px 7px;
+  border-radius: 2px;
+  color: var(--text);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 26px;
+}
+.cw-tools label {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+}
+.cw-tools .cw-back {
+  margin-left: auto;
+}
+.cw :is(.cw-head, .cw-tools) button:hover:enabled,
+.cw-setup button:hover:enabled {
+  border-color: var(--blue);
+}
+.cw-viewport {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  position: relative;
+}
+.cw-plane {
+  position: relative;
+}
+.cw-tile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--desk-border, var(--line));
+}
+.cw-plot {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+.cw-tile .ct-chart-tools {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.cw-tile .ct-chart-tools .ct-chart-link {
+  display: inline-flex;
+}
+.cw-tile .cw-head {
+  padding: 1px 6px;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.cw-tile .cw-head span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+  flex: 1;
+}
+.cw-tile .cw-head button {
+  min-height: 20px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+}
+.cw-head b {
+  color: var(--muted);
+}
+.cw-placeholder {
+  margin: auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cw-setup {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+  color: var(--text);
+  font-size: 12px;
+}
+.cw-setup .cw-tools {
+  border: 1px solid var(--line);
+}
+.cw-setup p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+.cw-setup-row {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+  grid-template-columns: 25px minmax(0, 1.3fr) minmax(0, 1fr) minmax(55px, 0.6fr) auto;
+  padding: 4px 5px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.cw-setup-row input[aria-invalid='true'] {
+  border-color: var(--down);
+}
+.cw-setup-row input:disabled {
+  color: var(--muted);
+}
+.cw-setup-row div {
+  display: flex;
+  gap: 3px;
+}
+.cw-list {
+  min-width: 0;
+  overflow-y: auto;
+  max-height: min(42dvh, 360px);
+  border: 1px solid var(--line);
+}
+.cw-setup .cw-buttons {
+  justify-content: flex-end;
+}
+.cw-setup .cw-buttons .action {
+  background: var(--desk-active, var(--raised));
+  border-color: var(--blue);
+}
+.cw-setup [role='alert'],
+.cw-setup [role='status'],
+.cw-tools strong {
+  color: var(--gold);
+}
+@media (max-width: 680px) {
+  .cw-setup {
+    padding: 8px;
+  }
+  .cw-setup-row {
+    grid-template-columns: 18px 1fr minmax(0, 1fr);
+    gap: 5px;
+  }
+  .cw-setup-row > select:nth-of-type(2) {
+    grid-column: 2;
+  }
+  .cw-setup-row div button {
+    flex: 1;
+  }
+  .cw-setup :is(button, input, select),
+  .cw-tools button {
+    min-height: 32px;
+  }
+  .cw-setup :is(input, select) {
+    font-size: 16px;
+  }
+  .cw-setup .cw-tools > label {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .cw-setup .cw-tools :is(select, input) {
+    max-width: 100%;
+  }
+}
+.cw-overview {
+  display: grid;
+  min-height: 100%;
+  height: 100%;
+  gap: 3px;
+  padding: 2px;
+  color: var(--text);
+}
+.cw-overview > button {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  text-align: left;
+  font: 11px/1.25 var(--mono);
+  font-variant-numeric: tabular-nums;
+  background: var(--desk-canvas, var(--deep));
+  border: 1px solid var(--desk-border, var(--line));
+}
+.cw-overview > button:is(:focus-visible, :hover) {
+  outline: 1px solid var(--blue);
+  outline-offset: -1px;
+}
+.cw-mini-title,
+.cw-mini-values {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  flex: none;
+  justify-content: space-between;
+  padding: 3px 5px;
+}
+.cw-mini-title {
+  font: 11px/1.25 var(--font);
+  background: var(--desk-toolbar, var(--panel));
+}
+.cw-mini-title b,
+.cw-mini-values b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.cw-mini-title span,
+.cw-mini-empty,
+.cw-overview small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.cw-overview small {
+  padding: 0 4px 3px;
+  font: 10px/1.2 var(--font);
+}
+.cw-mini-empty {
+  margin: auto;
+  padding: 4px;
+  text-align: center;
+}
+.cw-overview svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 3px 4px 0;
+}
+.cw-tools .cw-selected[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--desk-active, var(--soft));
+  border-color: var(--blue);
+}
+.cw-tools select {
+  padding: 3px;
+  min-height: 26px;
+  font: inherit;
+  color: var(--text);
+  background: var(--desk-control, var(--deep));
+  border: 1px solid var(--line);
+}
+@media (max-width: 679px) {
+  .cw .cw-tools button,
+  .cw .cw-tools select {
+    min-height: 34px;
+  }
+}

@@ -1,0 +1,566 @@
+/* The alternate desk favors compact controls, neutral backgrounds and high-contrast prices. */
+:root[data-skin='classic'] {
+  --bg: #191919;
+  --panel: #222;
+  --line: #414141;
+  --soft: #303030;
+  --deep: #101010;
+  --raised: #383838;
+  --text: #e5e5e5;
+  --muted: #b8b8b8;
+  --up: #36dc51;
+  --down: #ff5959;
+  --blue: #72bcff;
+  --brand: #69df93;
+  --gold: #ffd17c;
+  /* All workspace tabs share the chart toolbar, plot, watchlist and selection colors. */
+  --desk-toolbar: #313131;
+  --desk-table-head: #272727;
+  --desk-canvas: #1b1b1b;
+  --desk-row: #171717;
+  --desk-stripe: #121212;
+  --desk-rule: #343434;
+  --desk-control: #202020;
+  --desk-border: #505050;
+  --desk-hover: #383838;
+  --desk-current: #384f64;
+  --desk-active: #244c70;
+  --desk-active-text: #c4e5ff;
+}
+[data-skin='classic']
+  :is(
+    button,
+    select,
+    input,
+    textarea,
+    .number-entry,
+    .pct-box,
+    .book-half,
+    .flyout,
+    .modal,
+    .source-row
+  ) {
+  border-radius: 2px;
+}
+[data-skin='classic']
+  :is(
+    .watch-head,
+    .ticket-head,
+    .dialog-title,
+    .watch-cols,
+    .symbol-bar,
+    .ledger-tabs,
+    .ticket-mode,
+    .ledger th
+  ) {
+  background: var(--desk-toolbar);
+  color: #e0e0e0;
+  border-color: #484848;
+}
+[data-skin='classic'] :is(.quick-chart, .watch-scroll, .ticket-scroll, .statusbar, .modal, .flyout) {
+  background: var(--desk-row);
+  border-color: var(--line);
+}
+[data-skin='classic'] :is(.watch-head, .ticket-head) {
+  min-height: 34px;
+}
+[data-skin='classic'] .symbol-bar {
+  min-height: 43px;
+}
+[data-skin='classic'] .topbar {
+  background: linear-gradient(#373737, #292929);
+  border-color: #080808;
+  gap: 14px;
+}
+[data-skin='classic'] .wordmark {
+  font-size: 16px;
+  letter-spacing: -0.5px;
+}
+[data-skin='classic'] .wordmark img {
+  width: 24px;
+}
+[data-skin='classic'] .topbar nav {
+  gap: 0;
+}
+[data-skin='classic'] .topbar nav button {
+  border-inline-start: 1px solid #181818;
+  box-shadow: inset 1px 0 #3f3f3f;
+  color: #d0d0d0;
+  font-size: 12px;
+}
+[data-skin='classic'] .topbar nav button:last-child {
+  border-right: 1px solid #181818;
+}
+[data-skin='classic'] .topbar nav button[aria-current] {
+  background: #141414;
+  color: white;
+}
+[data-skin='classic']
+  :is(
+    .benchmark,
+    .menu-row,
+    .lookup-results button,
+    .ticker-row,
+    .icon-btn,
+    .topbar nav button
+  ):hover:enabled {
+  background: var(--desk-hover);
+  color: white;
+}
+[data-skin='classic'] .watch-cols {
+  height: 23px;
+  font-size: 11px;
+  color: #c6c6c6;
+  background: var(--desk-table-head);
+}
+[data-skin='classic'] .ticker-row {
+  border-color: var(--desk-rule);
+  letter-spacing: 0;
+}
+[data-skin='classic'] .ticker-row:nth-child(odd) {
+  background-color: var(--desk-stripe);
+}
+/* Preserve readable loss figures on the lighter toolbar and selection fills. */
+[data-skin='classic']
+  :where(.ticker-row:hover, .benchmark:hover, .lookup-results button:is(:hover, .focused), .headline) {
+  --down: #ff8080;
+}
+[data-skin='classic'] .ticker-row.current-row {
+  --down: #ffaaaa;
+  background-color: var(--desk-current);
+  box-shadow: inset 3px 0 #72bcff;
+}
+[data-skin='classic'] .ticker-row.current-row strong {
+  color: white;
+}
+[data-skin='classic'] .dense .ticker-row {
+  height: 24px;
+}
+[data-skin='classic'] .pct-box {
+  background: transparent;
+  min-height: unset;
+  padding-inline-end: 0;
+}
+[data-skin='classic']
+  :is(.statusbar, .ticket-hint, .icon-btn, .company, .menu-label, .paper-disclosure, .key-map > div) {
+  color: var(--muted);
+}
+[data-skin='classic']
+  :is(
+    .tool-chip,
+    .subtle,
+    .feed,
+    .symbol-lookup,
+    .workspaces,
+    .ticket-field select,
+    .ticket-field > input,
+    .number-entry,
+    .quick-sizes button,
+    kbd
+  ) {
+  background: var(--desk-control);
+  border-color: var(--desk-border);
+  color: #ddd;
+}
+[data-skin='classic'] :is(.tool-chip, .feed, .workspaces, .symbol-lookup) {
+  height: 25px;
+}
+[data-skin='classic'] :is(.feed.demo, .session-label.demo) {
+  color: var(--gold);
+}
+[data-skin='classic'] :is(.tool-chip, .subtle, .feed, .workspaces, .symbol-lookup):hover {
+  background: #464646;
+  color: white;
+}
+[data-skin='classic'] .headline b {
+  font-size: 18px;
+}
+[data-skin='classic'] .paper-badge {
+  border-radius: 2px;
+}
+[data-skin='classic'] .list-info {
+  min-height: 24px;
+  padding: 4px 10px;
+}
+[data-skin='classic'] .statusbar {
+  height: 24px;
+}
+[data-skin='classic'] .ticket-mode {
+  height: 29px;
+}
+[data-skin='classic'] .benchmark b {
+  color: #ddd;
+}
+[data-skin='classic'] .flyout hr {
+  border-color: #444;
+}
+[data-skin='classic'] .ledger-tabs button[aria-pressed='true'] {
+  background: var(--desk-control);
+}
+[data-skin='classic'] :is(.ld-ladder, .op-workspace, .dc-root) {
+  --bg: #191919;
+  --panel: #222;
+  --deep: #111;
+}
+@media (min-width: 801px) {
+  [data-skin='classic'] .topbar {
+    height: 38px;
+  }
+  [data-skin='classic'] .ribbon {
+    height: 30px;
+  }
+  [data-skin='classic'] .topbar nav button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 800px) {
+  [data-skin='classic'] .topbar {
+    gap: 0;
+  }
+  [data-skin='classic'] .topbar nav button {
+    flex: 1;
+    justify-content: center;
+    font-size: 11px;
+  }
+}
+@media (max-width: 420px) {
+  [data-skin='classic'] .headline b {
+    font-size: 14px;
+  }
+}
+
+/* The account monitor shares the watchlist grid and chart toolbar. Scope all
+   table changes here because PaperTable also lives under the Charts panes. */
+[data-skin='classic'] .monitor {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: var(--desk-row);
+  font: 12px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+[data-skin='classic'] .monitor > * {
+  flex: none;
+  min-width: 0;
+}
+[data-skin='classic'] .monitor :is(.monitor-title, .monitor-subhead) {
+  min-height: 34px;
+  gap: 7px;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--desk-toolbar);
+}
+[data-skin='classic'] .monitor :is(h2, h3) {
+  font-size: 14px;
+  font-weight: 625;
+  letter-spacing: -0.22px;
+}
+[data-skin='classic'] .monitor :is(.action, .subtle) {
+  height: 25px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 9px;
+}
+[data-skin='classic'] .monitor .action {
+  color: var(--desk-active-text);
+  background: var(--desk-active);
+  border: 1px solid var(--desk-border);
+}
+[data-skin='classic'] .monitor .action:hover:enabled {
+  color: white;
+  border-color: var(--blue);
+}
+[data-skin='classic'] .terminal .monitor .totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  padding: 0;
+  gap: 1px;
+  background: var(--line);
+  border-bottom: 1px solid var(--line);
+}
+[data-skin='classic'] .monitor .totals > div {
+  gap: 3px;
+  background: var(--panel);
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+[data-skin='classic'] .monitor .totals span {
+  font-size: 11px;
+}
+[data-skin='classic'] .monitor .totals strong {
+  font: 14px/1.3 var(--mono);
+  letter-spacing: 0;
+}
+[data-skin='classic'] .monitor .ledger-tabs {
+  gap: 0;
+  padding: 0 5px;
+}
+[data-skin='classic'] .monitor .ledger-tabs button {
+  padding: 0 10px;
+}
+[data-skin='classic'] .monitor .ledger-tabs button span {
+  background: var(--desk-control);
+  color: var(--text);
+  border-radius: 2px;
+  font: 11px/16px var(--mono);
+}
+[data-skin='classic'] .monitor .ledger-tabs button:hover {
+  background: var(--desk-hover);
+}
+[data-skin='classic'] .monitor .ledger-scroll {
+  flex: 1 0 152px;
+  min-height: 152px;
+  max-height: none;
+  background: var(--desk-row);
+  scrollbar-color: var(--desk-border) transparent;
+}
+[data-skin='classic'] .monitor .ledger :is(th, td) {
+  padding: 0 12px;
+  text-transform: none;
+  border-bottom-color: var(--desk-rule);
+}
+[data-skin='classic'] .monitor .ledger th {
+  height: 23px;
+  color: #c6c6c6;
+  background: var(--desk-table-head);
+}
+[data-skin='classic'] .monitor .ledger td {
+  height: 30px;
+  background: var(--desk-row);
+  font: 12px/1.25 var(--mono);
+}
+[data-skin='classic'] .monitor .ledger td.row-label {
+  font: 500 12px/1.25 var(--font);
+  text-transform: capitalize;
+}
+[data-skin='classic'] .dense .monitor .ledger td {
+  height: 24px;
+}
+[data-skin='classic'] .monitor .ledger tbody tr:nth-child(odd) td {
+  background: var(--desk-stripe);
+}
+[data-skin='classic'] .monitor .ledger tbody tr:is(:hover, :focus-within) td {
+  background: var(--desk-hover);
+}
+[data-skin='classic'] .monitor .row-link {
+  font: 600 12px/1.3 var(--font);
+}
+[data-skin='classic'] .monitor .empty-state {
+  position: sticky;
+  left: 0;
+  min-height: 88px;
+}
+[data-skin='classic'] .monitor .mini-note {
+  padding: 4px 10px;
+  font-size: 11px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+[data-skin='classic'] [data-phone] .monitor .ledger :is(th, td) {
+  height: 38px;
+  padding-inline: 9px;
+}
+@container main (max-width: 639px) {
+  [data-skin='classic'] .terminal .monitor .totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-skin='classic'] .monitor .totals > div:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  [data-skin='classic'] .terminal .monitor .totals > div:first-child strong {
+    font-size: 16px;
+  }
+  [data-skin='classic'] .monitor :is(.monitor-title, .monitor-subhead) {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+  [data-skin='classic'] .monitor :is(.action, .subtle) {
+    padding-inline: 7px;
+  }
+}
+@container main (max-width: 480px) {
+  /* Avoid a clipped header on empty mobile ledgers. When rows exist, all
+     fields stay available by scrolling under the pinned symbol column. */
+  [data-skin='classic'] .monitor .ledger:has(tbody:empty) th:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+/* WebKit's native menu buttons can ignore touch height and corner radius. */
+[data-skin='classic'] :is(.op-workspace, .dc-root) select {
+  appearance: none;
+  padding-right: 20px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-size: 4px 4px;
+  background-position:
+    right 11px center,
+    right 7px center;
+  background-repeat: no-repeat;
+}
+[data-skin='classic'] [data-phone] :is(.op-workspace, .dc-root) select {
+  height: 38px;
+}
+
+.trading-notice {
+  padding-inline: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--text);
+}
+.trading-notice strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+@media (max-width: 960px) {
+  .trading-notice {
+    font-size: 11px;
+    padding-inline: 3px;
+  }
+  .trading-notice span {
+    display: none;
+  }
+  .trading-notice strong {
+    display: block;
+  }
+}
+
+.terminal .top-actions .feed.live-options {
+  background: #4a281d;
+  color: #ffce89;
+  border-color: #c58540;
+  font-weight: 650;
+}
+.terminal .feed.live-options .status-dot {
+  background: currentColor;
+}
+
+.terminal .top-actions .live-ticket-button {
+  white-space: nowrap;
+  flex: none;
+  border: 1px solid #c58540;
+  background: #4a281d;
+  color: #ffce89;
+  padding: 4px 10px;
+  min-height: 28px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.terminal .live-indicator {
+  color: #ffce89;
+}
+@media (max-height: 510px) {
+  .terminal[data-phone] .top-actions .live-ticket-button {
+    padding-inline: 6px;
+    min-height: 35px;
+  }
+}
+@media (max-width: 490px) {
+  .terminal[data-phone]:has(.live-ticket-button) .wordmark span {
+    display: none;
+  }
+  .terminal[data-phone] .top-actions .live-ticket-button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 365px) {
+  .terminal[data-phone]:has(.live-ticket-button) .wordmark {
+    display: none;
+  }
+}
+
+/* The price ladder and its ticket share the same palette as the linked watchlist. */
+[data-skin='classic'] .ld-levels {
+  background: var(--desk-row);
+}
+[data-skin='classic'] .ld-row {
+  border-color: var(--desk-rule);
+}
+[data-skin='classic'] .ld-price {
+  background: var(--desk-table-head);
+  border-color: var(--desk-rule);
+}
+[data-skin='classic'] .ld-row:not(.ld-at-last, .ld-at-ask, .ld-at-bid) .ld-price,
+[data-skin='classic'] .ld-ladder .ld-row .ld-cell:not(.ld-book) {
+  color: var(--muted);
+}
+[data-skin='classic'] .ld-at-bid .ld-price {
+  color: var(--up);
+}
+[data-skin='classic'] .ld-at-ask .ld-price {
+  color: var(--down);
+}
+[data-skin='classic'] .ld-at-last .ld-price {
+  background: var(--desk-active);
+  color: var(--desk-active-text);
+}
+[data-skin='classic'] .ld-heading {
+  --ld-down: #ff7070;
+  background: var(--desk-toolbar);
+  color: var(--muted);
+}
+[data-skin='classic']
+  :is(
+    .ld-summary > span,
+    .ld-summary small,
+    .ld-last,
+    .ld-last small,
+    .ld-orders,
+    .ld-heading > b,
+    .book-half > div span:last-child
+  ) {
+  color: var(--muted);
+}
+[data-skin='classic'] :is(.ld-ladder select, .ld-tools button) {
+  background: var(--desk-control);
+  color: var(--text);
+  border-color: var(--desk-border);
+}
+[data-skin='classic'] .ld-ladder :is(.ld-summary, .ld-last, .ld-more, .ld-tools button):enabled:hover {
+  background: var(--desk-hover);
+}
+[data-skin='classic'] :is(.ticket-side, .ld-working:not(:empty)) {
+  background: var(--deep);
+}
+[data-skin='classic'] .ticket-side button {
+  color: var(--muted);
+}
+[data-skin='classic'] .ticket-side button:enabled:hover {
+  background: var(--desk-hover);
+}
+[data-skin='classic']
+  :is(.book-half.bid, .ticket-side .buy[aria-pressed='true'], .ld-ladder button.ld-buy.ld-book) {
+  background: #18321c;
+  border-color: #275632;
+  color: var(--up);
+}
+[data-skin='classic']
+  :is(.book-half.ask, .ticket-side .sell[aria-pressed='true'], .ld-ladder button.ld-sell.ld-book) {
+  background: #381d1d;
+  border-color: #623030;
+  color: var(--down);
+}
+[data-skin='classic'] .ld-ladder .ld-paused button.ld-book {
+  background: var(--desk-control);
+  color: var(--muted);
+}
+[data-skin='classic'] .ld-ladder button.ld-buy:enabled:is(:hover, :focus-visible) {
+  background: #245630;
+  color: white;
+}
+[data-skin='classic'] .ld-ladder button.ld-sell:enabled:is(:hover, :focus-visible) {
+  background: #612727;
+  color: white;
+}
+[data-skin='classic'] .ld-ladder .ld-buy .ld-working {
+  color: var(--up);
+}
+[data-skin='classic'] .ld-ladder .ld-sell .ld-working {
+  color: var(--down);
+}

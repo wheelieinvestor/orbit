@@ -1,0 +1,211 @@
+.tw-page.transfers {
+  background: var(--panel);
+  container-type: inline-size;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.transfers :is(h2, h3, dl, p, dd) {
+  margin: 0;
+}
+.transfers :is(h2, h3) {
+  font-size: 12px;
+  font-weight: 650;
+}
+.transfers h2 {
+  font-size: 14px;
+}
+.transfers h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--desk-toolbar, var(--raised));
+  border-bottom: 1px solid var(--line);
+  padding: 7px 10px;
+}
+.transfers :is(p, h3 span, .transfer-source span, .transfer-head span, time, dt) {
+  color: var(--muted);
+  font-weight: 400;
+}
+.transfers
+  :is(.transfer-head, .transfer-filters, .transfer-actions, button, .transfer-row, .transfer-tickers) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.transfers .transfer-head {
+  padding: 10px 12px;
+  background: var(--desk-row, var(--panel));
+  border-bottom: 1px solid var(--line);
+}
+.transfer-head > div {
+  flex: 1;
+  min-width: 160px;
+}
+.transfers .transfer-head button,
+.transfers .transfer-actions button:last-child {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.transfers [hidden] {
+  display: none;
+}
+.transfer-body {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+.transfers aside {
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.transfer-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.transfers .transfer-source :is(button, select) {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.transfer-source svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.transfers .transfer-main {
+  min-width: 0;
+}
+.transfer-main > p,
+.transfers aside > p {
+  padding: 10px;
+}
+.transfer-filters,
+.transfer-actions,
+.transfer-status,
+.transfer-error {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.transfer-status {
+  color: var(--accent);
+}
+.transfers :is(.transfer-error, .transfer-warn) {
+  color: var(--down);
+}
+.transfer-empty {
+  color: var(--muted);
+  padding: 22px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.transfers .transfer-row {
+  padding: 3px 8px;
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.transfers .transfer-row button:first-child {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 0.75fr 1.2fr;
+  text-align: left;
+  border: 0;
+  background: transparent;
+}
+.transfers .transfer-row:hover {
+  background: var(--desk-hover, var(--soft));
+}
+.transfer-preview {
+  border-bottom: 1px solid var(--line);
+}
+.transfer-preview > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  padding: 10px;
+}
+.transfer-preview .transfer-actions {
+  padding: 5px 0 0;
+  border: none;
+  justify-content: flex-end;
+}
+.transfers .transfer-preview .transfer-actions button:disabled {
+  color: var(--muted);
+  border-color: var(--line);
+}
+.transfer-preview dl {
+  display: grid;
+  grid-template-columns: minmax(80px, 115px) minmax(0, 1fr);
+  gap: 3px 7px;
+}
+.transfer-preview .transfer-bind {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.transfer-preview .transfer-bind :is(select, input) {
+  min-width: 0;
+  width: 100%;
+}
+.transfer-preview details {
+  background: var(--desk-row, var(--deep));
+  border: 1px solid var(--line);
+  padding: 6px;
+}
+.transfer-preview summary {
+  cursor: pointer;
+}
+.transfer-preview .df-panes div {
+  display: grid;
+  padding: 5px 0;
+}
+.transfer-tickers b {
+  padding: 2px 7px;
+  background: var(--desk-row, var(--deep));
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+@container (max-width:860px) {
+  .transfers .transfer-row button:first-child {
+    grid-template-columns: 1fr 1.5fr;
+    row-gap: 1px;
+  }
+}
+@container (max-width:680px) {
+  .transfer-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .transfer-body aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-right: none;
+  }
+  .transfer-body aside :is(h3, p) {
+    grid-column: 1/-1;
+  }
+  .transfer-source {
+    padding: 7px;
+    min-width: 0;
+  }
+  .transfer-source button svg:last-child {
+    display: none;
+  }
+  .transfers :is(button, input, select) {
+    min-height: 35px;
+  }
+}
+@container (max-width:360px) {
+  .transfer-body aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .transfers .transfer-source {
+    padding: 5px 8px;
+  }
+  .transfer-filters > * {
+    flex: 1 0 116px;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,52 @@
+.tw-page .risk-beta,
+.tw-page .risk-positions {
+  margin: 7px;
+}
+.risk-beta progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  accent-color: var(--blue);
+}
+.risk-positions .tw-scroll,
+.risk-beta .tw-scroll {
+  max-height: min(50vh, 440px);
+}
+.risk-positions .tw-table th button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  min-height: 20px;
+  font: inherit;
+  color: inherit;
+}
+.risk-positions .tw-table th[aria-sort] button {
+  color: var(--blue);
+}
+.risk-positions .tw-table tr.risk-group {
+  background: var(--desk-active, var(--soft));
+  font-weight: 600;
+}
+.risk-positions .tw-table .risk-group button {
+  color: var(--text);
+}
+.risk-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+}
+.risk-summary > div {
+  padding: 7px 9px;
+  line-height: 1.5;
+  font: 600 13px var(--mono);
+  overflow-wrap: anywhere;
+  background: var(--deep);
+}
+.risk-summary small {
+  display: block;
+  font: 11px var(--font);
+  color: var(--muted);
+  margin-bottom: 5px;
+}

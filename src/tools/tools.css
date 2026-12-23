@@ -1,0 +1,332 @@
+.tw {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--bg);
+}
+.tw-nav,
+.tw-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 5px 8px;
+  background: var(--desk-toolbar, var(--raised));
+  border-bottom: 1px solid var(--line);
+}
+.tw-nav {
+  padding: 0;
+  gap: 0;
+  flex: none;
+}
+.tw-nav button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  padding: 8px 13px;
+  font-size: 12px;
+  border-right: 1px solid var(--line);
+  border-bottom: 2px solid transparent;
+}
+.tw-nav button[aria-pressed='true'] {
+  background: var(--desk-active, var(--soft));
+  border-bottom-color: var(--blue);
+  color: var(--text);
+}
+.tw-nav button:hover,
+.tw-page button:hover:enabled {
+  background: var(--desk-hover, var(--soft));
+  color: var(--text);
+}
+.tw-page {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  line-height: 1.45;
+  font-size: 12px;
+}
+.tw-page :is(input:not([type='checkbox']), select, button, .tw-link) {
+  background: var(--desk-control, var(--deep));
+  min-height: 27px;
+  color: var(--text);
+  border: 1px solid var(--desk-border, var(--line));
+  border-radius: 3px;
+  padding: 3px 8px;
+  max-width: 100%;
+  font: inherit;
+}
+.tw-page input[type='number'] {
+  width: 100px;
+  font-family: var(--mono);
+}
+.tw-page label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+.tw-page button[aria-pressed='true'],
+.tw-page button.tw-primary {
+  background: var(--desk-active, var(--soft));
+  color: var(--desk-active-text, var(--blue));
+  border-color: var(--blue);
+}
+.tw-page button:disabled {
+  opacity: 0.45;
+}
+.tw-page button.tw-buy {
+  color: var(--up);
+}
+.tw-page button.tw-sell {
+  color: var(--down);
+}
+.tw-body {
+  display: grid;
+  gap: 7px;
+  padding: 7px;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+}
+.tw-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.tw-panel h3,
+.tw-panel summary {
+  font: 600 12px var(--font);
+  margin: 0;
+  padding: 7px 9px;
+  background: var(--desk-toolbar, var(--raised));
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.tw-panel summary {
+  cursor: pointer;
+}
+.tw-note {
+  padding: 7px 9px;
+  color: var(--muted);
+  margin: 0;
+  font-size: 11px;
+}
+.tw-note strong,
+.tw-panel h3 small {
+  color: var(--gold);
+}
+.tw-badge {
+  color: var(--gold);
+  font-size: 11px;
+  margin-left: auto;
+  padding: 0 5px;
+}
+.tw-scroll {
+  overflow: auto;
+}
+.tw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 12px/1.5 var(--mono);
+  white-space: nowrap;
+  text-align: right;
+}
+.tw-table tr {
+  background: var(--desk-row, var(--deep));
+}
+.tw-table tr:nth-child(even) {
+  background: var(--desk-stripe, var(--bg));
+}
+.tw-table tr:hover {
+  background: var(--soft);
+}
+.tw-table th,
+.tw-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--desk-rule, var(--line));
+}
+.tw-table th:first-child,
+.tw-table td:first-child {
+  text-align: left;
+}
+.tw-table th {
+  position: sticky;
+  top: 0;
+  background: var(--desk-table-head, var(--soft));
+  font: 500 11px var(--font);
+  color: var(--muted);
+  z-index: 1;
+}
+.tw-table td button {
+  border: none;
+  background: none;
+  padding: 0;
+  min-height: 0;
+  font: inherit;
+  color: var(--blue);
+}
+.tw-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.tw-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--panel);
+  padding: 8px 11px;
+  font: 14px var(--mono);
+}
+.tw-stats small {
+  color: var(--muted);
+  font: 11px var(--font);
+}
+.tw-graph {
+  display: flex;
+  height: 6px;
+  background: var(--line);
+}
+.tw-graph i {
+  display: block;
+  background: var(--blue);
+}
+.tw-error {
+  font-size: 12px;
+  color: var(--down);
+  margin: 6px;
+}
+@container (max-width:640px) {
+  .tw-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .tw-nav button {
+    flex: 0 0 auto;
+    justify-content: center;
+    font-size: 11px;
+    padding: 10px 9px;
+  }
+  .tw-page :is(input:not([type='checkbox']), select, button, .tw-link) {
+    min-height: 34px;
+  }
+  .tw-table td button {
+    min-height: 30px;
+  }
+  .tw-body {
+    padding: 4px;
+    gap: 4px;
+  }
+}
+@media (max-width: 1290px) {
+  .terminal .topbar nav:not(.phone-nav) button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 1160px) {
+  .terminal .topbar nav:not(.phone-nav) button svg {
+    display: none;
+  }
+}
+@media (max-width: 880px) {
+  .terminal .topbar nav:not(.phone-nav) button {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+  .terminal .topbar nav:not(.phone-nav) {
+    gap: 0;
+  }
+}
+.tw-feed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tw-feed li {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--desk-row, var(--bg));
+  overflow-wrap: anywhere;
+}
+.tw-feed li:nth-child(even) {
+  background: var(--desk-stripe, var(--deep));
+}
+.tw-feed li:hover {
+  background: var(--soft);
+}
+.tw-feed li div {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.tw-feed li b {
+  color: var(--blue);
+}
+.tw-feed li button {
+  margin-right: 7px;
+  color: var(--blue);
+}
+.tw-feed li a {
+  color: var(--text);
+  text-decoration: none;
+}
+.tw-feed li a:hover {
+  text-decoration: underline;
+}
+.tw-page pre {
+  padding: 8px;
+  margin: 0;
+  background: var(--deep);
+}
+.tw-link {
+  cursor: pointer;
+}
+.tw-actions label {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.tw-actions input[type='file'] {
+  min-width: 0;
+  width: min(240px, 100%);
+}
+.tw-spark {
+  display: block;
+  width: 100%;
+  height: 80px;
+  background: var(--deep);
+  border-bottom: 1px solid var(--line);
+}
+.tw-spark text {
+  font: 10px var(--mono);
+  fill: var(--muted);
+}
+.tw-page .tw-table button.tw-buy,
+.tw-page .tw-table button.tw-sell {
+  border: 0;
+  background: none;
+  min-height: 20px;
+}
+@media (max-height: 510px) {
+  .tw-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .tw-nav button {
+    flex: 0 0 auto;
+    font-size: 11px;
+    padding: 8px 9px;
+  }
+}

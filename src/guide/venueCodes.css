@@ -1,0 +1,146 @@
+.og-detail .venue-open,
+.oa-detail .venue-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  background: var(--desk-control, var(--raised));
+  color: var(--text);
+  font-size: 12px;
+}
+.og-detail .venue-open {
+  margin-inline-end: 6px;
+  margin-block-end: 4px;
+}
+.og-detail .venue-open:hover,
+.oa-detail .venue-open:hover {
+  color: var(--blue);
+}
+.modal-body.venue-codes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 13px;
+}
+.venue-filter,
+.venue-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.venue-filter input,
+.venue-filter select,
+.venue-filter button {
+  min-height: 34px;
+  background: var(--desk-control, var(--raised));
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 4px 8px;
+  min-width: 0;
+}
+.venue-filter input {
+  flex: 1 1 140px;
+}
+.venue-codes p,
+.venue-codes small {
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.venue-codes p b {
+  color: var(--text);
+}
+.venue-codes small {
+  font-size: 12px;
+}
+.venue-codes .venue-table {
+  min-height: 120px;
+  max-height: 44dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  scroll-padding-top: 34px;
+}
+.venue-table table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+.venue-table :is(th, td) {
+  padding: 6px 9px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: 13px;
+}
+.venue-table thead th {
+  background: var(--desk-control, var(--raised));
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.venue-table tr > :first-child {
+  width: 64px;
+}
+.venue-table tbody th {
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.venue-table tbody tr:nth-child(even) {
+  background: var(--desk-row, var(--panel));
+}
+.venue-table tbody tr:hover {
+  background: var(--raised);
+}
+.venue-table p {
+  padding: 12px;
+}
+.venue-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  color: var(--blue);
+  text-underline-offset: 3px;
+}
+@media (max-width: 540px) {
+  .modal-body.venue-codes {
+    padding: 12px;
+    gap: 7px;
+  }
+  .venue-filter input,
+  .venue-filter select {
+    font-size: 16px;
+    min-height: 38px;
+  }
+  .venue-filter input {
+    flex-basis: 115px;
+  }
+  .venue-filter select {
+    padding-inline: 3px;
+  }
+  .venue-filter button {
+    padding-inline: 5px;
+    min-height: 38px;
+  }
+  .venue-table :is(th, td) {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+  .venue-table tr > :first-child {
+    width: 46px;
+  }
+  .venue-links {
+    justify-content: space-between;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,63 @@
+import { test, expect } from '@playwright/test'
+
+test('order notifications can be searched, downloaded and dismissed without changing orders', async ({
+  page,
+}) => {
+  await page.goto('/demo')
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
+  await click('Ticket')
+  await click('Review paper buy · NVDA')
+  await click('Confirm paper buy')
+  await click('Open Message Center')
+  const center = page.getByRole('dialog', { name: 'Message Center' })
+  await expect(center).toContainText('Filled · Paper buy')
+  await center.getByLabel('Message category').selectOption('Orders')
+  await center.getByLabel('Search messages').fill('aapl')
+  await expect(center).toContainText('No messages match')
+  await center.getByLabel('Search messages').fill('nvda')
+  await expect(center.locator('article')).toHaveCount(1)
+  const file = page.waitForEvent('download')
+  await click('CSV')
+  const stream = await (await file).createReadStream()
+  const buffer: Buffer[] = []
+  for await (const chunk of stream) buffer.push(chunk)
+  const csv = Buffer.concat(buffer).toString()
+  expect(csv).toContain('NVDA')
+  expect(csv).not.toContain('Demo desk opened')
+  await click('Mark shown read')
+  await expect(center.locator('article')).toHaveAttribute('data-unread', 'false')
+  await page.reload()
+  await click('Open Message Center')
+  await expect(center.locator('article').filter({ hasText: 'Filled' })).toHaveAttribute(
+    'data-unread',
+    'false',
+  )
+  await center.getByLabel('Message category').selectOption('Orders')
+  await click('Dismiss shown')
+  await click('Confirm dismiss')
+  await expect(center.locator('article')).toHaveCount(0)
+  await click('Close dialog')
+  await click('Monitor')
+  await expect(page.locator('.monitor .ledger tbody tr').first()).toContainText('NVDA')
+})
+
+test('sidebar messages open a focused order and remain reachable on phones', async ({ page }) => {
+  await page.goto('/demo')
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
+  await click('Add gadget')
+  await click('Message Center')
+  await click('Ticket')
+  await click('Review paper buy · NVDA')
+  await click('Confirm paper buy')
+  const section = page.getByRole('region', { name: 'Message Center' })
+  await section.getByText(/Filled · Paper buy/).click()
+  await expect(page.locator('.monitor .ledger tbody tr').first()).toContainText('NVDA')
+  await page.setViewportSize({ width: 320, height: 568 })
+  await click('Workspaces')
+  await page.locator('.flyout').getByRole('button', { name: 'Message Center', exact: true }).click()
+  const center = page.getByRole('dialog', { name: 'Message Center' })
+  await expect(center.getByLabel('Search messages')).toBeInViewport()
+  expect(await center.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  await page.keyboard.press('Escape')
+  await expect(center).toHaveCount(0)
+})

@@ -1,0 +1,129 @@
+.score-card {
+  padding: 5px 6px 7px;
+  font-size: 11.5px;
+  color: var(--text);
+  background: var(--desk-row, var(--panel));
+}
+.scores-buttons,
+.score-metric,
+.scores-line,
+.scores-editor fieldset {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.scores-editor .scores-buttons,
+.scores-editor fieldset {
+  flex-wrap: wrap;
+}
+.scores-editor :is(button, select, input),
+.scores-buttons :is(button, select),
+.score-card .score-load {
+  font: inherit;
+  min-height: 30px;
+  min-width: 0;
+  padding: 4px 5px;
+  background: var(--desk-toolbar, var(--raised));
+  color: var(--text);
+  border: 1px solid var(--desk-border, var(--line));
+}
+.score-card button:first-child,
+.score-card .score-load {
+  color: var(--accent);
+}
+.scores-buttons :is(input, select),
+.scores-line strong {
+  flex: 1;
+}
+.scores-buttons select {
+  text-overflow: ellipsis;
+}
+.score-load {
+  width: 100%;
+  margin-top: 4px;
+}
+.score-card p,
+.scores-editor p {
+  color: var(--muted);
+  margin: 5px 0;
+  font-size: 11px;
+}
+.score-card p[role='status'] {
+  overflow-wrap: anywhere;
+}
+.score-metric {
+  text-align: left;
+  width: 100%;
+  min-height: 27px;
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.score-metric span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.score-metric b {
+  font: 500 11px/1.4 var(--mono);
+}
+.score-metric[data-highlight] {
+  background: var(--desk-current, var(--raised));
+}
+.score-metric[data-result='up'] strong {
+  color: var(--up);
+}
+.score-metric[data-result='down'] strong {
+  color: var(--down);
+}
+.score-metric[data-result='overlap'] strong {
+  color: var(--gold);
+}
+.score-metric strong {
+  min-width: 13px;
+  text-align: center;
+  font-size: 15px;
+}
+.score-card button:enabled:hover,
+.scores-editor button:enabled:hover {
+  background: var(--desk-hover, var(--soft));
+}
+.scores-editor {
+  font-size: 12px;
+  display: grid;
+  gap: 7px;
+}
+.scores-editor fieldset {
+  margin: 0;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.scores-editor fieldset input {
+  width: 92px;
+  flex: 1;
+}
+.scores-editor .scores-line {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+}
+.scores-line strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.scores-editor label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.score-readout {
+  padding: 5px 3px;
+}
+.score-readout p {
+  border-top: 1px solid var(--line);
+  padding: 4px 0;
+}
+@media (width < 680px) {
+  .scores-buttons :is(button, select),
+  .score-metric,
+  .scores-editor :is(button, select, input) {
+    min-height: 36px;
+  }
+}

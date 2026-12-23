@@ -1,0 +1,387 @@
+/* Adding a gadget reserves only part of the rail. The primary list and
+   the independent benchmark remain available while the gadget strip scrolls. */
+.watch-pane .sg-controls {
+  padding: 0 6px 0 10px;
+  gap: 5px;
+  min-height: 31px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.sg-controls > span:first-child {
+  margin-right: auto;
+}
+.sg-controls .key-tip {
+  margin-inline: auto;
+  font-size: 10px;
+}
+.sg-add,
+.sg-head > button:first-child,
+.sg-picker,
+.sg-manager-row button:not(.icon-btn) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.sg-add {
+  min-height: 27px;
+  color: var(--blue);
+  font-weight: 600;
+  padding: 0 4px;
+}
+.sg-add:hover,
+.sg-add[aria-expanded='true'],
+.sg-head > button:hover,
+.sg-picker:hover,
+.sg-manager-row button:hover:enabled {
+  background: var(--desk-hover, var(--raised));
+  color: var(--text);
+}
+.sg-error {
+  font-size: 11px;
+  color: var(--gold);
+  padding: 3px 8px;
+}
+.watch-pane:has(.sg-stack) {
+  container-type: size;
+  overflow-y: auto;
+}
+.watch-pane:has(.sg-stack) .watch-scroll {
+  min-height: 75px;
+}
+.sg-height {
+  cursor: row-resize;
+  border-block: 1px solid var(--line);
+  flex: none;
+  height: 7px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  background: var(--desk-row, var(--panel));
+}
+.sg-height::after {
+  content: '';
+  width: 38px;
+  height: 2px;
+  background: var(--muted);
+}
+.sg-height:is(:focus-visible, :hover, :active)::after {
+  background: var(--blue);
+}
+@media (pointer: coarse) {
+  .sg-height {
+    height: 13px;
+  }
+}
+@container watchlist (max-height:509px) {
+  .watch-pane:has(.sg-stack) .watch-scroll {
+    min-height: 42px;
+  }
+  .watch-pane:has(.sg-stack) .quick-chart {
+    display: none;
+  }
+}
+.watch-pane:has(.sg-stack) .watch-cols {
+  flex: none;
+}
+.sg-stack {
+  flex: none;
+  min-height: 0;
+  max-height: min(38%, 420px);
+  position: relative;
+  background: var(--desk-row, var(--bg));
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  overflow-y: auto;
+  overflow-anchor: none;
+  scrollbar-color: var(--line) transparent;
+}
+.sg-card {
+  overflow-wrap: anywhere;
+}
+.watch-pane:has(.sg-stack[data-focused])
+  > :is(.sg-height, .watch-cols, .watch-scroll, .sg-controls, .quick-chart) {
+  display: none;
+}
+.sg-stack[data-focused] {
+  flex: 1;
+}
+.sg-stack[data-focused] .sg-mini-chart {
+  height: max(175px, calc(var(--sg-height, 300px) - 78px));
+}
+.sg-head > button.icon-btn {
+  flex: none;
+}
+[data-phone] .sg-head > button.icon-btn {
+  min-width: 32px;
+  min-height: 37px;
+}
+.sg-head {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--desk-toolbar, var(--raised));
+  color: var(--text);
+  border-block: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.sg-head > button:first-child {
+  flex: 1;
+  align-self: stretch;
+  text-align: left;
+  padding-left: 6px;
+}
+.sg-head b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sg-head span,
+.sg-picker span,
+.sg-manager-row span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sg-head span {
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: 3px;
+}
+.sg-head svg,
+.sg-picker svg,
+.sg-manager-row svg {
+  flex: none;
+}
+.sg-head .icon-btn {
+  height: 26px;
+  color: var(--muted);
+}
+.sg-pickers,
+.sg-pair,
+.sg-quote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sg-pickers {
+  padding: 3px 7px;
+}
+.sg-picker {
+  height: 25px;
+  font-size: 11px;
+  color: var(--blue);
+  padding: 0 3px;
+}
+.sg-picker:not(:first-child) {
+  flex: none;
+}
+.sg-contents {
+  padding: 5px 9px 6px;
+  display: grid;
+  gap: 4px;
+}
+.sg-contents b {
+  font-weight: 600;
+}
+.sg-quote {
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.sg-quote > button:first-child {
+  color: var(--blue);
+  font-weight: 650;
+  margin-right: auto;
+}
+.sg-quote > span {
+  font-size: 11px;
+}
+.sg-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 10px;
+  margin: 0;
+  font-size: 11px;
+}
+.sg-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.sg-details dt,
+.sg-pair > span:not([class]) {
+  color: var(--muted);
+}
+.sg-details dd {
+  margin: 0;
+  text-align: right;
+}
+.sg-meta,
+.sg-news small,
+.sg-notes small {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+.sg-card > .sg-meta,
+.sg-focus-list > .sg-meta,
+.sg-news > .sg-meta {
+  padding: 5px 9px;
+}
+.sg-ratio {
+  height: 9px;
+  display: flex;
+  border-radius: 1px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.sg-ratio i:first-child {
+  background: var(--up);
+}
+.sg-ratio i:nth-child(2) {
+  background: var(--muted);
+}
+.sg-ratio i:last-child {
+  background: var(--down);
+}
+.sg-focus-list {
+  max-height: 160px;
+  overflow-y: auto;
+}
+.sg-focus-list button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  text-align: right;
+  width: 100%;
+  gap: 6px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  border-top: 1px solid var(--soft);
+}
+.sg-focus-list strong {
+  text-align: left;
+  font-weight: 600;
+}
+.sg-focus-list button > span:last-child {
+  min-width: 63px;
+}
+.sg-focus-list button:hover {
+  background: var(--desk-hover, var(--raised));
+}
+.sg-focus-list button[aria-pressed='true'] {
+  background: var(--desk-current, #182e41);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.sg-notes {
+  padding: 7px 8px;
+  display: grid;
+  gap: 3px;
+}
+.sg-notes textarea {
+  width: 100%;
+  font: 12px/1.45 var(--font);
+  background: var(--deep);
+  border: 1px solid var(--line);
+  padding: 6px;
+  min-height: 75px;
+  max-height: 245px;
+  resize: vertical;
+}
+.sg-news article {
+  display: grid;
+  gap: 2px;
+  padding: 6px 9px;
+  border-top: 1px solid var(--line);
+}
+.sg-manager-list {
+  display: grid;
+  gap: 2px;
+}
+.sg-manager-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  cursor: grab;
+  border: 1px solid var(--line);
+  background: var(--desk-toolbar, var(--soft));
+}
+.sg-manager-row button:not(.icon-btn) {
+  flex: 1;
+  min-height: 32px;
+  text-align: left;
+}
+.sg-manager-row small {
+  display: block;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container watchlist (max-width: 252px) {
+  .sg-controls .key-tip {
+    display: none;
+  }
+}
+@container watchlist (max-height:470px) {
+  .watch-pane:has(.sg-stack) .quick-graph {
+    height: 34px;
+  }
+}
+@container watchlist (max-height:395px) {
+  .watch-pane:has(.sg-stack) .quick-chart {
+    display: none;
+  }
+}
+[data-phone] .watch-pane .sg-controls {
+  min-height: 40px;
+  font-size: 12px;
+}
+[data-phone] .sg-add,
+[data-phone] .sg-picker,
+[data-phone] .sg-head > button:first-child,
+[data-phone] .sg-focus-list button,
+[data-phone] .sg-quote > button:first-child {
+  min-height: 37px;
+}
+[data-phone] .sg-focus-list button {
+  font-size: 13px;
+}
+[data-phone] .sg-notes textarea {
+  font-size: 16px;
+}
+@media (max-width: 530px) {
+  .modal-body.sg-dialog {
+    padding: 10px;
+  }
+  .sg-manager-row {
+    gap: 0;
+    font-size: 12px;
+  }
+  .sg-manager-row > .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.sg-scroll-controls {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.sg-scroll-controls .icon-btn {
+  width: 24px;
+}
+@container watchlist (max-width: 252px) {
+  .watch-pane .sg-controls {
+    gap: 2px;
+    padding-inline: 6px 3px;
+  }
+  .sg-scroll-controls .icon-btn {
+    width: 22px;
+  }
+}

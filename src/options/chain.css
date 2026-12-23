@@ -1,0 +1,505 @@
+/* The chain inherits desk colors and the active workspace's quote font. */
+.op-table-tools,
+.oc-layout {
+  min-width: 0;
+}
+.oc-layout {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.op-inner .op-date {
+  gap: 1px;
+}
+.op-inner .op-date .oc-calendar {
+  color: var(--op-blue);
+}
+.op-table-tools .oc-layout button,
+.op-table-tools .oc-reverse {
+  border: 1px solid var(--desk-border, var(--op-line));
+  background: var(--desk-control, var(--op-bg));
+}
+.op-table-tools .oc-reverse.op-active {
+  background: var(--desk-active, var(--op-alt));
+  color: var(--desk-active-text, var(--op-blue));
+}
+.op-table-tools select.oc-strategy {
+  width: 120px;
+}
+.op-table-tools select.oc-strategy:has(> option:first-child:checked) {
+  width: 87px;
+}
+.op-table-tools select.oc-strikes {
+  width: 91px;
+}
+.op-table-tools .oc-layout select {
+  width: 98px;
+}
+.op-inner .op-table-tools .oc-reverse,
+.op-inner .op-table-tools .oc-layout button {
+  min-height: 26px;
+}
+.op-chain-table
+  :is(.op-col-spreadPct, .op-col-breakeven, .op-col-extrinsic, .op-col-intrinsic, .op-col-move) {
+  padding-inline: 4px;
+}
+.oc-strategy-wrap {
+  position: relative;
+}
+.op-chain-table.oc-spreads {
+  table-layout: auto;
+}
+.op-chain-table.oc-spreads :is(td, th) {
+  text-align: right;
+  padding-inline: 8px;
+}
+.oc-spreads th.op-strike-cell {
+  width: 7%;
+  text-align: center;
+}
+.oc-spreads :is(td, th).oc-signed {
+  text-align: left;
+  white-space: normal;
+}
+.oc-spreads .oc-signed span {
+  display: inline-block;
+  margin-inline: 3px;
+  line-height: 1.45;
+}
+.oc-spreads .oc-full:last-child {
+  white-space: normal;
+}
+.oc-spreads button.oc-cost {
+  min-height: 20px;
+  width: 100%;
+  color: var(--op-blue);
+  background: var(--desk-control, var(--op-bg));
+  font-weight: 600;
+  padding-inline: 4px;
+  font-family: var(--op-mono);
+  justify-content: flex-end;
+}
+.oc-spreads .oc-cost.op-old::before {
+  content: '●';
+  font-size: 8px;
+  color: var(--op-amber);
+}
+.modal:has(.oc-dialog) {
+  background: var(--desk-canvas, var(--panel));
+  border-color: var(--desk-border, var(--line));
+  max-height: calc(100dvh - 20px);
+}
+.modal.wide:has(.oc-dialog) {
+  width: min(610px, calc(100% - 20px));
+}
+.modal.wide:has(.oc-history) {
+  width: min(980px, calc(100% - 20px));
+  max-height: calc(100dvh - 20px);
+  background: var(--desk-canvas, var(--panel));
+  border-color: var(--desk-border, var(--line));
+}
+.modal .oc-history {
+  height: auto;
+  overflow: visible;
+}
+.oc-dialog {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  color: var(--text);
+  font: 12px/1.4 var(--font);
+  overflow-wrap: anywhere;
+}
+.oc-dialog :is(button:not(.action), input[type='number'], select) {
+  min-width: 0;
+  max-width: 100%;
+  background: var(--desk-control, var(--deep));
+  border: 1px solid var(--desk-border, var(--line));
+  color: var(--text);
+  font: inherit;
+  border-radius: 3px;
+  min-height: 28px;
+  padding: 3px 8px;
+}
+.oc-dialog button:not(.action):enabled:hover,
+.oc-dialog button[aria-pressed='true'] {
+  color: var(--desk-active-text, var(--blue));
+  background: var(--desk-active, var(--raised));
+}
+.oc-dialog :is(p, label, .oc-leg span, .oc-summary span, .oc-dates span) {
+  color: var(--muted);
+}
+.oc-dialog :is(.oc-caution, [role='alert']),
+.oc-dialog .oc-leg span.oc-caution {
+  color: var(--gold);
+}
+.oc-tools,
+.oc-summary,
+.oc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.oc-tools label {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 128px;
+  min-width: 0;
+}
+.oc-editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.oc-editor h3 {
+  color: var(--text);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.oc-metrics,
+.oc-dates {
+  overflow: auto;
+  max-height: min(340px, 45dvh);
+  border: 1px solid var(--line);
+  background: var(--desk-row, var(--deep));
+}
+.oc-metrics label,
+.oc-chosen,
+.oc-fixed {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px 6px;
+  min-height: 31px;
+  border-bottom: 1px solid var(--line);
+}
+.oc-metrics label {
+  cursor: pointer;
+  color: var(--text);
+}
+.oc-metrics label:has(input:disabled) {
+  color: var(--muted);
+}
+.oc-metrics label:has(input:checked),
+.oc-chosen {
+  background: var(--desk-stripe, var(--raised));
+}
+.oc-metrics input {
+  margin: 0 3px 0 0;
+  accent-color: var(--blue);
+}
+.oc-chosen b {
+  margin-right: auto;
+}
+.oc-dialog .oc-chosen button.icon-btn {
+  padding: 0;
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  border: 0;
+}
+.oc-fixed {
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+.oc-summary {
+  justify-content: space-between;
+}
+.oc-summary b {
+  color: var(--text);
+}
+.oc-actions {
+  position: sticky;
+  bottom: 0;
+  justify-content: flex-end;
+  margin: 0 -12px -12px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--desk-toolbar, var(--panel));
+}
+.oc-dates {
+  display: grid;
+  gap: 2px;
+}
+.oc-dialog .oc-dates button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 0;
+}
+.oc-leg {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  padding: 8px;
+  background: var(--desk-row, var(--deep));
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+}
+.oc-leg b:first-child {
+  flex: 1 0 55%;
+}
+.oc-leg span {
+  font-size: 11px;
+}
+.oc-buy {
+  color: var(--up);
+}
+.oc-sell {
+  color: var(--down);
+}
+.oc-custom th.op-strike-cell {
+  position: sticky;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+.oc-custom .op-groups th:not(.op-strike-cell) {
+  overflow: visible;
+}
+.oc-custom .op-groups th span {
+  position: sticky;
+  left: 12px;
+  right: 12px;
+}
+@container opts (max-width:400px) {
+  .oc-custom :is(.oc-width-bid, .oc-width-ask) {
+    width: 60px;
+  }
+}
+@container opts (max-width:900px) {
+  .oc-full {
+    display: none;
+  }
+  .oc-spreads :is(td, th).oc-signed {
+    max-width: 220px;
+  }
+}
+@container opts (max-width:620px) {
+  .oc-wide {
+    display: none;
+  }
+  .op-inner .op-table-tools :is(.oc-reverse span) {
+    display: none;
+  }
+  .op-inner .op-table-tools .oc-reverse {
+    min-width: 36px;
+    padding: 0;
+  }
+  .op-inner.op-small .op-toolbar .op-date .oc-calendar svg {
+    display: block;
+  }
+  .op-inner .op-date {
+    flex: 0 1 auto;
+  }
+  .op-inner .op-date select {
+    width: 116px;
+  }
+  .op-short .op-date select {
+    font-size: 10.5px;
+    width: 96px;
+  }
+  .op-short .op-date .oc-calendar {
+    min-width: 24px;
+  }
+  .op-short .op-table-tools {
+    flex: 1 1 auto;
+  }
+  .op-short .op-table-tools select {
+    font-size: 10.5px;
+    padding-inline: 3px;
+  }
+  .op-short .op-date {
+    flex-shrink: 0;
+  }
+  .op-short .op-toolbar :is(.op-mobile-toggle, .op-analyze) {
+    padding-inline: 5px;
+  }
+  .op-short .op-toolbar > .op-spacer {
+    display: none;
+  }
+  .op-short .op-table-tools .oc-layout select {
+    width: 64px;
+  }
+  .op-short .op-table-tools .oc-strikes {
+    width: 68px;
+  }
+  .op-short .op-table-tools .oc-spacing {
+    width: 59px;
+  }
+  .op-inner .op-table-tools select {
+    width: auto;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .oc-layout {
+    flex: 1 1 auto;
+    min-width: 92px;
+  }
+  .op-inner .op-table-tools .oc-strategy {
+    width: 78px;
+  }
+  .op-inner .op-table-tools .oc-strategy:has(> option:first-child:checked) {
+    width: 58px;
+  }
+  .oc-advice {
+    display: none;
+  }
+  .op-chain-table.oc-spreads :is(th, td) {
+    padding-inline: 4px;
+  }
+  .oc-spreads .oc-signed span {
+    margin-inline: 2px;
+  }
+}
+@container opts (max-width:375px) {
+  .op-inner .op-table-tools .oc-strikes {
+    width: 68px;
+  }
+  .op-inner .op-table-tools .oc-layout select {
+    width: 64px;
+  }
+  .op-inner .op-table-tools .oc-spacing {
+    width: 60px;
+  }
+  .op-inner .op-date .oc-calendar {
+    min-width: 26px;
+  }
+  .op-inner .op-date select {
+    width: 96px;
+    font-size: 10.5px;
+  }
+  .op-inner .op-table-tools .oc-strategy {
+    font-size: 10px;
+  }
+}
+@media (max-width: 650px), (max-height: 520px) {
+  .oc-dialog :is(input[type='number'], select) {
+    font-size: 16px;
+  }
+  .oc-dialog
+    :is(
+      button:not(.action),
+      input[type='number'],
+      select,
+      .action,
+      .oc-chosen button.icon-btn,
+      .oc-metrics label
+    ) {
+    min-height: 38px;
+  }
+  .oc-dialog .oc-chosen button.icon-btn {
+    width: 36px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 510px) {
+  .oc-dialog {
+    gap: 9px;
+  }
+  .oc-editor {
+    grid-template-columns: 1fr;
+  }
+  .oc-metrics {
+    max-height: 164px;
+  }
+  .oc-leg span {
+    flex-basis: 100%;
+  }
+}
+
+.op-workspace .op-chain-table button.oc-inspect {
+  display: block;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.op-workspace .op-chain-table button.oc-inspect:hover {
+  text-decoration: underline;
+}
+.oc-contracts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.oc-contracts > div {
+  display: grid;
+  gap: 5px;
+}
+.oc-contracts span,
+.oc-contracts small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.oc-dialog .oc-contracts button {
+  width: 100%;
+  font-family: var(--mono);
+}
+.oc-contracts button.oc-buy {
+  color: var(--up);
+}
+.oc-contracts button.oc-sell {
+  color: var(--down);
+}
+.oc-details {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 11px;
+  line-height: 1.2;
+  border-collapse: collapse;
+}
+.oc-details :is(th, td) {
+  padding: 4px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.oc-details th {
+  font-weight: 500;
+  color: var(--muted);
+}
+.oc-details td {
+  font-family: var(--mono);
+}
+.oc-details th:nth-child(2) {
+  width: 48%;
+}
+.oc-details tr:nth-child(odd) {
+  background: var(--desk-stripe, var(--deep));
+}
+.oc-details thead th {
+  background: var(--desk-toolbar, var(--raised));
+  color: var(--text);
+}
+.oc-contracts button:disabled {
+  opacity: 0.5;
+}
+.oc-dialog .oc-contracts .oc-caution {
+  color: var(--gold);
+}
+.oc-quoted {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline: 8px;
+  padding: 3px 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.oc-quoted input {
+  margin: 0;
+  accent-color: var(--op-blue);
+}
+.op-chain-table .op-strike-cell i {
+  pointer-events: none;
+}
+@container opts (max-width:620px) {
+  .oc-quoted {
+    margin: 0 0 0 4px;
+  }
+}

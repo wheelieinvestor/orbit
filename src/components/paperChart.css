@@ -1,0 +1,144 @@
+.modal.paper-chart-menu {
+  margin: 0;
+  width: min(316px, calc(100vw - 16px));
+  border-radius: 5px;
+  background: var(--panel);
+  border-color: var(--desk-border, var(--line));
+  color: var(--text);
+  font: 12px/1.35 var(--font);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.modal.paper-chart-menu::backdrop {
+  background: #0003;
+  backdrop-filter: none;
+}
+.modal.paper-chart-menu .dialog-title {
+  background: var(--desk-toolbar, var(--raised));
+  padding: 5px 9px 5px 12px;
+}
+.modal.paper-chart-menu .dialog-title h2 {
+  font-size: 13px;
+}
+.paper-chart-body {
+  display: grid;
+  padding: 10px;
+  gap: 8px;
+}
+.paper-chart-price,
+.paper-chart-body label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.paper-chart-price {
+  justify-content: space-between;
+}
+.paper-chart-body button,
+.paper-chart-price input {
+  padding: 5px 6px;
+  color: var(--text);
+  border: 1px solid var(--desk-border, var(--line));
+  border-radius: 3px;
+  background: var(--desk-control, var(--deep));
+  font-size: 12px;
+  min-height: 30px;
+}
+.paper-chart-price input {
+  width: 53%;
+  min-width: 0;
+  font-family: var(--mono);
+}
+.paper-chart-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.paper-chart-body p[role='alert'] {
+  color: var(--gold);
+}
+.paper-chart-body fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: 6px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.paper-chart-body legend {
+  color: var(--muted);
+  font-size: 11px;
+  padding: 0 6px 0 0;
+}
+.paper-chart-choices {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.paper-chart-choices label {
+  font-size: 11px;
+  cursor: pointer;
+}
+.paper-chart-choices input {
+  accent-color: var(--blue);
+}
+.paper-chart-body button.paper-chart-buy {
+  color: var(--up);
+  background: color-mix(in srgb, var(--up) 11%, var(--deep));
+}
+.paper-chart-body button.paper-chart-sell {
+  color: var(--down);
+  background: color-mix(in srgb, var(--down) 11%, var(--deep));
+}
+.paper-chart-body button:enabled:hover {
+  border-color: var(--blue);
+  background-color: var(--desk-active, var(--soft));
+}
+.paper-chart-body button:disabled {
+  opacity: 0.47;
+  cursor: default;
+}
+.paper-chart-list {
+  display: grid;
+  gap: 3px;
+  max-height: min(165px, 35dvh);
+  overflow: auto;
+}
+.paper-chart-list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  min-height: 26px;
+  font-size: 11px;
+}
+.paper-chart-list strong {
+  font: 12px var(--mono);
+}
+@media (max-width: 679px), (max-height: 510px) and (max-width: 1024px) {
+  .paper-chart-price input {
+    font-size: 16px;
+    min-height: 38px;
+  }
+  .paper-chart-body button {
+    min-height: 38px;
+  }
+  .paper-chart-choices label {
+    min-height: 28px;
+  }
+}
+.paper-chart-body .paper-positions-mode {
+  margin-top: 8px;
+  justify-content: space-between;
+}
+.paper-positions-mode select {
+  background: var(--deep);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px;
+  min-height: 28px;
+  min-width: 0;
+  max-width: 62%;
+  font: inherit;
+}

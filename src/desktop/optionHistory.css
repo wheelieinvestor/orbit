@@ -1,0 +1,311 @@
+.oh-root {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  height: 100%;
+  container: oh / inline-size;
+  background: var(--desk-canvas, var(--bg));
+  color: var(--text);
+  font: 12px/1.4 var(--font);
+  --oh-panel: var(--desk-row, var(--panel));
+  --oh-toolbar: var(--desk-toolbar, var(--raised));
+  --oh-row: var(--desk-rule, var(--line));
+  --oh-alt: var(--desk-stripe, var(--deep));
+}
+.oh-root header,
+.oh-root h3,
+.oh-mode,
+.oh-contract,
+.oh-fields {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 11px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.oh-root header,
+.oh-root h3 {
+  background: var(--oh-toolbar);
+}
+.oh-root h2,
+.oh-root h3 {
+  font: 600 12px var(--font);
+}
+.oh-root h3 span,
+.oh-root header span,
+.oh-root .oh-mode span,
+.oh-fields > span,
+.oh-contract > span {
+  font: 400 11px/1.4 var(--font);
+  color: var(--muted);
+}
+.oh-root header button,
+.oh-root h3 span {
+  margin-left: auto;
+}
+.oh-root :is(button, input, select) {
+  padding: 4px 8px;
+  border: 1px solid var(--desk-border, var(--line));
+  font: 500 11.5px/1.4 var(--font);
+  color: var(--text);
+  background: var(--desk-control, var(--deep));
+  min-width: 0;
+  max-width: 100%;
+  min-height: 28px;
+}
+.oh-root button {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+.oh-root button:hover:enabled {
+  background: var(--desk-hover, var(--soft));
+}
+.oh-root button[aria-pressed='true'],
+.oh-root button.oh-primary {
+  background: var(--desk-active, var(--raised));
+  color: var(--desk-active-text, var(--blue));
+}
+.oh-root button.oh-primary {
+  padding-inline: 14px;
+  border-color: var(--blue);
+}
+.oh-mode,
+.oh-contract {
+  background: var(--oh-panel);
+}
+.oh-mode [role='group'] {
+  display: flex;
+  gap: 0;
+}
+.oh-contract {
+  overflow-wrap: anywhere;
+}
+.oh-contract code {
+  font: 12px var(--mono);
+  color: var(--blue);
+}
+.oh-fields {
+  align-items: flex-end;
+  padding-block: 8px;
+  background: var(--desk-table-head, var(--panel));
+}
+.oh-root label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 0;
+}
+.oh-root input[type='number'] {
+  width: 100px;
+}
+.oh-root input.oh-code {
+  width: 246px;
+  font-family: var(--mono);
+}
+.oh-fields > span {
+  flex: 1;
+  min-width: min(200px, 100%);
+  align-self: center;
+}
+.oh-note,
+.oh-subtle {
+  padding: 7px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.oh-warn {
+  color: var(--gold);
+}
+.oh-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  padding: 6px 6px 0;
+  gap: 6px;
+}
+.oh-day,
+.oh-result {
+  background: var(--oh-panel);
+  min-width: 0;
+  border: 1px solid var(--line);
+}
+.oh-result {
+  margin: 0 6px 6px;
+}
+.oh-tick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 5px 9px;
+  font: 11px var(--font);
+  color: var(--muted);
+  border-bottom: 1px solid var(--oh-row);
+}
+.oh-tick:nth-child(even) {
+  background: var(--oh-alt);
+}
+.oh-tick > *:first-child {
+  margin-right: auto;
+}
+.oh-root b,
+.oh-root time {
+  font: 400 12px var(--mono);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.oh-root time {
+  font-size: 11px;
+  color: var(--muted);
+}
+.oh-ohlc,
+.oh-values {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--oh-row);
+}
+.oh-ohlc span,
+.oh-values span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 7px 6px;
+  border-inline-end: 1px solid var(--oh-row);
+  text-align: right;
+}
+.oh-values span {
+  padding: 11px;
+}
+.oh-values b {
+  font-size: 15px;
+}
+.oh-scenario {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 15px;
+  padding: 10px;
+}
+.oh-sim-vals {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  color: var(--muted);
+}
+.oh-sim-vals :is(span, label) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-flow: row wrap;
+}
+.oh-samples {
+  display: grid;
+  gap: 2px;
+}
+.oh-samples button {
+  display: grid;
+  grid-template-columns: 76px 1fr minmax(85px, 22%);
+  font: 11.5px var(--mono);
+  text-align: right;
+  border: 0;
+  background: var(--oh-alt);
+}
+.oh-samples i {
+  display: block;
+  position: relative;
+  height: 14px;
+}
+.oh-samples i:after {
+  content: '';
+  position: absolute;
+  width: 1px;
+  top: 0;
+  bottom: 0;
+  background: var(--muted);
+  left: 50%;
+}
+.oh-samples em {
+  height: 8px;
+  position: absolute;
+  top: 3px;
+  background: currentColor;
+  opacity: 0.85;
+}
+.oh-root .positive {
+  color: var(--up);
+}
+.oh-root .negative {
+  color: var(--down);
+}
+@container oh (max-width:640px) {
+  .oh-scenario {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oh-root :is(button, input, select) {
+    min-height: 33px;
+  }
+  .oh-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .oh-fields {
+    gap: 7px 6px;
+    padding: 7px;
+  }
+  .oh-values span {
+    padding: 7px;
+  }
+  .oh-fields label {
+    flex: 1 1 94px;
+  }
+  .oh-dates label {
+    flex: 1 1 126px;
+  }
+  .oh-root label input {
+    width: 100%;
+    max-width: 100%;
+  }
+  .oh-fields button {
+    flex: 1 1 auto;
+  }
+  .oh-mode,
+  .oh-contract,
+  .oh-root header {
+    padding: 6px 7px;
+    gap: 6px;
+  }
+  .oh-values b {
+    font-size: 13px;
+  }
+  .oh-ohlc span {
+    padding-inline: 4px;
+  }
+  .oh-root .oh-ohlc b {
+    font-size: 11px;
+  }
+}
+@container oh (max-width:390px) {
+  .oh-fields label:has(.oh-code) {
+    flex-basis: 100%;
+  }
+  .oh-fields label:has(select) {
+    flex-basis: 128px;
+  }
+  .oh-ohlc {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .oh-root .oh-samples button {
+    grid-template-columns: 56px 1fr 90px;
+  }
+  .oh-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

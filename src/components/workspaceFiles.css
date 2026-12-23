@@ -1,0 +1,62 @@
+.workspace-files,
+.wf-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.workspace-files > div,
+.wf-preview > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.workspace-files button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 33px;
+  flex: 1 1 auto;
+}
+.workspace-files input[hidden] {
+  display: none;
+}
+.settings .workspace-files .wf-error {
+  color: var(--down);
+}
+.wf-preview {
+  background: var(--desk-row, var(--bg));
+  border: 1px solid var(--desk-border, var(--line));
+  border-radius: 4px;
+  padding: 10px;
+}
+.wf-preview dl {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 0;
+}
+.wf-preview dt {
+  color: var(--muted);
+}
+.wf-preview dd {
+  margin: 0;
+}
+.wf-preview summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 4px 0;
+}
+.wf-preview h3 {
+  scroll-margin-top: 64px;
+}
+@media (max-width: 680px), (pointer: coarse) {
+  .workspace-files button {
+    min-height: 42px;
+  }
+  .wf-preview summary {
+    padding-block: 9px;
+  }
+}

@@ -1,0 +1,270 @@
+/* The chart canvas is measured after rails, notices and summary rows settle.
+   Keep scrolling inside that canvas so the summary controls always stay reachable. */
+.terminal .view-body > .chart-desk.cs-desk {
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+}
+.cs-grid.plot-grid {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-color: var(--desk-border, var(--line)) var(--bg);
+}
+.cs-grid.plot-grid > .plot-slot {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+}
+.cs-grid .ct-chart-tools {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.cs-grid .ct-chart-tools::-webkit-scrollbar {
+  display: none;
+}
+.cs-grid .ct-chart-tools .ct-chart-link {
+  display: inline-flex;
+}
+.cs-desk .lower-panel {
+  position: relative;
+}
+.cs-desk .ledger-tabs {
+  min-width: 0;
+  flex-shrink: 0;
+}
+.cs-desk .ledger-tabs .icon-btn.cs-setup {
+  width: auto;
+  padding-inline: 6px;
+  gap: 5px;
+}
+.cs-desk .ledger-tabs .cs-setup span {
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 11px;
+  background: transparent;
+  white-space: nowrap;
+}
+.cs-store-error {
+  font-size: 11px;
+  padding: 3px 8px;
+  color: var(--gold);
+}
+.cs-grip {
+  touch-action: none;
+  cursor: col-resize;
+  user-select: none;
+  z-index: 5;
+  background: var(--desk-rule, var(--line));
+  display: grid;
+  place-items: center;
+}
+.cs-grip:before {
+  position: absolute;
+  content: '';
+  inset: 0 -2px;
+}
+.cs-grip:after {
+  content: '';
+  width: 2px;
+  height: min(32px, 60%);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+.cs-grip.cs-y {
+  cursor: row-resize;
+}
+.cs-grip.cs-y:before {
+  inset: -2px 0;
+}
+.cs-grip.cs-y:after {
+  width: min(32px, 60%);
+  height: 2px;
+}
+.cs-grip.cs-summary {
+  height: 6px;
+  position: absolute;
+  top: -5px;
+  left: 0;
+  right: 0;
+}
+.cs-grip:is(:hover, :focus-visible, [data-active]) {
+  background: color-mix(in srgb, var(--blue) 30%, var(--bg));
+  z-index: 6;
+  outline: none;
+}
+.cs-grip:is(:hover, :focus-visible, [data-active])::after {
+  background: var(--blue);
+}
+@media (pointer: coarse) {
+  .cs-grip::before {
+    inset: 0 -5px;
+  }
+  .cs-grip.cs-y::before {
+    inset: -5px 0;
+  }
+}
+@container main (max-width:620px) {
+  .cs-desk .ledger-tabs .cs-setup span {
+    display: none;
+  }
+  .cs-desk .ledger-tabs .icon-btn.cs-setup {
+    width: 28px;
+    padding: 0;
+  }
+}
+@container main (max-width:415px) {
+  .terminal .cs-desk .ledger-tabs {
+    padding: 0 4px;
+    gap: 0;
+  }
+  .terminal .cs-desk .ledger-tabs > button:not(.icon-btn) {
+    padding-inline: 5px;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .terminal .cs-desk .ledger-tabs .icon-btn.cs-setup {
+    width: 34px;
+  }
+}
+@container main (max-width:350px) {
+  .terminal .cs-desk .ledger-tabs button span {
+    display: none;
+  }
+  .terminal .cs-desk .ledger-tabs > button:not(.icon-btn) {
+    padding-inline: 4px;
+    gap: 3px;
+  }
+}
+.cs-config-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cs-config-title > span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.cs-config-title button {
+  font-size: 12px;
+  color: var(--blue);
+  padding: 4px;
+}
+.cs-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(73px, 1fr));
+  gap: 5px;
+}
+.cs-choices button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 7px 2px;
+  background: var(--desk-row, var(--deep));
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 11px;
+}
+.cs-choices button:is([aria-pressed='true'], :hover) {
+  background: var(--desk-active, var(--raised));
+  border-color: var(--blue);
+}
+.cs-preview {
+  position: relative;
+  width: min(64px, 85%);
+  height: 36px;
+  overflow: hidden;
+}
+.cs-preview i {
+  position: absolute;
+  border: 1px solid var(--desk-row, var(--deep));
+  background: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.cs-choices [aria-pressed='true'] .cs-preview i {
+  background: var(--blue);
+}
+.cs-fields {
+  display: grid;
+  gap: 4px;
+}
+.cs-fields > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 16px 1.25fr 1fr 0.67fr 1fr 28px;
+  gap: 5px;
+  padding-block: 5px;
+  border-top: 1px solid var(--line);
+}
+.cs-fields b {
+  text-align: center;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.cs-fields :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  height: 31px;
+  padding: 3px 5px;
+  border: 1px solid var(--desk-border, var(--line));
+  background: var(--desk-control, var(--deep));
+  border-radius: 3px;
+  font-size: 12px;
+}
+.cs-fields input[aria-invalid='true'] {
+  border-color: var(--down);
+}
+.cs-config .actions {
+  flex-wrap: wrap;
+}
+.cs-config .cs-reset {
+  margin-right: auto;
+}
+.cs-config .cs-reset[aria-pressed='true'] {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+@media (max-width: 535px) {
+  .modal-body.cs-config {
+    padding: 12px;
+    gap: 10px;
+  }
+  .cs-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cs-fields > div {
+    grid-template-columns: 14px minmax(0, 1.1fr) minmax(0, 1fr) 45px;
+  }
+  .cs-fields :is(select, input) {
+    height: 37px;
+    font-size: 16px;
+  }
+  .cs-fields > div > b {
+    grid-row: 1/3;
+  }
+  .cs-fields .icon-btn {
+    justify-self: center;
+    grid-area: 1/4/3/5;
+    width: 36px;
+    height: 40px;
+  }
+  .cs-config .actions {
+    gap: 4px;
+  }
+  .cs-config .actions button {
+    font-size: 12px;
+    min-height: 37px;
+    padding-inline: 8px;
+  }
+}
+
+.modal-body.cs-config .actions {
+  position: sticky;
+  bottom: 0;
+  padding-block: 8px;
+  background: var(--desk-row, var(--panel));
+  z-index: 2;
+}

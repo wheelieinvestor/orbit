@@ -1,0 +1,213 @@
+.composite .cx-toolbar > button[aria-expanded='true'] {
+  color: var(--desk-active-text, var(--blue));
+  background: var(--desk-active, var(--soft));
+  border-color: var(--blue);
+}
+.cx-pair {
+  flex: none;
+  min-width: 0;
+  border-bottom: 2px solid var(--cx-line);
+  background: var(--panel);
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.cx-pair > p,
+.cx-pair-fields,
+.cx-pair-reading,
+.cx-pair-dates,
+.cx-pair-foot {
+  padding: 4px 9px;
+}
+.cx-pair-fields,
+.cx-pair-fields label,
+.cx-pair-symbols,
+.cx-pair-reading,
+.cx-pair-dates,
+.cx-pair-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.cx-pair-fields {
+  background: var(--cx-head);
+  border-bottom: 1px solid var(--line);
+}
+.cx-pair-fields label,
+.cx-pair-symbols {
+  gap: 5px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.cx-pair-fields input {
+  width: 66px;
+  user-select: text;
+}
+.cx-pair-fields .cx-pair-weight {
+  width: 92px;
+}
+.cx-pair-symbols button {
+  flex: none;
+}
+.cx-pair-dismiss {
+  margin-left: auto;
+}
+.cx-pair-reading,
+.cx-pair-dates time,
+.cx-pair-axis {
+  font: 400 11.5px/1.35 var(--mono);
+}
+.cx-pair-reading :is(b, time),
+.cx-pair-foot > span:first-child {
+  color: var(--text);
+  font-weight: 500;
+}
+.cx-pair-reading strong {
+  color: var(--blue);
+  font-size: 13px;
+}
+.cx-pair-reading button {
+  margin-left: auto;
+  min-height: 24px;
+  font-family: var(--font);
+}
+.cx-pair-plot {
+  display: flex;
+  background: var(--desk-canvas, var(--bg));
+  padding: 3px 9px;
+  gap: 8px;
+}
+.cx-pair-surface {
+  flex: 1;
+  min-width: 0;
+  height: clamp(120px, 17cqh, 205px);
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+.cx-pair-surface svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+.cx-pair-surface :is(path, line) {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.65;
+  vector-effect: non-scaling-stroke;
+}
+.cx-pair-surface .cx-pair-grid {
+  color: var(--line);
+  stroke-width: 1;
+}
+.cx-pair-value {
+  color: var(--blue);
+}
+.cx-pair-up {
+  color: var(--up);
+}
+.cx-pair-down {
+  color: var(--down);
+}
+.cx-pair-fast {
+  color: var(--gold);
+}
+.cx-pair-slow {
+  color: var(--blue);
+}
+.cx-pair-cursor {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px dashed var(--muted);
+  pointer-events: none;
+}
+.cx-pair-cursor i {
+  position: absolute;
+  left: -0.5px;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 1px var(--bg);
+}
+.cx-pair-empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  text-align: center;
+}
+.cx-pair-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  align-self: stretch;
+}
+.cx-pair-axis span:only-child {
+  margin-block: auto;
+}
+.cx-pair-dates {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+.cx-pair-foot details {
+  margin-left: auto;
+}
+.cx-pair-foot summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+.cx-pair-foot details[open] {
+  flex-basis: 100%;
+}
+.cx-pair-foot details p {
+  margin-block: 5px;
+}
+@container composite (max-width:690px) {
+  .cx-pair-dates span {
+    display: none;
+  }
+  .cx-pair-fields,
+  .cx-pair-reading,
+  .cx-pair-foot,
+  .cx-pair-dates {
+    gap: 4px 8px;
+    padding-inline: 7px;
+  }
+  .cx-pair-fields input {
+    font-size: 16px;
+  }
+  .cx-pair-foot details {
+    margin-left: 0;
+  }
+}
+@container composite (max-width:424px) {
+  .cx-pair-picker > :not(:first-child, .cx-pair-dismiss) {
+    order: 1;
+  }
+  .cx-pair-symbols {
+    flex-basis: 100%;
+  }
+  .cx-pair-symbols label {
+    flex: 1;
+  }
+  .cx-pair-symbols select {
+    width: 100%;
+  }
+  .cx-toolbar:has(> button:nth-of-type(2)) .cx-zoom {
+    flex: 1 1 40%;
+    gap: 1px;
+  }
+  .composite .cx-toolbar .cx-zoom button {
+    padding-inline: 1px;
+  }
+  .cx-pair-dates time {
+    font-size: 10px;
+  }
+}

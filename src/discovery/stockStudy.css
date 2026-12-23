@@ -1,0 +1,87 @@
+.sc-study {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sc-study p {
+  margin: 0;
+}
+.sc-study label {
+  min-width: 0;
+  max-width: 100%;
+  gap: 4px;
+}
+.sc-study :is(select, input) {
+  color: var(--dc-text);
+  font-size: 12px;
+}
+.sc-study input {
+  width: 9ch;
+  text-align: right;
+}
+.sc-study input[inputmode='numeric'] {
+  width: 6ch;
+}
+.sc-study-actions span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sc-study-custom textarea {
+  flex: 1 1 300px;
+  resize: vertical;
+  min-width: 0;
+  padding: 5px;
+  background: var(--dc-field, var(--dc-bg));
+  border: 1px solid var(--dc-field-edge, var(--dc-border));
+  font: 12px/1.4 var(--dc-mono);
+  color: var(--dc-text);
+}
+.sc-study-custom textarea:focus-visible {
+  outline: 2px solid var(--dc-blue);
+}
+.sc-study-prior {
+  color: var(--dc-muted);
+}
+.sc-stock .dc-header > :is(.sc-fundamentals, .sc-ratio-caption) {
+  grid-column: 1 / -1;
+}
+.sc-stock .dc-header > .sc-ratio-caption {
+  height: auto;
+  min-height: 28px;
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+}
+/* In short landscape views keep the query and the four quick-filter
+   histograms within the scanner while inspecting study candidates. */
+@media (max-height: 510px) {
+  @container discovery (min-width: 520px) and (max-width: 699px) {
+    .sc-stock .dc-header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sc-stock .dc-header .dc-criteria {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sc-stock .dc-criterion > .sc-hist {
+      grid-template-columns: minmax(0, 1fr) 56px;
+    }
+  }
+}
+@container discovery (max-width:680px) {
+  .sc-study .sc-study-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .sc-study-controls label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .sc-study-controls label :is(input, select) {
+    width: 100%;
+    text-overflow: ellipsis;
+  }
+  .sc-study-custom textarea {
+    font-size: 16px;
+  }
+}
